@@ -30,13 +30,16 @@ export function formatAgentState(state, normLang) {
   if (!state || typeof state !== 'string') return state;
   const key = state.trim().toLowerCase();
   const map = {
-    'idle': { 'zh-tw': '閒置', 'zh-cn': '闲置', 'jp': '待機', 'us': 'idle' },
-    'thinking': { 'zh-tw': '思考中', 'zh-cn': '思考中', 'jp': '思考中', 'us': 'thinking' },
-    'working': { 'zh-tw': '執行中', 'zh-cn': '执行中', 'jp': '実行中', 'us': 'working' },
-    'tool_use': { 'zh-tw': '呼叫工具', 'zh-cn': '调用工具', 'jp': 'ツール実行', 'us': 'tool_use' },
-    'initializing': { 'zh-tw': '初始化', 'zh-cn': '初始化', 'jp': '初期化中', 'us': 'initializing' }
+    'idle': { 'zh-tw': '閒置', 'zh-cn': '闲置', 'jp': '待機', 'us': 'idle', 'vi': 'Nghỉ' },
+    'thinking': { 'zh-tw': '思考中', 'zh-cn': '思考中', 'jp': '思考中', 'us': 'thinking', 'vi': 'Đang suy nghĩ' },
+    'working': { 'zh-tw': '執行中', 'zh-cn': '执行中', 'jp': '実行中', 'us': 'working', 'vi': 'Đang xử lý' },
+    'tool_use': { 'zh-tw': '呼叫工具', 'zh-cn': '调用工具', 'jp': 'ツール実行', 'us': 'tool_use', 'vi': 'Gọi công cụ' },
+    'initializing': { 'zh-tw': '初始化', 'zh-cn': '初始化', 'jp': '初期化中', 'us': 'initializing', 'vi': 'Đang khởi tạo' }
   };
-  if (map[key] && map[key][normLang]) return map[key][normLang];
+  if (map[key]) {
+    if (normLang && map[key][normLang]) return map[key][normLang];
+    if (!normLang) return map[key]['vi'];
+  }
   return state;
 }
 
@@ -55,9 +58,10 @@ export function formatActiveModelDisplay(m, normLang, style = 'text') {
     'zh-tw': { prefix: '協調器:', planner: '規劃者', executor: '執行者', pending: '待命', off: '關閉' },
     'zh-cn': { prefix: '协调器:', planner: '规划者', executor: '执行者', pending: '待命', off: '关闭' },
     'us': { prefix: 'Orchestrator:', planner: 'Planner', executor: 'Executor', pending: 'Pending', off: 'off' },
-    'jp': { prefix: 'Orchestrator:', planner: 'プランナー', executor: 'エグゼキューター', pending: '待機中', off: 'オフ' }
+    'jp': { prefix: 'Orchestrator:', planner: 'プランナー', executor: 'エグゼキューター', pending: '待機中', off: 'オフ' },
+    'vi': { prefix: 'Điều phối:', planner: 'Lập kế hoạch', executor: 'Thực thi', pending: 'Chờ lệnh', off: 'Tắt' }
   };
-  const t = labels[normLang] || labels['zh-tw'];
+  const t = labels[normLang] || labels['vi'];
   const isIconStyle = style === 'emoji' || style === 'nf';
   const iconGlyph = style === 'nf'
     ? (NERD_FONT_MAP['active-model'] || '\uF0D0')
@@ -106,8 +110,10 @@ export function buildI18nDict(lang, m, labelStyle = 'text', itemStyles = undefin
     labelStyle = 'text';
   }
   const normGlobalStyle = normalizeLabelStyle(labelStyle);
-  const normLang = normalizeLanguage(lang);
-  const unknownStr = (normLang === 'zh-tw' || normLang === 'zh-cn') ? '未知' : (normLang === 'jp' ? '不明' : 'Unknown');
+  const normLang = lang ? normalizeLanguage(lang) : 'vi';
+  const unknownStr = (normLang === 'zh-tw' || normLang === 'zh-cn')
+    ? '未知'
+    : (normLang === 'jp' ? '不明' : (normLang === 'us' ? 'Unknown' : 'Không rõ'));
   const cliVersionVal = m.cliVersion || unknownStr;
   const appVersionVal = m.appVersion || unknownStr;
   const pluginVersionVal = m.pluginVersion || unknownStr;
@@ -323,9 +329,58 @@ export function buildI18nDict(lang, m, labelStyle = 'text', itemStyles = undefin
       'conversation-title': convTitleVal ? `${WHITE}会話タイトル: ${BOLD}${convTitleVal}${RESET}` : `${WHITE}会話タイトル:${RESET} ${GRAY}${BOLD}なし${RESET}`,
       'agent-profile': `${WHITE}プロファイル:${RESET} ${BLUE}${BOLD}${m.agentProfileName}${RESET}`,
       'mode': `${WHITE}モード:${RESET} ${getModeColor(m.mode)}${BOLD}${m.mode}${RESET}`
+    },
+    'vi': {
+      'model-name': `${WHITE}Mô hình:${RESET} ${getModelColor(m.fallbackModel)}${BOLD}${m.fallbackModel}${RESET}`,
+      'active-model': activeModelText,
+      'quota': `${WHITE}Còn lại 5 giờ:${RESET} ${m.quotaColor}${BOLD}${m.quotaVal}${RESET}`,
+      'context-used': `${WHITE}Ngữ cảnh đã dùng:${RESET} ${m.contextColor}${BOLD}${m.usedPct}${RESET}`,
+      'memory-usage': `${WHITE}RAM:${RESET} ${BLUE}${BOLD}${m.memUsage}${RESET}`,
+      'token-count': `${WHITE}Số token:${RESET} ${m.tokenCount}`,
+      'cache-hit': `${WHITE}Cache lượt gần nhất:${RESET} ${cacheHitRateColor}${BOLD}${cacheHitRateVal}${RESET}`,
+      'cache-hit-total': `${WHITE}Tổng cache trúng:${RESET} ${cacheHitTotalRateColor}${BOLD}${cacheHitTotalRateVal}${RESET}`,
+      'quota-reset-countdown': `${WHITE}Đặt lại 5 giờ sau:${RESET} ${BLUE}${BOLD}${m.countdownVal}${RESET}`,
+      'quota-reset-time': `${WHITE}Giờ đặt lại 5 giờ:${RESET} ${BLUE}${BOLD}${m.quotaResetTimeVal}${RESET}`,
+      'quota-bar': `${WHITE}Còn lại 5 giờ:${RESET} ${m.quotaBarVal}`,
+      'quota-weekly': `${WHITE}Còn lại 7 ngày:${RESET} ${m.weeklyQuotaColor}${BOLD}${m.weeklyQuotaVal}${RESET}`,
+      'quota-weekly-countdown': `${WHITE}Đặt lại 7 ngày sau:${RESET} ${BLUE}${BOLD}${m.weeklyCountdownVal}${RESET}`,
+      'quota-weekly-reset-time': `${WHITE}Giờ đặt lại 7 ngày:${RESET} ${BLUE}${BOLD}${m.weeklyResetTimeVal}${RESET}`,
+      'quota-weekly-bar': `${WHITE}Còn lại 7 ngày:${RESET} ${m.weeklyQuotaBarVal}`,
+      'context-used-bar': `${WHITE}Ngữ cảnh đã dùng:${RESET} ${m.contextBarVal}`,
+      'token-count-bar': `${WHITE}Số token:${RESET} ${m.tokenBarVal}`,
+      'cache-hit-bar': `${WHITE}Cache lượt gần nhất:${RESET} ${cacheHitRateBarVal}`,
+      'cache-hit-total-bar': `${WHITE}Tổng cache trúng:${RESET} ${cacheHitTotalRateBarVal}`,
+      'quota+bar': `${WHITE}Còn lại 5 giờ:${RESET} ${m.quotaColor}${BOLD}${m.quotaVal}${RESET} ${m.quotaBarVal}`,
+      'context-used+bar': `${WHITE}Ngữ cảnh đã dùng:${RESET} ${m.contextColor}${BOLD}${m.usedPct}${RESET} ${m.contextBarVal}`,
+      'quota-weekly+bar': `${WHITE}Còn lại 7 ngày:${RESET} ${m.weeklyQuotaColor}${BOLD}${m.weeklyQuotaVal}${RESET} ${m.weeklyQuotaBarVal}`,
+      'token-count+bar': `${WHITE}Số token:${RESET} ${m.tokenCount} ${m.tokenBarVal}`,
+      'cache-hit+bar': `${WHITE}Cache lượt gần nhất:${RESET} ${cacheHitRateColor}${BOLD}${cacheHitRateVal}${RESET} ${cacheHitRateBarVal}`,
+      'cache-hit-total+bar': `${WHITE}Tổng cache trúng:${RESET} ${cacheHitTotalRateColor}${BOLD}${cacheHitTotalRateVal}${RESET} ${cacheHitTotalRateBarVal}`,
+      'git-branch': `${WHITE}Nhánh: ${BOLD}${m.gitBranch}${RESET}`,
+      'project-path': `${WHITE}Dự án: ${BOLD}${m.projectName}${RESET}`,
+      'project-full-path': `${WHITE}Đường dẫn: ${BOLD}${m.projectFullPath}${RESET}`,
+      'plan-tier': `${WHITE}Gói: ${BOLD}${m.planTier}${RESET}`,
+      'account-email': `${WHITE}Tài khoản: ${BOLD}${m.accountEmail}${RESET}`,
+      'agent-state': `${WHITE}Tác tử:${RESET} ${getAgentStateColor(m.agentState)}${BOLD}${localizedAgentState}${RESET}`,
+      'tool-confirmation': `${WHITE}Chờ xác nhận:${RESET} ${getToolConfirmColor(m.toolConfirmPending)}${BOLD}${m.toolConfirmPending ? 'Đang chờ' : 'Không'}${RESET}`,
+      'pending-input': `${WHITE}Hàng đợi:${RESET} ${getColorByCount(m.pendingInputCount)}${BOLD}${m.pendingInputCount}${RESET}`,
+      'background-tasks': `${WHITE}Tác vụ nền:${RESET} ${getColorByCount(m.backgroundTasksCount)}${BOLD}${m.backgroundTasksCount}${RESET}`,
+      'subagents': `${WHITE}Tác tử con:${RESET} ${getColorByCount(m.subagentsCount)}${BOLD}${m.subagentsCount}${RESET}`,
+      'artifacts': `${WHITE}Tệp tạo ra: ${BOLD}${m.artifactsCount}${RESET}`,
+      'vcs-dirty': `${WHITE}Trạng thái VCS:${RESET} ${getVcsDirtyColor(m.vcsDirtyFlag)}${BOLD}${m.vcsDirtyLabel}${RESET}`,
+      'vcs-type': `${WHITE}Loại VCS: ${BOLD}${m.vcsType}${RESET}`,
+      'sandbox-status': `${WHITE}Sandbox:${RESET} ${getSandboxColor(m.sandboxEnabled, m.sandboxAllowNet)}${BOLD}${m.sandboxStatusVal}${RESET}`,
+      'cli-version': `${WHITE}Phiên bản Agy CLI: ${BOLD}${cliVersionVal}${RESET}`,
+      'app-version': `${WHITE}Phiên bản Agy 2.0: ${BOLD}${appVersionVal}${RESET}`,
+      'plugin-version': `${WHITE}Phiên bản Statusline: ${BOLD}${pluginVersionVal}${RESET}`,
+      'plugin-update': pluginUpdateText,
+      'conversation-id': `${WHITE}Mã phiên: ${BOLD}${m.conversationIdShort}${RESET}`,
+      'conversation-title': convTitleVal ? `${WHITE}Tiêu đề phiên: ${BOLD}${convTitleVal}${RESET}` : `${WHITE}Tiêu đề phiên:${RESET} ${GRAY}${BOLD}Không có${RESET}`,
+      'agent-profile': `${WHITE}Hồ sơ tác tử:${RESET} ${BLUE}${BOLD}${m.agentProfileName}${RESET}`,
+      'mode': `${WHITE}Chế độ:${RESET} ${getModeColor(m.mode)}${BOLD}${m.mode}${RESET}`
     }
   };
-  const baseDict = dicts[normLang] || dicts['zh-tw'];
+  const baseDict = dicts[normLang] || dicts['vi'];
 
   const buildIconDict = (iconMap, styleName) => {
     const out = {};
@@ -430,18 +485,20 @@ export function buildI18nDict(lang, m, labelStyle = 'text', itemStyles = undefin
  * @returns {string[]}
  */
 export function formatPluginUpdateNoticeLines(lang, currentTag, latestTag) {
-  const normLang = normalizeLanguage(lang);
+  const normLang = lang ? normalizeLanguage(lang) : 'vi';
   const cur = formatVersionTag(currentTag) || String(currentTag || '');
   const lat = formatVersionTag(latestTag) || String(latestTag || '');
   let msg;
   if (normLang === 'zh-cn') {
     msg = `⚠️ 状态栏有新版本可用（当前 ${cur} → 最新 ${lat}），请执行以下命令更新：`;
+  } else if (normLang === 'zh-tw') {
+    msg = `⚠️ 狀態列有新版本可用（目前 ${cur} → 最新 ${lat}），請執行以下指令更新：`;
   } else if (normLang === 'us') {
     msg = `⚠️ Statusline update available (current ${cur} → latest ${lat}). Run to update:`;
   } else if (normLang === 'jp') {
     msg = `⚠️ ステータスラインの新バージョンが利用可能です（現在 ${cur} → 最新 ${lat}）。以下のコマンドで更新してください：`;
   } else {
-    msg = `⚠️ 狀態列有新版本可用（目前 ${cur} → 最新 ${lat}），請執行以下指令更新：`;
+    msg = `⚠️ Statusline đã có phiên bản mới (hiện tại ${cur} → mới nhất ${lat}). Chạy lệnh sau để cập nhật:`;
   }
   return [
     `${YELLOW}${BOLD}${msg}${RESET}`,
