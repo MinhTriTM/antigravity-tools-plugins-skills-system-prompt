@@ -1,0 +1,30 @@
+{
+  "name": "pandadoc",
+  "version": "1.0.0-agy.51552cac",
+  "description": "Tạo và gửi đề xuất, báo giá và hợp đồng để ký điện tử. Theo dõi tiến độ ký và xác định các tài liệu cần đôn đốc.",
+  "author": {
+    "name": "PandaDoc",
+    "url": "https://www.pandadoc.com"
+  },
+  "keywords": [
+    "pandadoc",
+    "documents",
+    "proposals",
+    "quotes",
+    "contracts",
+    "e-signature",
+    "sales",
+    "legal",
+    "workflow"
+  ],
+  "license": "MIT",
+  "homepage": "https://developers.pandadoc.com/docs/how-to-use-the-pandadoc-mcp-server",
+  "repository": "https://github.com/PandaDoc/mcp-server-guide",
+  "displayName": "PandaDoc",
+  "logo": "./assets/logo.svg",
+  "suggestedPrompts": [
+    "List my 5 most recently modified PandaDoc documents with their status.",
+    "Show my signing pipeline and identify documents that are stuck.",
+    "Find unsigned documents and draft follow-up messages without sending them."
+  ]
+}

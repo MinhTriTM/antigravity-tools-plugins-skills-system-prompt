@@ -1,0 +1,12 @@
+{
+  "name": "laravel-boost",
+  "displayName": "Laravel Boost",
+  "description": "MCP server bộ công cụ phát triển Laravel. Hỗ trợ thông minh cho ứng dụng Laravel gồm lệnh Artisan, truy vấn Eloquent, routing, migration và sinh mã chuẩn framework.",
+  "version": "1.0.0",
+  "logo": "assets/logo.svg",
+  "suggestedPrompts": [
+    "Run diagnostics and inspect Laravel Boost capabilities",
+    "Execute Laravel Boost standard workflow",
+    "Review configuration and settings for Laravel Boost"
+  ]
+}

@@ -1,0 +1,34 @@
+{
+  "name": "railway",
+  "displayName": "Railway",
+  "version": "1.7.0",
+  "description": "Triển khai, cấu hình, giám sát và khắc phục sự cố ứng dụng, cơ sở dữ liệu và hạ tầng trên Railway từ Antigravity với agent skill và MCP server lưu trữ sẵn của Railway.",
+  "logo": "assets/logo.svg",
+  "suggestedPrompts": [
+    "Deploy this app to Railway",
+    "Check the Railway status for this project",
+    "Debug my latest failed Railway deployment"
+  ],
+  "category": "Cloud",
+  "keywords": [
+    "railway",
+    "deployment",
+    "hosting",
+    "infrastructure",
+    "databases",
+    "mcp",
+    "agent-skills"
+  ],
+  "author": {
+    "name": "Railway",
+    "email": "contact@railway.com",
+    "url": "https://railway.com"
+  },
+  "homepage": "https://docs.railway.com/agents",
+  "repository": "https://github.com/railwayapp/railway-skills",
+  "license": "MIT",
+  "skills": [
+    "./skills"
+  ],
+  "mcpServers": "./mcp_config.json"
+}

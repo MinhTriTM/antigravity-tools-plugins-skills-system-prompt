@@ -1,0 +1,12 @@
+{
+  "name": "math-proof",
+  "displayName": "Math Proof",
+  "description": "Hai kỹ năng giải toán khó, đều kết thúc bằng tệp proof.md độc lập: /math-proof:solo để phiên làm việc tự giải từng bước kèm tệp ghi chú; /math-proof:siege xử lý liên tục nhiều giờ qua các vòng sub-agent giám khảo và thực thi, nêu rõ phần nào đã và chưa được chứng minh.",
+  "version": "1.0.0",
+  "logo": "assets/logo.svg",
+  "suggestedPrompts": [
+    "Run diagnostics and inspect Math Proof capabilities",
+    "Execute Math Proof standard workflow",
+    "Review configuration and settings for Math Proof"
+  ]
+}

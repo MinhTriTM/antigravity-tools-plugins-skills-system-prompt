@@ -1,0 +1,18 @@
+{
+  "name": "antigravity-action-launchpad",
+  "displayName": "Antigravity Action Launchpad",
+  "version": "1.0.1",
+  "description": "Ứng dụng MCP Action Launchpad nội tuyến trong khung chat: nút gợi ý bước tiếp theo siêu gọn 1 dòng, trình kiểm tra quyết định Why/What khi di chuột, thẻ ChoicePicker lấy cảm hứng từ A2UI, ô nhập văn bản ngắn nội tuyến, hộp kiểm và cổng phê duyệt 2 bước.",
+  "author": {
+    "name": "Andrew Morris",
+    "url": "https://github.com/404kidwiz"
+  },
+  "homepage": "https://github.com/404kidwiz/antigravity-action-launchpad",
+  "repository": "https://github.com/404kidwiz/antigravity-action-launchpad",
+  "logo": "assets/logo.svg",
+  "suggestedPrompts": [
+    "Show an inline Action Launchpad with clickable next-step options for my current task",
+    "Build a parameter-picker Action Launchpad card with ChoicePicker chips and a short text input",
+    "Present a Propose-Then-Apply approval gate with risk badge, target files, and 2-step confirmation"
+  ]
+}

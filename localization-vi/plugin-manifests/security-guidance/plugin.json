@@ -1,0 +1,12 @@
+{
+  "name": "security-guidance",
+  "displayName": "Security Guidance",
+  "description": "Đánh giá bảo mật cho mã do Antigravity sinh ra. Cảnh báo theo mẫu khi chỉnh sửa, đánh giá diff bằng LLM khi dừng và agent đánh giá commit giúp phát hiện injection, XSS, SSRF, thông tin bí mật hardcode cùng hơn 25 nhóm lỗ hổng khác.",
+  "version": "2.0.21",
+  "logo": "assets/logo.svg",
+  "suggestedPrompts": [
+    "Run diagnostics and inspect Security Guidance capabilities",
+    "Execute Security Guidance standard workflow",
+    "Review configuration and settings for Security Guidance"
+  ]
+}

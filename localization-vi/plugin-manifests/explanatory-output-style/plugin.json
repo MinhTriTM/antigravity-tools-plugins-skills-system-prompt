@@ -1,0 +1,12 @@
+{
+  "name": "explanatory-output-style",
+  "displayName": "Explanatory Output Style",
+  "description": "Bổ sung thông tin mang tính giải thích về các lựa chọn triển khai và mẫu thiết kế codebase (mô phỏng phong cách đầu ra Explanatory đã ngừng hỗ trợ)",
+  "version": "1.0.1",
+  "logo": "assets/logo.svg",
+  "suggestedPrompts": [
+    "Run diagnostics and inspect Explanatory Output Style capabilities",
+    "Execute Explanatory Output Style standard workflow",
+    "Review configuration and settings for Explanatory Output Style"
+  ]
+}

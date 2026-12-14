@@ -1,0 +1,12 @@
+{
+  "name": "math-olympiad",
+  "displayName": "Math Olympiad",
+  "description": "Giải toán thi đấu (IMO, Putnam, USAMO) với cơ chế xác minh đối kháng giúp phát hiện lỗi mà tự kiểm tra thường bỏ sót. Các bộ xác minh ngữ cảnh mới sẽ tấn công chứng minh theo từng mẫu lỗi cụ thể, ưu tiên từ chối có hiệu chỉnh thay vì đoán mò.",
+  "version": "1.0.0",
+  "logo": "assets/logo.svg",
+  "suggestedPrompts": [
+    "Run diagnostics and inspect Math Olympiad capabilities",
+    "Execute Math Olympiad standard workflow",
+    "Review configuration and settings for Math Olympiad"
+  ]
+}

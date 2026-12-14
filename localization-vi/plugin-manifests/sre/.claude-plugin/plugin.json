@@ -1,0 +1,8 @@
+{
+  "name": "sre",
+  "description": "🐉 Các kỹ năng SRE chuyên biệt cho điều tra sự cố gián đoạn, biểu đồ giám sát và phân tích hậu kiểm (post-mortem) trên Google Cloud Platform.",
+  "version": "0.1.25",
+  "author": {
+    "name": "Google"
+  }
+}

@@ -1,0 +1,21 @@
+{
+  "name": "agy-pin-projects",
+  "displayName": "Project Pinboard",
+  "description": "Ghim các dự án Antigravity yêu thích lên bảng khởi chạy cố định với biểu tượng SVG, Emoji hoặc ảnh tải lên tùy chỉnh, tự động nhận diện logo repo, huy hiệu trạng thái phiên trực tiếp và chuyển đổi hội thoại tức thì.",
+  "version": "1.0.0",
+  "author": {
+    "name": "biTQ-m",
+    "url": "https://github.com/biTQ-m"
+  },
+  "homepage": "https://github.com/biTQ-m/agy-pin-projects",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/biTQ-m/agy-pin-projects.git"
+  },
+  "logo": "assets/logo.svg",
+  "suggestedPrompts": [
+    "打开 Project Pinboard 置顶项目看板",
+    "把当前工作区项目置顶，并帮我配一个自定义图标",
+    "扫描本地项目目录图标并整理我的置顶项目列表"
+  ]
+}

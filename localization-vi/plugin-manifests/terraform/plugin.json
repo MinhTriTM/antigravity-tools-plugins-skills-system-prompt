@@ -1,0 +1,12 @@
+{
+  "name": "terraform",
+  "displayName": "Terraform",
+  "description": "Terraform MCP Server cung cấp tích hợp liền mạch với hệ sinh thái Terraform, hỗ trợ tự động hóa và tương tác nâng cao cho phát triển Infrastructure as Code (IaC).",
+  "version": "1.0.0",
+  "logo": "assets/logo.svg",
+  "suggestedPrompts": [
+    "Run diagnostics and inspect Terraform capabilities",
+    "Execute Terraform standard workflow",
+    "Review configuration and settings for Terraform"
+  ]
+}

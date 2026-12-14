@@ -1,0 +1,30 @@
+{
+  "$schema": "https://antigravity.google/schemas/v1/plugin.json",
+  "name": "sre",
+  "displayName": "Google Cloud SRE",
+  "version": "0.1.25",
+  "description": "Kỹ năng Site Reliability Engineering (SRE) cho Google Cloud: điều tra sự cố, quản lý SLO, biểu đồ Cloud Monitoring, kiểm toán log và phân tích hậu kiểm (postmortem).",
+  "logo": "assets/logo.svg",
+  "author": {
+    "name": "Google Cloud Platform"
+  },
+  "homepage": "https://github.com/GoogleCloudPlatform/sre-plugin#readme",
+  "repository": "https://github.com/GoogleCloudPlatform/sre-plugin",
+  "license": "Apache-2.0",
+  "keywords": [
+    "sre",
+    "google-cloud",
+    "gcp",
+    "incident-response",
+    "monitoring",
+    "logging",
+    "slo",
+    "postmortem",
+    "gke"
+  ],
+  "suggestedPrompts": [
+    "Investigate a production outage on my GKE cluster and suggest safe mitigations",
+    "Audit my Google Cloud services and set up availability and latency SLOs",
+    "Generate a data-backed postmortem with incident graphs from Cloud Logging and Monitoring"
+  ]
+}

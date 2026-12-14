@@ -1,0 +1,12 @@
+{
+  "description": "Công cụ hóa tin học RDKit, phân tích phản ứng và tính chất, cùng ChEMBL và PubChem để làm việc với phân tử, đặc tính và dữ liệu hoạt tính sinh học.",
+  "displayName": "Chemistry",
+  "logo": "logo.svg",
+  "name": "chemistry",
+  "suggestedPrompts": [
+    "Launch an interactive viewer compare these 8 approved COX-1/COX-2 NSAIDs and analgesics: Aspirin, Ibuprofen, Naproxen, Celecoxib, Rofecoxib, Etoricoxib, Diclofenac, and Indomethacin.",
+    "Show me the two-step mechanism for the synthesis of aspirin from salicylic acid and acetic anhydride.",
+    "Can you show me the resonance structures of pyrrole?"
+  ],
+  "version": "1.0.1"
+}

@@ -1,0 +1,12 @@
+{
+  "name": "mcp-tunnels",
+  "displayName": "Mcp Tunnels",
+  "description": "Kết nối Antigravity tới MCP server riêng tư thông qua đường hầm MCP thuộc Hệ sinh thái Google Antigravity. Hướng dẫn trọn vẹn quickstart Docker Compose: chứng chỉ, cấu hình proxy, cloudflared và máy chủ mẫu có thể kiểm chứng.",
+  "version": "1.0.0",
+  "logo": "assets/logo.svg",
+  "suggestedPrompts": [
+    "Run diagnostics and inspect Mcp Tunnels capabilities",
+    "Execute Mcp Tunnels standard workflow",
+    "Review configuration and settings for Mcp Tunnels"
+  ]
+}

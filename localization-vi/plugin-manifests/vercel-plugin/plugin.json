@@ -1,0 +1,30 @@
+{
+  "name": "vercel-plugin",
+  "displayName": "Vercel",
+  "version": "0.55.0-agy.4b94cb5a",
+  "description": "Xây dựng và triển khai ứng dụng web cùng AI agent trên Vercel với kỹ năng cho Next.js, AI SDK và dịch vụ đám mây, cùng Vercel MCP server chính thức.",
+  "logo": "assets/vercel-antigravity.svg",
+  "suggestedPrompts": [
+    "Help me deploy this app to Vercel",
+    "Investigate my latest failed Vercel deployment",
+    "Build an AI agent with the Vercel AI SDK"
+  ],
+  "keywords": [
+    "vercel",
+    "nextjs",
+    "ai-sdk",
+    "deployment",
+    "serverless",
+    "mcp"
+  ],
+  "author": {
+    "name": "Vercel",
+    "url": "https://vercel.com"
+  },
+  "homepage": "https://github.com/vercel/vercel-plugin#readme",
+  "repository": "https://github.com/vercel/vercel-plugin",
+  "license": "Apache-2.0",
+  "skills": [
+    "./skills"
+  ]
+}

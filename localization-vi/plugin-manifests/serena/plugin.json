@@ -1,0 +1,12 @@
+{
+  "name": "serena",
+  "displayName": "Serena",
+  "description": "MCP server phân tích mã ngữ nghĩa cung cấp khả năng hiểu mã thông minh, gợi ý tái cấu trúc và điều hướng codebase thông qua tích hợp giao thức LSP.",
+  "version": "1.0.0",
+  "logo": "assets/logo.svg",
+  "suggestedPrompts": [
+    "Run diagnostics and inspect Serena capabilities",
+    "Execute Serena standard workflow",
+    "Review configuration and settings for Serena"
+  ]
+}

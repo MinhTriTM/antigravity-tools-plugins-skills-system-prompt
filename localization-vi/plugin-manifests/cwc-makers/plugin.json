@@ -1,0 +1,12 @@
+{
+  "name": "cwc-makers",
+  "displayName": "Cwc Makers",
+  "description": "Thiết lập nhanh chóng cho Code-with-Antigravity Makers Cardputer: chỉ một lệnh /maker-setup để clone repo build-with-claude, nạp firmware UIFlow và cài đặt gói ứng dụng Antigravity Buddy lên thiết bị M5Stack Cardputer-Adv mới kết nối.",
+  "version": "1.0.0",
+  "logo": "assets/logo.svg",
+  "suggestedPrompts": [
+    "Run diagnostics and inspect Cwc Makers capabilities",
+    "Execute Cwc Makers standard workflow",
+    "Review configuration and settings for Cwc Makers"
+  ]
+}

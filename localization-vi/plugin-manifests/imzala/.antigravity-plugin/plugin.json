@@ -1,0 +1,48 @@
+{
+  "$schema": "https://antigravity.google/schemas/v1/plugin.json",
+  "name": "imzala",
+  "displayName": "imzala: Hukuk, Karar & Kanun",
+  "version": "1.1.9",
+  "description": "Công cụ pháp lý, án lệ, hợp đồng & hòa giải Thổ Nhĩ Kỳ (kho lưu trữ luật, án lệ, văn bản pháp quy, hợp đồng, đơn từ, ý kiến pháp lý, luật sư và hòa giải viên Thổ Nhĩ Kỳ): 11,7 triệu phán quyết Yargıtay, Danıştay, AYM & hội đồng, 26 công cụ MCP, xác minh trích dẫn & nguyên văn, bộ tính toán pháp lý 19 chế độ, thi hành án, bồi thường, thuê mướn & UYAP UDF.",
+  "logo": "assets/antigravity-logo.png",
+  "suggestedPrompts": [
+    "Belirsiz alacak davasında ıslah konusunda Yargıtay ne diyor?",
+    "Bu kira veya iş sözleşmesindeki maddeleri TBK ve güncel Yargıtay kararlarına göre denetle.",
+    "İş uyuşmazlığı arabuluculuk dava şartı süresini ve anlaşma tutanağı kalemlerini hesapla."
+  ],
+  "author": {
+    "name": "imzala.net",
+    "email": "imza@imzala.net",
+    "url": "https://imzala.net"
+  },
+  "homepage": "https://imzala.net/yapay-zeka",
+  "repository": "https://github.com/asimokat/imzala-eklenti",
+  "license": "MIT",
+  "keywords": [
+    "hukuk",
+    "avukat",
+    "arabulucu",
+    "arabuluculuk",
+    "içtihat",
+    "ictihat",
+    "mevzuat",
+    "kanun",
+    "karar",
+    "emsal karar",
+    "yargı",
+    "yargıtay",
+    "danıştay",
+    "aym",
+    "sözleşme",
+    "dilekçe",
+    "mütalaa",
+    "icra",
+    "tazminat",
+    "kira",
+    "türk hukuku",
+    "turkish law",
+    "case law",
+    "legal",
+    "contract"
+  ]
+}

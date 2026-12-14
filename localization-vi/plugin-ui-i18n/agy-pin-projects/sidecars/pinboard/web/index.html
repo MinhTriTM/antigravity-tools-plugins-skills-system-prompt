@@ -1,0 +1,344 @@
+<!doctype html>
+<html lang="vi">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Bảng ghim dự án</title>
+  <link rel="stylesheet" href="/styles.css" />
+  <script src="/preload.js"></script>
+</head>
+<body>
+  <div class="app-shell">
+    <!-- Top Header -->
+    <header class="topbar">
+      <div class="brand-row">
+        <div class="brand-title-wrap">
+          <span class="brand-glyph" id="brandGlyph"></span>
+          <h1 class="brand-title">Bảng ghim</h1>
+          <span class="stat-pill" id="pinnedCountPill" title="Số dự án đã ghim">0 đã ghim</span>
+          <span class="stat-pill active hidden" id="activeCountPill" title="Số dự án đang chạy Agent">✦ 0 hoạt động</span>
+        </div>
+        <div class="topbar-actions">
+          <div class="view-switch" role="group" aria-label="Chuyển chế độ xem">
+            <button type="button" class="icon-toggle active" id="btnViewList" title="Chế độ danh sách gọn"></button>
+            <button type="button" class="icon-toggle" id="btnViewGrid" title="Chế độ lưới thẻ"></button>
+          </div>
+          <button type="button" class="btn-ghost-sm" id="btnManageGroups" title="Tạo mới và quản lý nhóm dự án">
+            <span id="groupBtnIcon" class="btn-inline-svg"></span>
+            <span>Nhóm</span>
+          </button>
+          <button type="button" class="btn-primary-sm" id="btnAddProject" title="Thêm thủ công và ghim thư mục dự án cục bộ">
+            <span>+ Dự án</span>
+          </button>
+        </div>
+      </div>
+
+      <div class="search-row">
+        <div class="search-box">
+          <span class="search-icon" id="searchIconSlot"></span>
+          <input
+            type="text"
+            id="searchInput"
+            placeholder="Tìm dự án, nhóm, đường dẫn hoặc phiên (nhấn / để focus)…"
+            autocomplete="off"
+            spellcheck="false"
+          />
+          <button type="button" class="search-clear hidden" id="btnClearSearch" title="Xóa tìm kiếm">×</button>
+        </div>
+      </div>
+
+      <div class="filter-chips hidden" id="filterChips"></div>
+    </header>
+
+    <!-- Main Scrollable Canvas -->
+    <main class="main-scroll" id="mainScroll">
+      <!-- Pinned Section -->
+      <section class="board-section" id="pinnedSection">
+        <div class="section-header">
+          <div class="section-label">
+            <span class="pin-dot"></span>
+            <span>Bảng đã ghim</span>
+          </div>
+          <div class="section-tools">
+            <button type="button" class="link-action hidden" id="btnExpandCollapseGroups">Thu gọn tất cả</button>
+            <div class="mini-seg" id="pinnedModeSeg">
+              <button type="button" class="mini-seg-btn active" data-pin-mode="grouped">Theo nhóm</button>
+              <button type="button" class="mini-seg-btn" data-pin-mode="flat">Không nhóm</button>
+            </div>
+          </div>
+        </div>
+        <div id="pinnedContainer" class="pinned-root"></div>
+      </section>
+
+      <!-- Unpinned / Discovered Section -->
+      <section class="board-section" id="unpinnedSection">
+        <div class="section-header-row">
+          <button type="button" class="section-toggle-btn" id="btnToggleUnpinned">
+            <span class="chevron-slot" id="unpinnedChevron"></span>
+            <span>Dự án khác đã phát hiện</span>
+            <span class="muted-count" id="unpinnedCountLabel">0</span>
+          </button>
+          <div class="section-tools" id="discoveredHeaderTools">
+            <button type="button" class="link-action hidden" id="btnExpandCollapseDiscovered">Thu gọn tất cả</button>
+            <div class="mini-seg" id="discoveredModeSeg">
+              <button type="button" class="mini-seg-btn active" data-disc-mode="folder" title="Tự động gom nhóm theo thư mục cha của workspace">Theo thư mục</button>
+              <button type="button" class="mini-seg-btn" data-disc-mode="custom" title="Phân loại theo nhóm dự án tùy chỉnh">Theo nhóm</button>
+              <button type="button" class="mini-seg-btn" data-disc-mode="flat" title="Hiển thị trải phẳng không gom nhóm">Không nhóm</button>
+            </div>
+          </div>
+        </div>
+        <div id="unpinnedContainer" class="pinned-root"></div>
+      </section>
+    </main>
+  </div>
+
+  <!-- Floating Quick Group Assignment Popover -->
+  <div class="group-popover hidden" id="groupPopover">
+    <div class="popover-header-row">
+      <span class="popover-title">Chuyển vào nhóm dự án</span>
+      <label class="popover-pin-check hidden" id="popoverPinCheckWrap">
+        <input type="checkbox" id="chkPopoverAlsoPin" checked />
+        <span>Ghim đồng thời</span>
+      </label>
+    </div>
+    <div class="popover-list" id="groupPopoverList"></div>
+    <div class="popover-new-row">
+      <input type="text" id="inputQuickNewGroup" placeholder="+ Nhập tên nhóm mới rồi nhấn Enter…" maxlength="48" />
+      <button type="button" class="btn-mini-confirm" id="btnQuickCreateGroup">Tạo</button>
+    </div>
+  </div>
+
+  <!-- Group Manager Modal -->
+  <div class="modal-backdrop hidden" id="groupModalBackdrop">
+    <div class="modal-card compact-wide" role="dialog" aria-modal="true" aria-labelledby="groupModalTitle">
+      <div class="modal-header">
+        <div>
+          <h2 class="modal-title" id="groupModalTitle">Quản lý nhóm dự án</h2>
+          <p class="modal-sub">Tạo hoặc chỉnh sửa nhóm, hỗ trợ tùy chỉnh biểu tượng, màu sắc và thứ tự hiển thị</p>
+        </div>
+        <button type="button" class="modal-close" id="btnCloseGroupModal" title="Đóng (Esc)">×</button>
+      </div>
+
+      <div class="modal-body">
+        <div class="group-editor-box">
+          <div class="editor-box-header">
+            <span id="groupFormModeTitle">Tạo nhóm dự án mới</span>
+            <button type="button" class="link-action hidden" id="btnCancelEditGroup">Hủy sửa, quay lại tạo mới</button>
+          </div>
+          <div class="group-form-row">
+            <input
+              type="text"
+              id="inputGroupIcon"
+              class="group-emoji-input"
+              placeholder="🧩"
+              maxlength="4"
+              title="Biểu tượng Emoji cho nhóm (tùy chọn)"
+            />
+            <input
+              type="text"
+              id="inputGroupName"
+              class="group-name-input"
+              placeholder="Tên nhóm (vd: Dự án lõi / Plugin AGY / Cá nhân)"
+              maxlength="48"
+            />
+            <button type="button" class="btn-primary-sm" id="btnSubmitGroupForm">Tạo nhóm</button>
+          </div>
+          <div class="group-quick-emojis" id="groupEmojiStrip"></div>
+          <div class="palette-row left-align" id="groupColorRow"></div>
+        </div>
+
+        <div class="existing-groups-wrap">
+          <div class="sub-heading">Danh sách nhóm hiện có</div>
+          <div id="managerGroupList" class="manager-group-list"></div>
+        </div>
+      </div>
+
+      <div class="modal-footer">
+        <span class="footer-note">Xóa nhóm không làm mất dự án; các dự án bên trong sẽ tự động chuyển về «Chưa phân nhóm»</span>
+        <button type="button" class="btn-ghost" id="btnDoneGroupModal">Xong</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Custom Icon & Metadata Studio Modal -->
+  <div class="modal-backdrop hidden" id="iconModalBackdrop">
+    <div class="modal-card" role="dialog" aria-modal="true" aria-labelledby="iconModalTitle">
+      <div class="modal-header">
+        <div>
+          <h2 class="modal-title" id="iconModalTitle">Tùy chỉnh biểu tượng &amp; nhóm dự án</h2>
+          <p class="modal-sub" id="iconModalPath"></p>
+        </div>
+        <button type="button" class="modal-close" id="btnCloseIconModal" title="Đóng (Esc)">×</button>
+      </div>
+
+      <div class="modal-body">
+        <!-- Live Preview Banner -->
+        <div class="preview-stage">
+          <div class="preview-card-demo">
+            <div id="iconLivePreview" class="proj-badge size-lg"></div>
+            <div class="preview-meta">
+              <div class="preview-title-line">
+                <span id="previewTitleText" class="preview-name">Dự án</span>
+                <span id="previewGroupPill" class="tag-pill hidden"></span>
+              </div>
+              <div id="previewSubText" class="preview-sub">Nhấn chọn biểu tượng, nhóm, bảng màu và nền bên dưới để xem trước trực tiếp</div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Alias & Group Selector -->
+        <div class="form-grid-2">
+          <label class="field-label">
+            <span>Tên hiển thị (bí danh tùy chọn)</span>
+            <input type="text" id="inputAlias" placeholder="Để trống để dùng tên thư mục mặc định" maxlength="80" />
+          </label>
+          <label class="field-label">
+            <span>Nhóm (chọn có sẵn hoặc nhập mới)</span>
+            <input
+              type="text"
+              id="inputProjectGroupName"
+              list="existingGroupsDatalist"
+              placeholder="Để trống nếu chưa phân nhóm; nhập tên mới để tự tạo"
+              maxlength="48"
+            />
+            <datalist id="existingGroupsDatalist"></datalist>
+          </label>
+        </div>
+        <div class="modal-group-pills hidden" id="studioGroupPills"></div>
+
+        <!-- Icon Source Tabs -->
+        <div class="studio-tabs" id="studioTabs">
+          <button type="button" class="studio-tab active" data-tab="svg">Thư viện SVG</button>
+          <button type="button" class="studio-tab" data-tab="emoji">Emoji / Chữ cái</button>
+          <button type="button" class="studio-tab" data-tab="upload">Tải ảnh / SVG</button>
+          <button type="button" class="studio-tab" data-tab="auto">Tự động / Logo repo</button>
+        </div>
+
+        <!-- Tab Panel: Built-in Vector SVGs -->
+        <div class="tab-pane" id="tabPaneSvg">
+          <div class="svg-picker-grid" id="svgPickerGrid"></div>
+        </div>
+
+        <!-- Tab Panel: Emoji & Monogram -->
+        <div class="tab-pane hidden" id="tabPaneEmoji">
+          <div class="emoji-input-row">
+            <input
+              type="text"
+              id="inputCustomEmoji"
+              placeholder="Nhập Emoji bất kỳ hoặc 1~3 ký tự viết tắt (vd: 🚀, AGY, FE)"
+              maxlength="8"
+            />
+          </div>
+          <div class="emoji-quick-grid" id="emojiQuickGrid"></div>
+        </div>
+
+        <!-- Tab Panel: Upload Image or Paste SVG -->
+        <div class="tab-pane hidden" id="tabPaneUpload">
+          <label class="upload-dropzone" id="uploadDropzone">
+            <input
+              type="file"
+              id="fileUploadInput"
+              accept=".svg,.png,.jpg,.jpeg,.webp,.gif,.ico,image/*"
+              class="hidden"
+            />
+            <div class="dropzone-title">Nhấn để chọn tệp biểu tượng cục bộ, hoặc kéo thả / dán ảnh (Ctrl+V / ⌘V)</div>
+            <div class="dropzone-hint">Hỗ trợ SVG, PNG, JPG, WebP, GIF, ICO (tối đa 2MB, lưu trữ cục bộ)</div>
+          </label>
+          <div class="svg-paste-wrap">
+            <textarea
+              id="textareaSvgCode"
+              rows="3"
+              placeholder="Hoặc dán trực tiếp mã nguồn vector <svg ...>...</svg> tại đây…"
+              spellcheck="false"
+            ></textarea>
+            <button type="button" class="btn-secondary-sm" id="btnApplySvgCode">Áp dụng mã SVG</button>
+          </div>
+        </div>
+
+        <!-- Tab Panel: Auto / Repo Logo -->
+        <div class="tab-pane hidden" id="tabPaneAuto">
+          <div class="auto-options">
+            <button type="button" class="auto-choice-card" id="btnUseRepoLogo">
+              <div class="auto-choice-title">Dùng biểu tượng Logo sẵn có của repo</div>
+              <div class="auto-choice-desc" id="repoLogoStatusText">Tự động đọc assets/logo.svg hoặc icon.png trong thư mục dự án</div>
+            </button>
+            <button type="button" class="auto-choice-card" id="btnUseSmartStack">
+              <div class="auto-choice-title">Tự nhận diện biểu tượng theo công nghệ</div>
+              <div class="auto-choice-desc">Ưu tiên khớp Logo repo; nếu không có sẽ tự chọn biểu tượng theo ngôn ngữ/framework</div>
+            </button>
+          </div>
+        </div>
+
+        <!-- Badge Style & Palette Controls -->
+        <div class="style-controls">
+          <div class="control-row">
+            <span class="control-label">Chất liệu nền</span>
+            <div class="style-segmented" id="styleSegmented">
+              <button type="button" class="seg-btn active" data-style="soft">Kính mờ dịu</button>
+              <button type="button" class="seg-btn" data-style="solid">Chuyển sắc đặc</button>
+              <button type="button" class="seg-btn" data-style="raw">Ảnh gốc không khung</button>
+            </div>
+          </div>
+
+          <div class="control-row">
+            <span class="control-label">Bảng màu</span>
+            <div class="palette-row" id="paletteRow"></div>
+          </div>
+        </div>
+      </div>
+
+      <div class="modal-footer">
+        <button type="button" class="btn-ghost" id="btnResetProjectMeta">Khôi phục mặc định</button>
+        <div class="footer-right">
+          <button type="button" class="btn-ghost" id="btnCancelIconModal">Hủy</button>
+          <button type="button" class="btn-primary" id="btnSaveIconModal">Lưu thay đổi</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Add Manual Project Modal -->
+  <div class="modal-backdrop hidden" id="addModalBackdrop">
+    <div class="modal-card compact" role="dialog" aria-modal="true" aria-labelledby="addModalTitle">
+      <div class="modal-header">
+        <div>
+          <h2 class="modal-title" id="addModalTitle">Thêm thủ công và ghim dự án cục bộ</h2>
+          <p class="modal-sub">Ngay cả khi chưa có lịch sử hội thoại, vẫn có thể ghim kho mã nguồn hay dùng vào nhóm chỉ định</p>
+        </div>
+        <button type="button" class="modal-close" id="btnCloseAddModal">×</button>
+      </div>
+      <div class="modal-body">
+        <label class="field-label">
+          <span>Đường dẫn thư mục cục bộ</span>
+          <input type="text" id="inputNewFolderPath" placeholder="Ví dụ: C:\Users\... hoặc ~/AI/my-project" />
+        </label>
+        <div class="form-grid-2">
+          <label class="field-label">
+            <span>Tên hiển thị (tùy chọn)</span>
+            <input type="text" id="inputNewAlias" placeholder="Để trống để lấy tên thư mục" />
+          </label>
+          <label class="field-label">
+            <span>Đưa vào nhóm (tùy chọn)</span>
+            <input
+              type="text"
+              id="inputNewGroupName"
+              list="existingGroupsDatalist"
+              placeholder="Chọn hoặc nhập nhóm mới"
+            />
+          </label>
+        </div>
+      </div>
+      <div class="modal-footer">
+        <span></span>
+        <div class="footer-right">
+          <button type="button" class="btn-ghost" id="btnCancelAddModal">Hủy</button>
+          <button type="button" class="btn-primary" id="btnConfirmAddModal">Thêm và ghim</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div id="toast" class="toast"></div>
+  <script src="/app.js"></script>
+</body>
+</html>

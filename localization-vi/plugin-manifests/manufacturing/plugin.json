@@ -1,0 +1,12 @@
+{
+  "name": "manufacturing",
+  "displayName": "Claude for Manufacturing",
+  "description": "Plugin cho ngành sản xuất. Các kỹ năng phục vụ vận hành thực tế tại nhà máy: gộp dữ liệu xuất và hệ thống thành một bộ dữ liệu, báo giá gia công theo đơn từ bản vẽ, lập báo cáo không phù hợp (NCR) và 8D, chẩn đoán sự cố dừng máy và báo cáo số liệu đầu ngày. Hoạt động với Microsoft 365, Oracle NetSuite, Infor M3 và Autodesk Fusion sau khi kết nối, kết nối các hệ thống khác qua custom-connector và chạy trên tệp xuất định kỳ khi hệ thống không có connector. Cài đặt rồi yêu cầu Antigravity hướng dẫn thiết lập ban đầu.",
+  "version": "1.0.0",
+  "logo": "assets/logo.svg",
+  "suggestedPrompts": [
+    "Set us up: configure ERP, CAD, CMMS and plant exports",
+    "Run the morning plant pulse production report for yesterday",
+    "Diagnose machine breakdown from sensor window and work orders"
+  ]
+}

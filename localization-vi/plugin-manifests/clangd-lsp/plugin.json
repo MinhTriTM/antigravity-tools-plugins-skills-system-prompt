@@ -1,0 +1,12 @@
+{
+  "name": "clangd-lsp",
+  "displayName": "C/C++ Language Server (Clangd)",
+  "description": "Tích hợp language server C/C++ (clangd) cho Google Antigravity, cung cấp chẩn đoán AST, hỗ trợ thông minh mã nguồn và định dạng mã.",
+  "version": "1.0.0",
+  "logo": "assets/logo.svg",
+  "suggestedPrompts": [
+    "Check C/C++ Language Server (Clangd) status and server diagnostics",
+    "Find references and definitions in .c files",
+    "Run type checking and code analysis with clangd"
+  ]
+}

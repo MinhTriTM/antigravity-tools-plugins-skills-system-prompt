@@ -1,0 +1,12 @@
+{
+  "name": "learning-output-style",
+  "displayName": "Learning Output Style",
+  "description": "Chế độ học tập tương tác yêu cầu người dùng đóng góp mã nguồn có ý nghĩa tại các điểm quyết định (mô phỏng phong cách đầu ra Learning chưa phát hành).",
+  "version": "1.0.1",
+  "logo": "assets/logo.svg",
+  "suggestedPrompts": [
+    "Run diagnostics and inspect Learning Output Style capabilities",
+    "Execute Learning Output Style standard workflow",
+    "Review configuration and settings for Learning Output Style"
+  ]
+}

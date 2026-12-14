@@ -1,0 +1,27 @@
+{
+  "name": "linear",
+  "displayName": "Linear",
+  "version": "1.0.0-agy.4dbbe23f",
+  "description": "Hệ thống phát triển sản phẩm cho đội ngũ và agent. Quản lý issue, dự án và tài liệu trên không gian làm việc Linear từ Antigravity.",
+  "author": {
+    "name": "Linear",
+    "email": "support@linear.app",
+    "url": "https://linear.app"
+  },
+  "homepage": "https://linear.app/docs/mcp",
+  "repository": "https://github.com/linear/antigravity-plugin",
+  "logo": "assets/logo.svg",
+  "category": "Productivity",
+  "keywords": [
+    "linear",
+    "issues",
+    "projects",
+    "productivity"
+  ],
+  "mcpServers": "./mcp_config.json",
+  "suggestedPrompts": [
+    "Show my assigned Linear issues, grouped by priority.",
+    "Summarize recent updates to my Linear projects.",
+    "Find Linear issues related to the code I am working on."
+  ]
+}

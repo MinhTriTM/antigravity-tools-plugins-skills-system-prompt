@@ -1,0 +1,25 @@
+{
+  "name": "sentry",
+  "displayName": "Sentry",
+  "version": "1.4.6",
+  "description": "Thiết lập giám sát Sentry, điều tra lỗi môi trường production và cấu hình cảnh báo cùng bản phát hành với kỹ năng chuyên sâu và ngữ cảnh trực tiếp từ các dự án Sentry của bạn.",
+  "logo": "assets/logo.svg",
+  "suggestedPrompts": [
+    "Set up Sentry in this project",
+    "Investigate my most frequent production errors",
+    "Configure alerts for my Sentry project"
+  ],
+  "keywords": [
+    "sentry",
+    "debugging",
+    "monitoring",
+    "error-tracking"
+  ],
+  "author": {
+    "name": "Sentry",
+    "url": "https://sentry.io"
+  },
+  "homepage": "https://sentry.io",
+  "repository": "https://github.com/getsentry/plugin-antigravity",
+  "license": "MIT"
+}

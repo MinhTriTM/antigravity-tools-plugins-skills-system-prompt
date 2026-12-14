@@ -1,0 +1,12 @@
+{
+  "name": "csharp-lsp",
+  "displayName": "C# Language Server",
+  "description": "Tích hợp language server C# cho Google Antigravity, cung cấp phân tích ngữ nghĩa, gợi ý hoàn thành mã và chẩn đoán Roslyn.",
+  "version": "1.0.0",
+  "logo": "assets/logo.svg",
+  "suggestedPrompts": [
+    "Check C# Language Server status and server diagnostics",
+    "Find references and definitions in .cs files",
+    "Run type checking and code analysis with csharp-ls"
+  ]
+}

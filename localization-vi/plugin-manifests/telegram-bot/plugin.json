@@ -1,0 +1,7 @@
+{
+  "name": "telegram-bot",
+  "displayName": "Telegram Bot",
+  "version": "1.0.0",
+  "description": "Cầu nối Telegram bot hai chiều cho Antigravity hỗ trợ Groups/Topics, tách Markdown thông minh, tiến độ Plan/Subagents trực tiếp, truyền tệp và tóm tắt diff.",
+  "logo": "assets/logo.svg"
+}

@@ -1,0 +1,12 @@
+{
+  "name": "playground",
+  "displayName": "Playground",
+  "description": "Tạo HTML playground tương tác — trình khám phá đơn tệp độc lập có bộ điều khiển trực quan, xem trước trực tiếp và đầu ra prompt kèm nút sao chép.",
+  "version": "1.0.0",
+  "logo": "assets/logo.svg",
+  "suggestedPrompts": [
+    "Run diagnostics and inspect Playground capabilities",
+    "Execute Playground standard workflow",
+    "Review configuration and settings for Playground"
+  ]
+}

@@ -1,0 +1,11 @@
+{
+  "name": "agy-claude-style",
+  "displayName": "AGY Claude Style",
+  "version": "5.0.2",
+  "description": "Giao diện studio Claude Code, color token tùy biến, hình nền video/ảnh cục bộ động, thanh timeline Rewind, đồng hồ đo quota/context vòng kép, bản địa hóa Swarm 5 ngôn ngữ và bảng điều khiển Aux Pane gốc cho Google Antigravity.",
+  "logo": "assets/logo.svg",
+  "repository": "https://github.com/0DNANCY/agy-claude-style",
+  "suggestedPrompts": [
+    "打开 AGY Claude Style 控制面板并查看当前配置状态"
+  ]
+}

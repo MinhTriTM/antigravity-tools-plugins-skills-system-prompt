@@ -1,0 +1,28 @@
+{
+  "name": "capcut",
+  "displayName": "CapCut",
+  "version": "0.3.3-agy.1",
+  "description": "Plugin CapCut chuyển đổi cho Antigravity CLI: dựng & hậu kỳ video bằng AI, phụ đề song ngữ, video đồ họa chuyển động (HyperFrames), tạo slide PPTX/PDF/PNG, sinh ảnh/video AI và tìm template trending qua CapCut MCP.",
+  "author": {
+    "name": "CapCut (Adapted for Antigravity CLI)",
+    "url": "https://www.capcut.com"
+  },
+  "homepage": "https://www.capcut.com",
+  "keywords": [
+    "capcut",
+    "mcp",
+    "video-editing",
+    "motion-video",
+    "presentation-slides",
+    "image-generation",
+    "templates",
+    "captions",
+    "antigravity"
+  ],
+  "suggestedPrompts": [
+    "Kiểm tra kết nối tài khoản CapCut của tôi (capcut_get_profile)",
+    "Tìm các mẫu CapCut trending cho video giới thiệu ứng dụng AI nông nghiệp",
+    "Tạo video motion explainer 30 giây giải thích kiến trúc YOLO + Knowledge Graph"
+  ],
+  "logo": "assets/logo.svg"
+}

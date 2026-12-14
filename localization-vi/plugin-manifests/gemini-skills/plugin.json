@@ -1,0 +1,20 @@
+{
+  "name": "gemini-skills",
+  "version": "2.11.0",
+  "description": "Thư viện các skill cho Gemini API, SDK và tương tác với mô hình.",
+  "author": {
+    "name": "Google"
+  },
+  "repository": "https://github.com/google-gemini/gemini-skills",
+  "license": "Apache-2.0",
+  "keywords": [
+    "gemini",
+    "gemini-api",
+    "google-genai",
+    "skills",
+    "ai",
+    "interactions-api",
+    "live-api",
+    "genie-4"
+  ]
+}

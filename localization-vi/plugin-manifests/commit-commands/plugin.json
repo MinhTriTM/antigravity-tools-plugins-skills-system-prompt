@@ -1,0 +1,12 @@
+{
+  "name": "commit-commands",
+  "displayName": "Commit Commands",
+  "description": "Tinh gọn quy trình Git với các lệnh đơn giản để commit, push và tạo pull request",
+  "version": "1.0.1",
+  "logo": "assets/logo.svg",
+  "suggestedPrompts": [
+    "Run diagnostics and inspect Commit Commands capabilities",
+    "Execute Commit Commands standard workflow",
+    "Review configuration and settings for Commit Commands"
+  ]
+}

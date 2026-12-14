@@ -1,0 +1,22 @@
+{
+  "$schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
+  "name": "ultrafast",
+  "version": "0.3.0",
+  "description": "Shader, 3D, kiểu chữ chuyển động và quang học máy ảnh do agent viết và kết xuất trên GPU. Bao gồm kỹ năng ultrafast (định dạng tài liệu và vòng lặp kiểm tra, xem, đánh giá và xuất) và MCP server cục bộ uf mcp với 20 công cụ. Cần lệnh uf: curl -fsSL https://ultrafast.mov/install.sh | sh",
+  "author": {
+    "name": "ultrafast",
+    "url": "https://ultrafast.mov"
+  },
+  "homepage": "https://ultrafast.mov",
+  "repository": "https://github.com/ultrafastmov/ultrafast",
+  "license": "Apache-2.0 OR MIT",
+  "keywords": [
+    "video",
+    "video-generation",
+    "motion-graphics",
+    "rendering",
+    "gpu",
+    "mcp",
+    "agent-skills"
+  ]
+}

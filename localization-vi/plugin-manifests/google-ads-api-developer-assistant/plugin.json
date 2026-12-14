@@ -1,0 +1,5 @@
+{
+  "name": "google-ads-api-developer-assistant",
+  "version": "4.0.0",
+  "description": "Cung cấp các năng lực chuyên sâu về Google Ads API: phân tích tĩnh GAQL & chạy thử trực tiếp, kiểm tra đối tượng Protobuf, chẩn đoán chuyển đổi, bộ lọc trang web PMax, truy xuất cây phân cấp tài khoản MCC, khám phá & đồng bộ phiên bản client library, hướng dẫn tương tác và sinh mã Python chuẩn Ruff."
+}

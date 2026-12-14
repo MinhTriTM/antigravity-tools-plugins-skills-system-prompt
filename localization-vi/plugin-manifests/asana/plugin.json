@@ -1,0 +1,12 @@
+{
+  "name": "asana",
+  "displayName": "Asana",
+  "description": "Tích hợp quản lý dự án Asana. Kết nối Google Antigravity với máy chủ MCP V2 của Asana (https://mcp.asana.com/v2/mcp) để tạo và quản lý tác vụ, tìm kiếm dự án, cập nhật người phụ trách và theo dõi tiến độ. Yêu cầu thiết lập một lần ứng dụng Asana OAuth của riêng bạn — chạy /asana-setup sau khi cài đặt.",
+  "version": "1.0.0",
+  "logo": "assets/logo.svg",
+  "suggestedPrompts": [
+    "Run diagnostics and inspect Asana capabilities",
+    "Execute Asana standard workflow",
+    "Review configuration and settings for Asana"
+  ]
+}

@@ -1,0 +1,12 @@
+{
+  "name": "antigravity-plugin-dev",
+  "displayName": "Antigravity Plugin Dev",
+  "description": "Bộ công cụ phát triển plugin gồm các skill để tạo agent, lệnh, hook, tích hợp MCP và hướng dẫn toàn diện về cấu trúc plugin",
+  "version": "0.1.2",
+  "logo": "assets/logo.svg",
+  "suggestedPrompts": [
+    "Run diagnostics and inspect Antigravity Plugin Dev capabilities",
+    "Execute Antigravity Plugin Dev standard workflow",
+    "Review configuration and settings for Antigravity Plugin Dev"
+  ]
+}

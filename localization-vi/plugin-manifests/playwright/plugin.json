@@ -1,0 +1,12 @@
+{
+  "name": "playwright",
+  "displayName": "Playwright",
+  "description": "MCP server tự động hóa trình duyệt và kiểm thử đầu cuối (end-to-end) của Microsoft. Cho phép Antigravity tương tác với trang web, chụp màn hình, điền biểu mẫu, nhấp phần tử và chạy quy trình kiểm thử trình duyệt tự động.",
+  "version": "1.0.0",
+  "logo": "assets/logo.svg",
+  "suggestedPrompts": [
+    "Run diagnostics and inspect Playwright capabilities",
+    "Execute Playwright standard workflow",
+    "Review configuration and settings for Playwright"
+  ]
+}

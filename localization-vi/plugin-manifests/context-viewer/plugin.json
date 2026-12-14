@@ -1,0 +1,14 @@
+{
+  "name": "context-viewer",
+  "displayName": "AGY-Context",
+  "version": "1.0.24",
+  "description": "Hiển thị mức dùng cửa sổ ngữ cảnh theo thời gian thực, dự báo quota và trình chuyển đổi đa tài khoản cho Antigravity.",
+  "logo": "assets/logo.png",
+  "homepage": "https://github.com/elviscjn-cjn/antigravity-context-viewer",
+  "repository": "https://github.com/elviscjn-cjn/antigravity-context-viewer",
+  "suggestedPrompts": [
+    "Open the AGY-Context panel and inspect current context usage",
+    "Check my 5-hour and weekly quota runway",
+    "Show token consumption breakdown for this session"
+  ]
+}

@@ -1,0 +1,7 @@
+{
+  "name": "desktop-context",
+  "title": "Context Usage",
+  "description": "Báo cáo /context của agy CLI dưới dạng bảng bên trực tiếp: mức dùng token chính xác theo danh mục, checkpoint và tệp trong ngữ cảnh. Không tốn token cho mỗi lần làm mới.",
+  "version": "1.0.0",
+  "logo": "assets/logo.svg"
+}

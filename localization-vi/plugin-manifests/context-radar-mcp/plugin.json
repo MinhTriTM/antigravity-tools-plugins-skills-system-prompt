@@ -1,0 +1,18 @@
+{
+  "name": "context-radar-mcp",
+  "displayName": "Context Radar",
+  "version": "1.8.5",
+  "description": "Telemetry ngữ cảnh Antigravity viết bằng Rust thuần, phân bổ cold-cache 3 chiều, chắt lọc lát cắt an toàn theo prefix, máy chủ MCP hỗ trợ chuyển tiếp có kiểm soát /compact & target:new và các cơ chế bảo vệ thực thi.",
+  "author": {
+    "name": "eatingDream",
+    "url": "https://github.com/eatingDream"
+  },
+  "homepage": "https://contextradar.eatingdream.dev",
+  "repository": "https://github.com/eatingDream-antigravity-plugins/context-radar",
+  "logo": "assets/logo.svg",
+  "suggestedPrompts": [
+    "Open Context Radar to inspect active sessions, subagents, and cold-cache misses",
+    "Evaluate the current model budget tier and check if slice distillation or target:new handoff is worthwhile",
+    "Locate context-growth hotspots and distill bloated history to scratch/ without breaking KV cache"
+  ]
+}

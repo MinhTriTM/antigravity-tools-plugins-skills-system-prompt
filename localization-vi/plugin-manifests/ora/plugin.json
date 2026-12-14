@@ -1,0 +1,29 @@
+{
+  "$schema": "https://antigravity.google/schemas/v1/plugin.json",
+  "name": "ora",
+  "displayName": "Ora",
+  "version": "0.1.0",
+  "description": "Trí tuệ lập trình tiết kiệm token cho Antigravity: cắt lát đồ thị quyết định mã nguồn & tính năng k-hop, nén đầu ra CaptureOnce kèm ẩn thông tin bí mật, tìm kiếm dấu vết BM25 song ngữ, chế độ tự lái Thin Conductor DAG phi trạng thái và bảng điều khiển Ora tương tác.",
+  "logo": "assets/logo.svg",
+  "suggestedPrompts": [
+    "Open the Ora control panel to inspect DAG autopilot status, dual graphs, and recent traces",
+    "Sync Ora code graph for this workspace, check stale feature anchors, and query k-hop context",
+    "Run tests via Ora CaptureOnce, search prior error traces, or orchestrate a multi-step DAG"
+  ],
+  "author": {
+    "name": "gjellerup1857",
+    "url": "https://www.linkedin.com/in/gjellerup1857"
+  },
+  "homepage": "https://github.com/gjellerup1857/antigravity-ora",
+  "repository": "https://github.com/gjellerup1857/antigravity-ora",
+  "license": "Apache-2.0",
+  "keywords": [
+    "code-graph",
+    "dag",
+    "autopilot",
+    "bm25",
+    "mcp-app",
+    "token-efficiency",
+    "devtools"
+  ]
+}

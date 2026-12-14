@@ -1,0 +1,21 @@
+{
+  "name": "agy-postman",
+  "displayName": "Postman Studio",
+  "description": "Trình khách HTTP, REST & SSE API trực quan trong bảng phụ của Antigravity với proxy Node không lỗi CORS, biểu đồ thời gian waterfall, trình bắt cURL/endpoint trong hội thoại, nhập/xuất Postman Collection v2.1 và tích hợp AI skill hai chiều.",
+  "version": "1.0.0",
+  "author": {
+    "name": "biTQ-m",
+    "url": "https://github.com/biTQ-m"
+  },
+  "homepage": "https://github.com/biTQ-m/agy-postman",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/biTQ-m/agy-postman.git"
+  },
+  "logo": "assets/logo.svg",
+  "suggestedPrompts": [
+    "打开 Postman Studio 接口调试面板",
+    "扫描当前对话里的 API 接口并放进 Postman 面板测试",
+    "帮我构造一个测试请求发到右侧 Postman 面板并做一次并发压测"
+  ]
+}

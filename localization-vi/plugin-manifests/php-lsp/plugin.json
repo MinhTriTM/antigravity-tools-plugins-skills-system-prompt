@@ -1,0 +1,12 @@
+{
+  "name": "php-lsp",
+  "displayName": "PHP Language Server (Intelephense)",
+  "description": "Tích hợp PHP language server cho các dự án PHP và Laravel trong Google Antigravity.",
+  "version": "1.0.0",
+  "logo": "assets/logo.svg",
+  "suggestedPrompts": [
+    "Check PHP Language Server (Intelephense) status and server diagnostics",
+    "Find references and definitions in .php files",
+    "Run type checking and code analysis with intelephense"
+  ]
+}

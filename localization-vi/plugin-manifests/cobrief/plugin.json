@@ -1,0 +1,19 @@
+{
+  "$schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
+  "name": "cobrief",
+  "version": "1.0.0",
+  "description": "Tìm kiếm dữ liệu đấu thầu châu Âu và quản lý quy trình dự thầu của bạn.",
+  "author": {
+    "name": "Cobrief AS",
+    "url": "https://cobrief.com"
+  },
+  "homepage": "https://cobrief.com/en/",
+  "repository": "https://github.com/cobrief/ai-plugin",
+  "license": "MIT",
+  "keywords": [
+    "procurement",
+    "tenders",
+    "public-sector",
+    "bids"
+  ]
+}

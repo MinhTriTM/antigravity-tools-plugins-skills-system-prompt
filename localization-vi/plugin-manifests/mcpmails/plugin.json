@@ -1,0 +1,28 @@
+{
+  "$schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
+  "name": "mcpmails",
+  "version": "1.5.0",
+  "description": "Gửi thư vật lý USPS thật (bưu thiếp ảnh, thư First-Class, thư bảo đảm + ERR, séc MICR, gửi hàng loạt CSV, EDDM) và quản lý hệ thống email tên miền riêng bare-metal qua Streamable HTTP MCP với Stripe hoặc HTTP x402 Base USDC.",
+  "author": {
+    "name": "MCPMails",
+    "email": "hello@mcpmails.com",
+    "url": "https://mcpmails.com"
+  },
+  "homepage": "https://mcpmails.com/physical",
+  "repository": "https://github.com/FlicLabs/mcpmails-mcp",
+  "license": "MIT",
+  "keywords": [
+    "mcp",
+    "physical-mail",
+    "usps",
+    "certified-mail",
+    "postcards",
+    "eddm",
+    "direct-mail",
+    "email",
+    "x402",
+    "usdc",
+    "stripe",
+    "agentic-commerce"
+  ]
+}

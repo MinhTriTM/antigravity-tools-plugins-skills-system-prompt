@@ -1,0 +1,9 @@
+{
+  "name": "fast-io",
+  "displayName": "Fast IO",
+  "version": "0.2.1",
+  "description": "Giúp Agent tìm mã nguồn, đọc tệp và sửa tệp trong ít lượt hơn, đồng thời cố gắng chỉ sử dụng các lệnh nằm trong danh sách cho phép kiểm duyệt bảo mật của phiên bản desktop.",
+  "author": {
+    "name": "linzhihuang"
+  }
+}

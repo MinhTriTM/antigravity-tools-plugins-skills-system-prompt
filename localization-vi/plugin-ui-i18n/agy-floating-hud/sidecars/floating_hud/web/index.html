@@ -1,0 +1,2299 @@
+<!doctype html>
+<html lang="vi" data-theme="smoked">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Bảng Điều Khiển Cửa Sổ Nổi AGY</title>
+  <script src="/preload.js"></script>
+  <style>
+    /* =========================================================================
+       AGY Floating HUD · Liquid Ring 3-Theme System (3D Smoked / 3F Aurora / 3A Glacier)
+       Uses --hud-* namespace so host preload.js variables never override contrast.
+       ========================================================================= */
+
+    /* 3D · 液态烟晶 (Smoked Glass - Default Luminous Dark) */
+    :root,
+    html[data-theme="smoked"] {
+      color-scheme: dark;
+      --hud-bg: #242830;
+      --hud-bg-grad: radial-gradient(circle at 18% 0%, rgba(96, 165, 250, 0.12), transparent 52%),
+                     linear-gradient(180deg, #272b34 0%, #20242c 100%);
+      --hud-panel: linear-gradient(155deg, rgba(64, 69, 82, 0.88), rgba(45, 49, 60, 0.90));
+      --hud-panel-border: rgba(255, 255, 255, 0.20);
+      --hud-panel-inset: rgba(255, 255, 255, 0.22);
+      --hud-card: rgba(255, 255, 255, 0.10);
+      --hud-card-hover: rgba(255, 255, 255, 0.15);
+      --hud-card-border: rgba(255, 255, 255, 0.16);
+      --hud-card-done: rgba(255, 255, 255, 0.055);
+      --hud-control-bg: rgba(255, 255, 255, 0.09);
+      --hud-control-hover: rgba(255, 255, 255, 0.15);
+      --hud-divider: rgba(255, 255, 255, 0.12);
+
+      --hud-text-1: #ffffff;
+      --hud-text-2: #dce4f0;
+      --hud-text-3: #b8c4d6;
+
+      --hud-accent: #60a5fa;
+      --hud-accent-fg: #0f172a;
+      --hud-stream: #5eead4;
+      --hud-ring-track: rgba(255, 255, 255, 0.20);
+
+      --hud-wait-bg: rgba(251, 191, 36, 0.18);
+      --hud-wait-border: rgba(252, 211, 77, 0.45);
+      --hud-wait-title: #fde68a;
+      --hud-wait-detail: #fef3c7;
+
+      --hud-done-bg: rgba(52, 211, 153, 0.24);
+      --hud-done-fg: #6ee7b7;
+      --hud-err-fg: #fb7185;
+      --hud-err-bg: rgba(251, 113, 133, 0.20);
+
+      --hud-stage-bg: rgba(22, 25, 32, 0.65);
+      --hud-btn-primary-bg: #ffffff;
+      --hud-btn-primary-fg: #111827;
+      --hud-switch-off: rgba(255, 255, 255, 0.20);
+      --hud-switch-on: #60a5fa;
+      --hud-switch-knob: #ffffff;
+    }
+
+    /* M2 · 深空星云 (Deep Cosmos - Astronomical Indigo Glass) */
+    html[data-theme="cosmos"] {
+      color-scheme: dark;
+      --hud-bg: #151930;
+      --hud-bg-grad: radial-gradient(circle at 20% 0%, rgba(130, 170, 255, 0.16), transparent 54%),
+                     linear-gradient(180deg, #191e3a 0%, #111528 100%);
+      --hud-panel: linear-gradient(155deg, rgba(30, 36, 66, 0.91), rgba(20, 24, 48, 0.93));
+      --hud-panel-border: rgba(199, 210, 254, 0.30);
+      --hud-panel-inset: rgba(224, 231, 255, 0.26);
+      --hud-card: rgba(199, 210, 254, 0.10);
+      --hud-card-hover: rgba(199, 210, 254, 0.16);
+      --hud-card-border: rgba(199, 210, 254, 0.20);
+      --hud-card-done: rgba(255, 255, 255, 0.055);
+      --hud-control-bg: rgba(255, 255, 255, 0.10);
+      --hud-control-hover: rgba(255, 255, 255, 0.16);
+      --hud-divider: rgba(199, 210, 254, 0.14);
+
+      --hud-text-1: #ffffff;
+      --hud-text-2: #e0e7ff;
+      --hud-text-3: #a5b4fc;
+
+      --hud-accent: #82aaff;
+      --hud-accent-fg: #1e1b4b;
+      --hud-stream: #5eead4;
+      --hud-ring-track: rgba(224, 231, 255, 0.20);
+
+      --hud-wait-bg: rgba(251, 191, 36, 0.18);
+      --hud-wait-border: rgba(252, 211, 77, 0.45);
+      --hud-wait-title: #fde68a;
+      --hud-wait-detail: #fef3c7;
+
+      --hud-done-bg: rgba(94, 234, 212, 0.22);
+      --hud-done-fg: #5eead4;
+      --hud-err-fg: #fb7185;
+      --hud-err-bg: rgba(251, 113, 133, 0.20);
+
+      --hud-stage-bg: rgba(14, 17, 34, 0.65);
+      --hud-btn-primary-bg: #eef2ff;
+      --hud-btn-primary-fg: #1e1b4b;
+      --hud-switch-off: rgba(255, 255, 255, 0.20);
+      --hud-switch-on: #82aaff;
+      --hud-switch-knob: #ffffff;
+    }
+
+    /* M8 · 岚山竹影 (Kyoto Bamboo - Serene Charcoal-Moss & Young Bamboo Glass) */
+    html[data-theme="bamboo"] {
+      color-scheme: dark;
+      --hud-bg: #172019;
+      --hud-bg-grad: radial-gradient(circle at 20% 0%, rgba(140, 229, 135, 0.14), transparent 52%),
+                     linear-gradient(180deg, #1b261e 0%, #131b15 100%);
+      --hud-panel: linear-gradient(155deg, rgba(35, 46, 38, 0.91), rgba(24, 33, 27, 0.93));
+      --hud-panel-border: rgba(187, 247, 208, 0.26);
+      --hud-panel-inset: rgba(220, 252, 231, 0.22);
+      --hud-card: rgba(255, 255, 255, 0.09);
+      --hud-card-hover: rgba(255, 255, 255, 0.14);
+      --hud-card-border: rgba(187, 247, 208, 0.18);
+      --hud-card-done: rgba(255, 255, 255, 0.05);
+      --hud-control-bg: rgba(255, 255, 255, 0.10);
+      --hud-control-hover: rgba(255, 255, 255, 0.16);
+      --hud-divider: rgba(187, 247, 208, 0.13);
+
+      --hud-text-1: #f7fee7;
+      --hud-text-2: #dcfce7;
+      --hud-text-3: #a3cfa8;
+
+      --hud-accent: #8ce587;
+      --hud-accent-fg: #142918;
+      --hud-stream: #a7f3a0;
+      --hud-ring-track: rgba(220, 252, 231, 0.20);
+
+      --hud-wait-bg: rgba(251, 191, 36, 0.18);
+      --hud-wait-border: rgba(252, 211, 77, 0.45);
+      --hud-wait-title: #fde68a;
+      --hud-wait-detail: #fef3c7;
+
+      --hud-done-bg: rgba(140, 229, 135, 0.24);
+      --hud-done-fg: #86efac;
+      --hud-err-fg: #fb7185;
+      --hud-err-bg: rgba(251, 113, 133, 0.20);
+
+      --hud-stage-bg: rgba(15, 22, 17, 0.65);
+      --hud-btn-primary-bg: #f0fdf4;
+      --hud-btn-primary-fg: #14532d;
+      --hud-switch-off: rgba(255, 255, 255, 0.20);
+      --hud-switch-on: #8ce587;
+      --hud-switch-knob: #ffffff;
+    }
+
+    /* M10 · 蚀刻雾银 (Etched Pewter - Low-Glare Anodized Silver-Pewter Mist) */
+    html[data-theme="pewter"] {
+      color-scheme: light;
+      --hud-bg: #d4d9e2;
+      --hud-bg-grad: radial-gradient(circle at 20% 0%, rgba(255, 255, 255, 0.55), transparent 54%),
+                     linear-gradient(180deg, #dde2ea 0%, #ccd2dc 100%);
+      --hud-panel: linear-gradient(155deg, rgba(226, 230, 237, 0.92), rgba(208, 214, 224, 0.90));
+      --hud-panel-border: rgba(255, 255, 255, 0.82);
+      --hud-panel-inset: rgba(255, 255, 255, 0.94);
+      --hud-card: rgba(255, 255, 255, 0.58);
+      --hud-card-hover: rgba(255, 255, 255, 0.78);
+      --hud-card-border: rgba(255, 255, 255, 0.82);
+      --hud-card-done: rgba(255, 255, 255, 0.36);
+      --hud-control-bg: rgba(15, 23, 42, 0.08);
+      --hud-control-hover: rgba(15, 23, 42, 0.13);
+      --hud-divider: rgba(15, 23, 42, 0.10);
+
+      --hud-text-1: #111827;
+      --hud-text-2: #374151;
+      --hud-text-3: #525e70;
+
+      --hud-accent: #0f766e;
+      --hud-accent-fg: #ffffff;
+      --hud-stream: #0d9488;
+      --hud-ring-track: rgba(15, 23, 42, 0.15);
+
+      --hud-wait-bg: rgba(255, 250, 235, 0.88);
+      --hud-wait-border: rgba(234, 165, 38, 0.65);
+      --hud-wait-title: #ad510a;
+      --hud-wait-detail: #853f0f;
+
+      --hud-done-bg: rgba(15, 118, 110, 0.16);
+      --hud-done-fg: #0f766e;
+      --hud-err-fg: #dc2626;
+      --hud-err-bg: rgba(220, 38, 38, 0.14);
+
+      --hud-stage-bg: rgba(186, 194, 206, 0.55);
+      --hud-btn-primary-bg: #111827;
+      --hud-btn-primary-fg: #ffffff;
+      --hud-switch-off: rgba(15, 23, 42, 0.20);
+      --hud-switch-on: #0f766e;
+      --hud-switch-knob: #ffffff;
+    }
+
+    /* T2 · 午夜蓝宝石 (Midnight Sapphire - Luminous Ocean Blue Glass) */
+    html[data-theme="sapphire"] {
+      color-scheme: dark;
+      --hud-bg: #17233b;
+      --hud-bg-grad: radial-gradient(circle at 20% 0%, rgba(84, 200, 255, 0.16), transparent 54%),
+                     linear-gradient(180deg, #1b2945 0%, #131d33 100%);
+      --hud-panel: linear-gradient(155deg, rgba(38, 57, 91, 0.90), rgba(25, 39, 68, 0.92));
+      --hud-panel-border: rgba(165, 216, 255, 0.30);
+      --hud-panel-inset: rgba(219, 234, 254, 0.26);
+      --hud-card: rgba(147, 197, 253, 0.13);
+      --hud-card-hover: rgba(147, 197, 253, 0.19);
+      --hud-card-border: rgba(186, 230, 253, 0.22);
+      --hud-card-done: rgba(255, 255, 255, 0.06);
+      --hud-control-bg: rgba(255, 255, 255, 0.11);
+      --hud-control-hover: rgba(255, 255, 255, 0.17);
+      --hud-divider: rgba(186, 230, 253, 0.15);
+
+      --hud-text-1: #ffffff;
+      --hud-text-2: #d8eeff;
+      --hud-text-3: #a5d4f8;
+
+      --hud-accent: #54c8ff;
+      --hud-accent-fg: #082f49;
+      --hud-stream: #7dd3fc;
+      --hud-ring-track: rgba(186, 230, 253, 0.22);
+
+      --hud-wait-bg: rgba(251, 191, 36, 0.18);
+      --hud-wait-border: rgba(252, 211, 77, 0.45);
+      --hud-wait-title: #fde68a;
+      --hud-wait-detail: #fef3c7;
+
+      --hud-done-bg: rgba(56, 189, 248, 0.24);
+      --hud-done-fg: #7dd3fc;
+      --hud-err-fg: #fb7185;
+      --hud-err-bg: rgba(251, 113, 133, 0.20);
+
+      --hud-stage-bg: rgba(12, 21, 39, 0.65);
+      --hud-btn-primary-bg: #f0f9ff;
+      --hud-btn-primary-fg: #0c4a6e;
+      --hud-switch-off: rgba(255, 255, 255, 0.20);
+      --hud-switch-on: #54c8ff;
+      --hud-switch-knob: #ffffff;
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    html, body {
+      margin: 0 !important;
+      padding: 0 !important;
+      min-height: 100vh;
+      background-color: var(--hud-bg) !important;
+      background-image: var(--hud-bg-grad) !important;
+      color: var(--hud-text-1) !important;
+      font-family: -apple-system, BlinkMacSystemFont, "SF Pro Text", "Inter", "Segoe UI", sans-serif !important;
+      font-size: 13px;
+      line-height: 1.45;
+      -webkit-font-smoothing: antialiased;
+      transition: background-color 0.2s ease, color 0.2s ease;
+    }
+
+    button, input, select {
+      font-family: inherit;
+    }
+
+    .shell {
+      max-width: 1080px;
+      margin: 0 auto;
+      padding: 18px 18px 34px;
+    }
+
+    @media (min-width: 840px) {
+      .shell {
+        padding: 26px 28px 42px;
+      }
+    }
+
+    /* --- Compact Top Bar --- */
+    .topbar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      padding-bottom: 14px;
+      margin-bottom: 16px;
+      border-bottom: 1px solid var(--hud-divider);
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      min-width: 0;
+    }
+
+    .brand-mark {
+      width: 28px;
+      height: 28px;
+      border-radius: 9px;
+      background: var(--hud-control-bg);
+      border: 1px solid var(--hud-panel-border);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: var(--hud-accent);
+      flex-shrink: 0;
+    }
+
+    .brand-title {
+      display: flex;
+      align-items: center;
+      gap: 9px;
+      min-width: 0;
+    }
+
+    .brand-title h1 {
+      margin: 0;
+      font-size: 15px;
+      font-weight: 700;
+      letter-spacing: -0.015em;
+      color: var(--hud-text-1);
+      white-space: nowrap;
+    }
+
+    .status-inline {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 11.5px;
+      font-weight: 500;
+      color: var(--hud-text-2);
+      padding: 2px 9px;
+      border-radius: 999px;
+      background: var(--hud-control-bg);
+      white-space: nowrap;
+    }
+
+    .status-dot {
+      width: 6px;
+      height: 6px;
+      border-radius: 50%;
+      background: var(--hud-text-3);
+      flex-shrink: 0;
+    }
+
+    .status-inline.online .status-dot {
+      background: var(--hud-done-fg);
+    }
+
+    .topbar-actions {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      height: 30px;
+      padding: 0 12px;
+      border-radius: 9px;
+      border: 1px solid var(--hud-panel-border);
+      background: var(--hud-control-bg);
+      color: var(--hud-text-1);
+      font-size: 12px;
+      font-weight: 500;
+      cursor: pointer;
+      transition: all 0.14s ease;
+      white-space: nowrap;
+    }
+
+    .btn:hover {
+      background: var(--hud-control-hover);
+    }
+
+    .btn.primary {
+      background: var(--hud-btn-primary-bg);
+      border-color: transparent;
+      color: var(--hud-btn-primary-fg);
+      font-weight: 600;
+    }
+
+    .btn.primary:hover {
+      opacity: 0.92;
+    }
+
+    .btn.icon-only {
+      width: 30px;
+      padding: 0;
+    }
+
+    .btn-ghost {
+      border: none;
+      background: transparent;
+      color: var(--hud-text-3);
+      font-size: 11.5px;
+      font-weight: 500;
+      padding: 4px 9px;
+      border-radius: 7px;
+      cursor: pointer;
+      transition: background 0.14s ease, color 0.14s ease;
+    }
+
+    .btn-ghost:hover {
+      background: var(--hud-control-bg);
+      color: var(--hud-text-1);
+    }
+
+    .btn-ghost:disabled {
+      opacity: 0.35;
+      pointer-events: none;
+    }
+
+    /* --- Adaptive Grid: Sessions First, Inspector Rail --- */
+    .workspace-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 16px;
+      align-items: start;
+    }
+
+    @media (min-width: 840px) {
+      .workspace-grid {
+        grid-template-columns: minmax(0, 1fr) 316px;
+      }
+    }
+
+    .panel-card {
+      position: relative;
+      overflow: hidden;
+      background: var(--hud-panel);
+      border: 1px solid var(--hud-panel-border);
+      border-radius: 16px;
+      padding: 15px;
+      box-shadow: 0 12px 32px rgba(0, 0, 0, 0.14), inset 0 1px 0 var(--hud-panel-inset);
+      backdrop-filter: blur(22px);
+      -webkit-backdrop-filter: blur(22px);
+    }
+
+    /* S6 · Living Mesh Aurora Style Mode on Sessions Panel */
+    .aurora-blob {
+      display: none;
+      position: absolute;
+      width: 240px;
+      height: 240px;
+      border-radius: 50%;
+      filter: blur(38px);
+      opacity: 0.45;
+      pointer-events: none;
+      animation: auroraDrift 6.5s ease-in-out infinite alternate;
+    }
+    .aurora-b1 { top: -80px; left: -40px; background: #3b82f6; }
+    .aurora-b2 { bottom: -90px; right: -30px; background: #10b981; animation-delay: -3.2s; }
+    @keyframes auroraDrift {
+      0%   { transform: translate(0, 0) scale(0.94); }
+      100% { transform: translate(32px, 18px) scale(1.12); }
+    }
+    html[data-style="aurora"] #sessionsPanel {
+      background: #131626;
+      border-color: rgba(255, 255, 255, 0.22);
+      color: #ffffff;
+    }
+    html[data-style="aurora"] .aurora-blob {
+      display: block;
+    }
+    html[data-style="aurora"] #sessionsPanel .session-card {
+      background: rgba(255, 255, 255, 0.06);
+      backdrop-filter: blur(12px);
+    }
+    html[data-style="aurora"] #sessionsPanel .session-card.is-active {
+      background: rgba(255, 255, 255, 0.10);
+      border-color: rgba(255, 255, 255, 0.18);
+    }
+
+    /* S10 · Frameless Levitating Stack Mode on Sessions Panel */
+    html[data-style="frameless"] #sessionsPanel {
+      background: transparent;
+      border-color: transparent;
+      box-shadow: none;
+      backdrop-filter: none;
+      padding: 0;
+      overflow: visible;
+    }
+    html[data-style="frameless"] #sessionsPanel .session-card {
+      border-radius: 16px;
+      background: var(--hud-panel);
+      border: 1px solid var(--hud-panel-border);
+      box-shadow: 0 12px 28px rgba(0, 0, 0, 0.24), inset 0 1px 0 var(--hud-panel-inset);
+      padding: 12px 15px;
+    }
+
+    /* --- Session Stream Header & Filter Tabs --- */
+    .stream-header {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      margin-bottom: 13px;
+    }
+
+    .filter-tabs {
+      display: inline-flex;
+      align-items: center;
+      gap: 2px;
+      padding: 3px;
+      border-radius: 10px;
+      background: var(--hud-control-bg);
+    }
+
+    .tab-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      border: none;
+      background: transparent;
+      color: var(--hud-text-2);
+      font-size: 12px;
+      font-weight: 500;
+      padding: 4px 10px;
+      border-radius: 7px;
+      cursor: pointer;
+      transition: background 0.14s ease, color 0.14s ease;
+    }
+
+    .tab-btn:hover {
+      color: var(--hud-text-1);
+    }
+
+    .tab-btn.active {
+      background: var(--hud-btn-primary-bg);
+      color: var(--hud-btn-primary-fg);
+      font-weight: 600;
+    }
+
+    .tab-count {
+      font-size: 11px;
+      font-variant-numeric: tabular-nums;
+      opacity: 0.72;
+    }
+
+    .tab-count.warn {
+      color: var(--hud-wait-title);
+      opacity: 1;
+      font-weight: 700;
+    }
+
+    .tab-btn.active .tab-count.warn {
+      color: inherit;
+    }
+
+    /* --- Session Stream & Cards (1:1 Liquid Ring Style) --- */
+    .session-stream {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    /* 3F Aurora Borderless Divider Mode */
+    html[data-theme="aurora"] .session-stream {
+      gap: 0;
+      margin: 0 -15px -15px;
+      border-top: 1px solid var(--hud-divider);
+    }
+
+    .session-card {
+      position: relative;
+      overflow: hidden;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      padding: 11px 13px;
+      border-radius: 12px;
+      background: var(--hud-card-done);
+      border: 1px solid transparent;
+      cursor: pointer;
+      transition: background 0.14s ease, border-color 0.14s ease;
+    }
+
+    .session-card:hover {
+      background: var(--hud-card-hover);
+    }
+
+    .session-card.is-active {
+      background: var(--hud-card);
+      border-color: var(--hud-card-border);
+      padding: 12px 13px;
+    }
+
+    .session-card.phase-waiting {
+      background: var(--hud-wait-bg);
+      border-color: var(--hud-wait-border);
+    }
+
+    html[data-theme="aurora"] .session-card {
+      border-radius: 0;
+      border: none;
+      border-bottom: 1px solid var(--hud-divider);
+      padding: 12px 16px;
+    }
+
+    html[data-theme="aurora"] .session-card:last-child {
+      border-bottom: none;
+      border-radius: 0 0 15px 15px;
+    }
+
+    /* Soft feather-dissolved ambient wash (zero moving lines across text) */
+    .wash-fill {
+      position: absolute;
+      inset: 0 auto 0 0;
+      pointer-events: none;
+      background: linear-gradient(
+        90deg,
+        color-mix(in srgb, var(--wash-color, var(--hud-accent)) 12%, transparent) 0%,
+        color-mix(in srgb, var(--wash-color, var(--hud-accent)) 7%, transparent) 68%,
+        transparent 100%
+      );
+      transition: width 0.5s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    @keyframes washSweep {
+      0%   { transform: translateX(-110%); }
+      100% { transform: translateX(260%); }
+    }
+
+    /* Leading Status Dot / Glyph */
+    .status-glyph {
+      position: relative;
+      z-index: 1;
+      width: 18px;
+      height: 18px;
+      flex-shrink: 0;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .sg-star {
+      width: 15px;
+      height: 15px;
+      color: var(--dot-fg, var(--hud-accent));
+      animation: starBreath 2.2s ease-in-out infinite;
+      transform-origin: center;
+    }
+
+    .sg-star.is-idle {
+      width: 11px;
+      height: 11px;
+      color: var(--hud-text-3);
+      opacity: 0.55;
+      animation: none;
+    }
+
+    @keyframes starBreath {
+      0%, 100% {
+        opacity: 0.48;
+        transform: scale(0.84) rotate(0deg);
+      }
+      50% {
+        opacity: 1.00;
+        transform: scale(1.14) rotate(18deg);
+        filter: drop-shadow(0 0 4px color-mix(in srgb, var(--dot-fg, var(--hud-accent)) 55%, transparent));
+      }
+    }
+
+    .sg-wait {
+      width: 18px;
+      height: 18px;
+      border-radius: 50%;
+      background: rgba(251, 191, 36, 0.24);
+      color: var(--hud-wait-title);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 11px;
+      font-weight: 800;
+    }
+
+    .sg-done {
+      width: 18px;
+      height: 18px;
+      border-radius: 50%;
+      background: var(--hud-done-bg);
+      color: var(--hud-done-fg);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 10px;
+      font-weight: 800;
+    }
+
+    .sg-err {
+      width: 18px;
+      height: 18px;
+      border-radius: 50%;
+      background: var(--hud-err-bg);
+      color: var(--hud-err-fg);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 11px;
+      font-weight: 800;
+    }
+
+    /* P4 · Stage Milestone Capsules */
+    .stage-group {
+      display: inline-flex;
+      align-items: center;
+      gap: 3.5px;
+      flex-shrink: 0;
+    }
+
+    .stage-pill {
+      height: 4px;
+      border-radius: 999px;
+      background: var(--hud-ring-track);
+    }
+
+    .stage-pill.done {
+      width: 11px;
+      background: var(--stage-fg, var(--hud-accent));
+      opacity: 0.90;
+    }
+
+    .stage-pill.active {
+      width: 20px;
+      background: var(--stage-fg, var(--hud-accent));
+      animation: stageBreath 1.6s ease-in-out infinite;
+    }
+
+    .stage-pill.todo {
+      width: 6px;
+    }
+
+    @keyframes stageBreath {
+      0%, 100% { opacity: 0.58; }
+      50%      { opacity: 1.00; }
+    }
+
+    .sc-body {
+      position: relative;
+      z-index: 1;
+      min-width: 0;
+      flex: 1;
+    }
+
+    .sc-row-1 {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+    }
+
+    .sc-title {
+      font-size: 13px;
+      font-weight: 600;
+      color: var(--hud-text-1);
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .session-card:not(.is-active) .sc-title {
+      font-weight: 500;
+      color: var(--hud-text-2);
+    }
+
+    .sc-right {
+      display: flex;
+      align-items: center;
+      gap: 7px;
+      flex-shrink: 0;
+    }
+
+    .sc-wait-tag {
+      font-size: 10.5px;
+      font-weight: 700;
+      color: var(--hud-wait-title);
+    }
+
+    .sc-time {
+      font-size: 11px;
+      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+      font-variant-numeric: tabular-nums;
+      color: var(--hud-text-3);
+    }
+
+    .sc-row-2 {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      margin-top: 2px;
+      min-width: 0;
+    }
+
+    .sc-detail {
+      font-size: 11.5px;
+      color: var(--hud-text-2);
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .session-card.phase-waiting .sc-detail {
+      color: var(--hud-wait-detail);
+    }
+
+    .sc-ws {
+      font-size: 10.5px;
+      color: var(--hud-text-3);
+      white-space: nowrap;
+      flex-shrink: 0;
+    }
+
+    .sc-dismiss {
+      width: 22px;
+      height: 22px;
+      border-radius: 50%;
+      border: none;
+      background: var(--hud-control-bg);
+      color: var(--hud-text-3);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      transition: background 0.14s ease, color 0.14s ease;
+    }
+
+    .sc-dismiss:hover {
+      background: var(--hud-control-hover);
+      color: var(--hud-text-1);
+    }
+
+    .empty-box {
+      padding: 36px 18px;
+      text-align: center;
+      color: var(--hud-text-2);
+      border: 1px dashed var(--hud-divider);
+      border-radius: 12px;
+    }
+
+    html[data-theme="aurora"] .empty-box {
+      margin: 14px;
+    }
+
+    .empty-box strong {
+      display: block;
+      color: var(--hud-text-1);
+      font-size: 13px;
+      font-weight: 600;
+      margin-bottom: 4px;
+    }
+
+    /* --- Inspector Rail --- */
+    .inspector-section {
+      margin-bottom: 16px;
+    }
+
+    .inspector-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 9px;
+    }
+
+    .inspector-title {
+      font-size: 12px;
+      font-weight: 600;
+      color: var(--hud-text-2);
+    }
+
+    .inspector-sub {
+      font-size: 11px;
+      color: var(--hud-text-3);
+    }
+
+    /* 3 Major Style Modes + Compact Palette Swatch Row */
+    .style-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 6px;
+    }
+
+    .style-btn {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 5px;
+      padding: 8px 6px;
+      border-radius: 11px;
+      border: 1px solid var(--hud-divider);
+      background: var(--hud-control-bg);
+      color: var(--hud-text-2);
+      font-size: 11px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.15s ease;
+    }
+
+    .style-btn:hover {
+      background: var(--hud-control-hover);
+      color: var(--hud-text-1);
+    }
+
+    .style-btn.active {
+      border-color: var(--hud-accent);
+      background: var(--hud-card);
+      color: var(--hud-text-1);
+      box-shadow: 0 0 0 1px var(--hud-accent);
+    }
+
+    .style-preview {
+      width: 28px;
+      height: 15px;
+      border-radius: 5px;
+      position: relative;
+      overflow: hidden;
+      border: 1px solid rgba(255, 255, 255, 0.35);
+    }
+    .sp-classic   { background: linear-gradient(135deg, #2d3448, #1d2233); }
+    .sp-aurora    { background: radial-gradient(circle at 20% 20%, #3b82f6, transparent 70%), radial-gradient(circle at 80% 80%, #10b981, #131626); }
+    .sp-frameless {
+      border: none;
+      background: transparent;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      padding: 1px 0;
+    }
+    .sp-frameless::before,
+    .sp-frameless::after {
+      content: "";
+      display: block;
+      height: 5.5px;
+      border-radius: 99px;
+      background: linear-gradient(90deg, #3b4468, #252c47);
+      border: 1px solid rgba(165, 180, 252, 0.55);
+    }
+
+    .palette-bar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      margin-top: 10px;
+      padding-top: 9px;
+      border-top: 1px solid var(--hud-divider);
+      transition: opacity 0.18s ease;
+    }
+
+    html[data-style="aurora"] .palette-bar {
+      opacity: 0.38;
+      pointer-events: none;
+    }
+
+    .palette-dots {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .theme-btn {
+      width: 24px;
+      height: 24px;
+      padding: 0;
+      border-radius: 50%;
+      border: 1.5px solid transparent;
+      background: transparent;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      transition: transform 0.14s ease, border-color 0.14s ease;
+    }
+
+    .theme-btn:hover {
+      transform: scale(1.1);
+    }
+
+    .theme-btn.active {
+      border-color: var(--hud-text-1);
+    }
+
+    .theme-swatch {
+      width: 16px;
+      height: 16px;
+      border-radius: 50%;
+      border: 1px solid rgba(255, 255, 255, 0.32);
+    }
+
+    .swatch-smoked   { background: linear-gradient(135deg, #525968, #2c303a); }
+    .swatch-cosmos   { background: linear-gradient(135deg, #5b78c7, #1d2342); }
+    .swatch-bamboo   { background: linear-gradient(135deg, #68b864, #1e2a21); }
+    .swatch-sapphire { background: linear-gradient(135deg, #38bdf8, #192744); }
+    .swatch-pewter   { background: linear-gradient(135deg, #eef2f7, #bac3d0); border-color: rgba(15, 23, 42, 0.25); }
+
+    /* Collapsed Dual-State Beacon Grid & Hover Physics Selector */
+    .collapsed-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 5px;
+    }
+
+    .collapsed-chip {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 4px;
+      padding: 5.5px 4px;
+      border-radius: 8px;
+      border: 1px solid var(--hud-divider);
+      background: var(--hud-control-bg);
+      color: var(--hud-text-2);
+      font-size: 10.5px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.14s ease;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .collapsed-chip:hover {
+      background: var(--hud-control-hover);
+      color: var(--hud-text-1);
+    }
+
+    .collapsed-chip.active {
+      border-color: var(--hud-accent);
+      background: var(--hud-card);
+      color: var(--hud-text-1);
+      box-shadow: 0 0 0 1px var(--hud-accent);
+    }
+
+    .morph-row {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 4px;
+      margin-top: 7px;
+    }
+
+    .morph-chip {
+      padding: 4.5px 3px;
+      border-radius: 7px;
+      border: 1px solid var(--hud-divider);
+      background: var(--hud-control-bg);
+      color: var(--hud-text-2);
+      font-size: 10px;
+      font-weight: 600;
+      text-align: center;
+      cursor: pointer;
+      transition: all 0.14s ease;
+    }
+
+    .morph-chip:hover {
+      background: var(--hud-control-hover);
+      color: var(--hud-text-1);
+    }
+
+    .morph-chip.active {
+      background: var(--hud-btn-primary-bg);
+      border-color: transparent;
+      color: var(--hud-btn-primary-fg);
+    }
+
+    /* Minimal Screen Position Picker */
+    .screen-stage {
+      position: relative;
+      width: 100%;
+      height: 116px;
+      border-radius: 11px;
+      background: var(--hud-stage-bg);
+      border: 1px solid var(--hud-divider);
+      overflow: hidden;
+    }
+
+    .screen-menubar {
+      height: 14px;
+      background: var(--hud-control-bg);
+      display: flex;
+      justify-content: center;
+    }
+
+    .screen-notch {
+      width: 36px;
+      height: 6px;
+      background: rgba(0, 0, 0, 0.45);
+      border-radius: 0 0 5px 5px;
+    }
+
+    .screen-dock {
+      position: absolute;
+      bottom: 6px;
+      left: 50%;
+      transform: translateX(-50%);
+      width: 64px;
+      height: 4px;
+      border-radius: 999px;
+      background: var(--hud-control-hover);
+    }
+
+    .pos-hotspot {
+      position: absolute;
+      padding: 3.5px 8.5px;
+      border-radius: 999px;
+      border: 1px solid var(--hud-divider);
+      background: var(--hud-control-bg);
+      color: var(--hud-text-2);
+      font-size: 10.5px;
+      font-weight: 500;
+      cursor: pointer;
+      transition: all 0.14s ease;
+    }
+
+    .pos-hotspot:hover {
+      background: var(--hud-control-hover);
+      color: var(--hud-text-1);
+    }
+
+    .pos-hotspot.active {
+      background: var(--hud-btn-primary-bg);
+      border-color: transparent;
+      color: var(--hud-btn-primary-fg);
+      font-weight: 600;
+    }
+
+    .pos-hotspot[data-pos="top_center"]   { top: 20px; left: 50%; transform: translateX(-50%); }
+    .pos-hotspot[data-pos="top_right"]    { top: 20px; right: 9px; }
+    .pos-hotspot[data-pos="bottom_left"]  { bottom: 16px; left: 9px; }
+    .pos-hotspot[data-pos="bottom_right"] { bottom: 16px; right: 9px; }
+
+    .custom-pos-tag {
+      position: absolute;
+      top: 54%;
+      left: 50%;
+      transform: translate(-50%, -50%);
+      font-size: 10px;
+      color: var(--hud-text-2);
+      background: var(--hud-control-bg);
+      padding: 2px 8px;
+      border-radius: 999px;
+      pointer-events: none;
+      opacity: 0;
+      transition: opacity 0.15s ease;
+    }
+
+    .custom-pos-tag.show {
+      opacity: 1;
+    }
+
+    /* Compact Setting Rows */
+    .setting-list {
+      display: flex;
+      flex-direction: column;
+    }
+
+    .setting-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      min-height: 36px;
+      padding: 5px 0;
+      border-bottom: 1px solid var(--hud-divider);
+    }
+
+    .setting-row:last-child {
+      border-bottom: none;
+    }
+
+    .setting-label {
+      font-size: 12.5px;
+      font-weight: 500;
+      color: var(--hud-text-1);
+    }
+
+    .switch {
+      position: relative;
+      display: inline-block;
+      width: 34px;
+      height: 19px;
+      flex-shrink: 0;
+    }
+
+    .switch input {
+      opacity: 0;
+      width: 0;
+      height: 0;
+    }
+
+    .slider-toggle {
+      position: absolute;
+      cursor: pointer;
+      inset: 0;
+      background-color: var(--hud-switch-off);
+      border-radius: 999px;
+      transition: background-color 0.18s ease;
+    }
+
+    .slider-toggle::before {
+      position: absolute;
+      content: "";
+      height: 15px;
+      width: 15px;
+      left: 2px;
+      bottom: 2px;
+      background-color: var(--hud-switch-knob);
+      border-radius: 50%;
+      box-shadow: 0 1px 3px rgba(0, 0, 0, 0.28);
+      transition: transform 0.18s cubic-bezier(0.4, 0, 0.2, 1);
+    }
+
+    .switch input:checked + .slider-toggle {
+      background-color: var(--hud-switch-on);
+    }
+
+    .switch input:checked + .slider-toggle::before {
+      transform: translateX(15px);
+    }
+
+    .seg-group {
+      display: inline-flex;
+      background: var(--hud-control-bg);
+      border-radius: 8px;
+      padding: 2px;
+      gap: 2px;
+    }
+
+    .seg-btn {
+      border: none;
+      background: transparent;
+      color: var(--hud-text-2);
+      font-size: 11px;
+      font-weight: 500;
+      padding: 3px 8px;
+      border-radius: 6px;
+      cursor: pointer;
+      transition: all 0.14s ease;
+    }
+
+    .seg-btn.active {
+      background: var(--hud-btn-primary-bg);
+      color: var(--hud-btn-primary-fg);
+      font-weight: 600;
+    }
+
+    /* Opacity Slider */
+    .opacity-block {
+      padding-top: 11px;
+      margin-top: 4px;
+      border-top: 1px solid var(--hud-divider);
+    }
+
+    .opacity-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 8px;
+    }
+
+    .opacity-readout {
+      font-size: 11.5px;
+      font-weight: 600;
+      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+      color: var(--hud-text-2);
+    }
+
+    input[type="range"] {
+      -webkit-appearance: none;
+      appearance: none;
+      width: 100%;
+      height: 5px;
+      border-radius: 999px;
+      background: linear-gradient(
+        90deg,
+        var(--hud-accent) 0%,
+        var(--hud-accent) var(--range-fill, 92.5%),
+        var(--hud-control-bg) var(--range-fill, 92.5%)
+      );
+      outline: none;
+      cursor: pointer;
+    }
+
+    input[type="range"]::-webkit-slider-thumb {
+      -webkit-appearance: none;
+      appearance: none;
+      width: 14px;
+      height: 14px;
+      border-radius: 50%;
+      background: #ffffff;
+      box-shadow: 0 1px 4px rgba(0, 0, 0, 0.35);
+      cursor: pointer;
+    }
+
+    .opacity-presets {
+      display: flex;
+      justify-content: flex-end;
+      gap: 4px;
+      margin-top: 8px;
+    }
+
+    .op-chip {
+      border: none;
+      background: var(--hud-control-bg);
+      color: var(--hud-text-2);
+      font-size: 10.5px;
+      font-weight: 600;
+      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+      padding: 2.5px 7.5px;
+      border-radius: 6px;
+      cursor: pointer;
+      transition: all 0.14s ease;
+    }
+
+    .op-chip:hover {
+      background: var(--hud-control-hover);
+      color: var(--hud-text-1);
+    }
+
+    .op-chip.active {
+      background: var(--hud-btn-primary-bg);
+      color: var(--hud-btn-primary-fg);
+    }
+
+    .toast {
+      position: fixed;
+      bottom: 18px;
+      right: 18px;
+      background: var(--hud-btn-primary-bg);
+      color: var(--hud-btn-primary-fg);
+      padding: 8px 14px;
+      border-radius: 10px;
+      font-size: 12px;
+      font-weight: 600;
+      box-shadow: 0 10px 28px rgba(0, 0, 0, 0.25);
+      opacity: 0;
+      transform: translateY(6px);
+      pointer-events: none;
+      transition: opacity 0.16s ease, transform 0.16s ease;
+      z-index: 99;
+    }
+
+    .toast.show {
+      opacity: 1;
+      transform: translateY(0);
+    }
+  </style>
+</head>
+<body>
+  <div class="shell">
+    <!-- Compact Top Bar -->
+    <header class="topbar">
+      <div class="brand">
+        <div class="brand-mark" aria-hidden="true">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none">
+            <circle cx="12" cy="12" r="8.5" stroke="currentColor" stroke-opacity="0.28" stroke-width="2.4" />
+            <path d="M12 3.5A8.5 8.5 0 1 1 4.64 16.25" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" />
+          </svg>
+        </div>
+        <div class="brand-title">
+          <h1>Cửa sổ nổi AGY</h1>
+          <div id="helperPill" class="status-inline" title="Trạng thái tiến trình cửa sổ nổi">
+            <span class="status-dot"></span>
+            <span id="helperText">Đang kết nối</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="topbar-actions">
+        <button id="btnToggleVis" class="btn primary">Ẩn cửa sổ nổi</button>
+        <button id="btnRestart" class="btn icon-only" title="Khởi động lại tiến trình cửa sổ nổi" aria-label="Khởi động lại cửa sổ nổi">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M21 12a9 9 0 1 1-2.64-6.36" />
+            <polyline points="21 3 21 9 15 9" />
+          </svg>
+        </button>
+      </div>
+    </header>
+
+    <!-- Main Responsive Grid: Live Sessions + Controls Inspector -->
+    <div class="workspace-grid">
+      <section id="sessionsPanel" class="panel-card">
+        <div class="aurora-blob aurora-b1"></div>
+        <div class="aurora-blob aurora-b2"></div>
+        <div class="stream-header" style="position:relative;z-index:1;">
+          <div class="filter-tabs" id="filterGroup" role="tablist">
+            <button class="tab-btn active" data-filter="all" role="tab">
+              <span>Tất cả</span>
+              <span id="cntAll" class="tab-count">0</span>
+            </button>
+            <button class="tab-btn" data-filter="active" role="tab">
+              <span>Đang chạy</span>
+              <span id="cntActive" class="tab-count">0</span>
+            </button>
+            <button class="tab-btn" data-filter="done" role="tab">
+              <span>Hoàn thành</span>
+              <span id="cntDone" class="tab-count">0</span>
+            </button>
+          </div>
+
+          <button id="btnClearTop" class="btn-ghost" disabled>Dọn đã xong</button>
+        </div>
+
+        <div id="sessionList" class="session-stream" style="position:relative;z-index:1;">
+          <div class="empty-box">Đang đồng bộ trạng thái phiên thời gian thực…</div>
+        </div>
+      </section>
+
+      <aside class="panel-card">
+        <!-- 3 Major Style Modes + 5 Color Swatch Dots -->
+        <div class="inspector-section">
+          <div class="inspector-head">
+            <span class="inspector-title">Phong cách giao diện</span>
+            <span id="styleLabelText" class="inspector-sub">Quang học cổ điển</span>
+          </div>
+          <div class="style-grid" id="styleGroup">
+            <button type="button" class="style-btn active" data-style="classic">
+              <span class="style-preview sp-classic"></span>
+              <span>Quang học cổ điển</span>
+            </button>
+            <button type="button" class="style-btn" data-style="aurora">
+              <span class="style-preview sp-aurora"></span>
+              <span>Cực quang lỏng</span>
+            </button>
+            <button type="button" class="style-btn" data-style="frameless">
+              <span class="style-preview sp-frameless"></span>
+              <span>Nổi không viền</span>
+            </button>
+          </div>
+
+          <div class="palette-bar">
+            <span id="themeLabelText" class="inspector-sub">M2 Tinh vân sâu</span>
+            <div class="palette-dots" id="themeGroup">
+              <button type="button" class="theme-btn" data-theme="smoked" title="3D Khói pha lê">
+                <span class="theme-swatch swatch-smoked"></span>
+              </button>
+              <button type="button" class="theme-btn active" data-theme="cosmos" title="M2 Tinh vân sâu">
+                <span class="theme-swatch swatch-cosmos"></span>
+              </button>
+              <button type="button" class="theme-btn" data-theme="bamboo" title="M8 Bóng trúc Kyoto">
+                <span class="theme-swatch swatch-bamboo"></span>
+              </button>
+              <button type="button" class="theme-btn" data-theme="sapphire" title="T2 Sapphire nửa đêm">
+                <span class="theme-swatch swatch-sapphire"></span>
+              </button>
+              <button type="button" class="theme-btn" data-theme="pewter" title="M10 Sương bạc khắc">
+                <span class="theme-swatch swatch-pewter"></span>
+              </button>
+            </div>
+          </div>
+        </div>
+
+        <!-- 12 Switchable Collapsed Styles (2 Dynamic Islands Featured First!) + 4 Anti-Jump Hover Modes -->
+        <div class="inspector-section">
+          <div class="inspector-head">
+            <span class="inspector-title">Kiểu thu gọn</span>
+            <span id="collapsedLabelText" class="inspector-sub">Đảo động · Tai thỏ</span>
+          </div>
+          <div class="collapsed-grid" id="collapsedGroup">
+            <button type="button" class="collapsed-chip active" data-cstyle="e05" title="Hòa liền 1:1 với tai thỏ camera, di chuột để mở xuống">Đảo động · Tai thỏ</button>
+            <button type="button" class="collapsed-chip" data-cstyle="island" title="Viên thuốc Dynamic Island đen bóng nổi giữa cạnh trên">Đảo động · Viên thuốc</button>
+            <button type="button" class="collapsed-chip" data-cstyle="e01" title="Khoang trái xanh băng hoạt động · Khoang phải ngọc bích hoàn tất">E01 Song khoang</button>
+            <button type="button" class="collapsed-chip" data-cstyle="e02" title="Mặt đồng hồ hai vòng kiểu Apple Watch">E02 Vòng đôi</button>
+            <button type="button" class="collapsed-chip" data-cstyle="e03" title="Tháp pha lê đồng hồ cát đứng hai khoang">E03 Đồng hồ cát</button>
+            <button type="button" class="collapsed-chip" data-cstyle="e04" title="Quỹ đạo sao chổi xoay trong · Chấm ngọc bích ngoài">E04 Thiên hà</button>
+            <button type="button" class="collapsed-chip" data-cstyle="e06" title="1 thanh đèn sợi quang tương ứng 1 phiên">E06 Thanh quang</button>
+            <button type="button" class="collapsed-chip" data-cstyle="e07" title="Bàn phím macro cơ hai phím tùy biến">E07 Hai phím</button>
+            <button type="button" class="collapsed-chip" data-cstyle="e08" title="Sonar xung quét trong · Vòng tiến độ ngoài">E08 Sonar kép</button>
+            <button type="button" class="collapsed-chip" data-cstyle="e09" title="Cụm hạt sáng nổi không viền S10">E09 Cụm không viền</button>
+            <button type="button" class="collapsed-chip" data-cstyle="e10" title="Thước năng lượng chuyển xanh dương sang xanh lá 100px">E10 Thước cân bằng</button>
+            <button type="button" class="collapsed-chip" data-cstyle="capsule" title="Viên thuốc rộng hai dòng chữ cổ điển">Viên thuốc rộng</button>
+          </div>
+
+          <div class="palette-bar" style="opacity:1;pointer-events:auto;flex-direction:column;align-items:stretch;gap:4px;">
+            <div style="display:flex;align-items:center;justify-content:space-between;">
+              <span class="inspector-title" style="font-size:11.5px;">Hiệu ứng mở khi di chuột</span>
+              <span id="morphLabelText" class="inspector-sub">M1 Giãn lỏng neo góc</span>
+            </div>
+            <div class="morph-row" id="morphGroup">
+              <button type="button" class="morph-chip active" data-morph="m1" title="Khóa đỉnh góc phải/giữa trên, giãn mượt theo lò xo giảm chấn">M1 Lỏng</button>
+              <button type="button" class="morph-chip" data-morph="m2" title="Biểu tượng giữ nguyên vị trí, bảng hiện tách biệt phía dưới">M2 Neo tĩnh</button>
+              <button type="button" class="morph-chip" data-morph="m3" title="Chống chạm nhầm 95ms + mở rộng linh hoạt">M3 Chống nhầm</button>
+              <button type="button" class="morph-chip" data-morph="m4" title="Chuyển đổi lấy nét chiều sâu quang học tại chỗ">M4 Chiều sâu</button>
+            </div>
+            <div style="display:flex;align-items:center;justify-content:space-between;margin-top:6px;">
+              <span class="inspector-title" style="font-size:11.5px;">Độ trễ mở khi di chuột</span>
+              <span id="delayLabelText" class="inspector-sub">180ms mượt</span>
+            </div>
+            <div class="morph-row" id="delayGroup">
+              <button type="button" class="morph-chip" data-delay="0.10" title="Di chuột 100ms mở cực nhanh">100ms</button>
+              <button type="button" class="morph-chip active" data-delay="0.18" title="Khởi động mượt + mở liền mạch ở 180ms (mặc định)">180ms</button>
+              <button type="button" class="morph-chip" data-delay="0.32" title="Phù hợp khi hay thao tác thanh tab trên cùng, chống chạm nhầm 320ms">320ms</button>
+              <button type="button" class="morph-chip" data-delay="0.50" title="Cần dừng chuột rõ ràng 500ms mới mở">500ms</button>
+            </div>
+          </div>
+        </div>
+
+        <!-- Screen Position Picker -->
+        <div class="inspector-section">
+          <div class="inspector-head">
+            <span class="inspector-title">Vị trí cửa sổ nổi</span>
+            <span id="posLabelText" class="inspector-sub">Góc trên phải</span>
+          </div>
+
+          <div class="screen-stage" title="Nhấp để đổi vị trí viên thuốc trên màn hình">
+            <div class="screen-menubar">
+              <div class="screen-notch"></div>
+            </div>
+
+            <button class="pos-hotspot" data-pos="top_center">Giữa trên</button>
+            <button class="pos-hotspot" data-pos="top_right">Góc trên phải</button>
+            <button class="pos-hotspot" data-pos="bottom_left">Góc dưới trái</button>
+            <button class="pos-hotspot" data-pos="bottom_right">Góc dưới phải</button>
+
+            <div id="customPosBadge" class="custom-pos-tag">Tọa độ tùy chỉnh</div>
+            <div class="screen-dock"></div>
+          </div>
+        </div>
+
+        <!-- Compact Settings -->
+        <div class="setting-list">
+          <div class="setting-row" title="Luôn nổi trên cùng khi chuyển ứng dụng khác hoặc toàn màn hình">
+            <span class="setting-label">Hiện cửa sổ nổi</span>
+            <label class="switch">
+              <input type="checkbox" id="chkVisible" />
+              <span class="slider-toggle"></span>
+            </label>
+          </div>
+
+          <div class="setting-row" title="Khi tắt sẽ thu gọn thành viên thuốc tiến độ, di chuột để tự mở">
+            <span class="setting-label">Ghim mở bảng</span>
+            <label class="switch">
+              <input type="checkbox" id="chkPinned" />
+              <span class="slider-toggle"></span>
+            </label>
+          </div>
+
+          <div class="setting-row" title="Phát âm thanh nhẹ khi xong tác vụ hoặc cần bạn xác nhận">
+            <span class="setting-label">Âm thanh thông báo</span>
+            <label class="switch">
+              <input type="checkbox" id="chkSound" />
+              <span class="slider-toggle"></span>
+            </label>
+          </div>
+
+          <div class="setting-row" title="Tự làm mờ bớt sau 3 phút không hoạt động">
+            <span class="setting-label">Tự mờ khi nhàn rỗi</span>
+            <label class="switch">
+              <input type="checkbox" id="chkAutoDim" />
+              <span class="slider-toggle"></span>
+            </label>
+          </div>
+
+          <div class="setting-row" title="Số phiên hiển thị tối đa cùng lúc khi mở rộng">
+            <span class="setting-label">Số phiên hiển thị</span>
+            <div class="seg-group" id="maxCountGroup">
+              <button class="seg-btn" data-max="3">3</button>
+              <button class="seg-btn" data-max="4">4</button>
+              <button class="seg-btn" data-max="5">5</button>
+              <button class="seg-btn" data-max="6">6</button>
+            </div>
+          </div>
+        </div>
+
+        <div class="opacity-block">
+          <div class="opacity-head">
+            <span class="setting-label">Độ mờ đục</span>
+            <span id="opacityVal" class="opacity-readout">94%</span>
+          </div>
+          <input type="range" id="rngOpacity" min="20" max="100" step="1" value="94" />
+          <div class="opacity-presets" id="opacityPresetGroup">
+            <button type="button" class="op-chip" data-op="40">40%</button>
+            <button type="button" class="op-chip" data-op="70">70%</button>
+            <button type="button" class="op-chip" data-op="95">95%</button>
+          </div>
+        </div>
+      </aside>
+    </div>
+  </div>
+
+  <div id="toast" class="toast"></div>
+
+  <script>
+    function getFetch() {
+      return window.sidecar?.fetch ? window.sidecar.fetch.bind(window.sidecar) : window.fetch.bind(window);
+    }
+
+    async function apiGet(path) {
+      const res = await getFetch()(path, { method: 'GET' });
+      return res.json();
+    }
+
+    async function apiPost(path, body) {
+      const res = await getFetch()(path, {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify(body || {}),
+      });
+      return res.json();
+    }
+
+    let toastTimer = null;
+    function showToast(msg) {
+      const el = document.getElementById('toast');
+      el.textContent = msg;
+      el.classList.add('show');
+      clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => el.classList.remove('show'), 2000);
+    }
+
+    // --- Ultra-Low-Latency (<1ms) WebSocket + Fallback Jump Bridge ---
+    let lastHandledSeq = 0;
+    let fastBridgePort = Number('__FAST_BRIDGE_PORT__') || 0;
+    let fastWsConnected = false;
+    let activeFastWs = null;
+    let wsReconnectTimer = null;
+    let consecutiveWsFailures = 0;
+
+    if (navigator.locks?.request) {
+      navigator.locks.request('agy_hud_ui_bridge', { mode: 'shared' }, () => new Promise(() => {})).catch(() => {});
+    }
+
+    function performJump(nav, isPing = false) {
+      if (!nav || !nav.seq) return null;
+      const seq = Number(nav.seq || 0);
+      if (seq && seq <= lastHandledSeq) return null;
+      if (seq) lastHandledSeq = seq;
+
+      if (!isPing && !nav.ping && nav.conversationId) {
+        let shouldFire = true;
+        if (seq) {
+          try {
+            const prev = Number(localStorage.getItem('agy_hud_handled_seq') || 0);
+            if (prev >= seq) {
+              shouldFire = false;
+            } else {
+              localStorage.setItem('agy_hud_handled_seq', String(seq));
+            }
+          } catch {
+            // ignore storage restrictions
+          }
+        }
+        if (shouldFire && window.sidecar?.ui?.toggleConversation) {
+          window.sidecar.ui.toggleConversation(nav.conversationId, { openSidePanel: false });
+        }
+      }
+      return { type: 'ack', seq, requestedAt: Number(nav.requestedAt || seq) };
+    }
+
+    async function discoverFreshBridgePort() {
+      try {
+        const st = await apiGet('/api/state');
+        if (st?.fastPort) {
+          updateFastBridgePort(st.fastPort);
+        }
+      } catch {
+        // ignore transient discovery error
+      }
+    }
+
+    function connectFastBridgeWs() {
+      clearTimeout(wsReconnectTimer);
+      if (!fastBridgePort) {
+        void discoverFreshBridgePort();
+        return;
+      }
+      if (activeFastWs && (activeFastWs.readyState === WebSocket.OPEN || activeFastWs.readyState === WebSocket.CONNECTING)) {
+        return;
+      }
+      try {
+        const ws = new WebSocket(`ws://127.0.0.1:${fastBridgePort}/ws`);
+        activeFastWs = ws;
+        ws.onopen = () => {
+          if (activeFastWs === ws) {
+            fastWsConnected = true;
+            consecutiveWsFailures = 0;
+          }
+        };
+        ws.onmessage = (ev) => {
+          try {
+            const msg = JSON.parse(ev.data);
+            if (msg.type === 'nav' || msg.type === 'ping') {
+              const ack = performJump(msg.nav, msg.type === 'ping');
+              if (ack && ws.readyState === WebSocket.OPEN) {
+                ws.send(JSON.stringify(ack));
+              }
+            }
+          } catch {
+            // ignore malformed frame
+          }
+        };
+        ws.onclose = () => {
+          if (activeFastWs === ws) {
+            activeFastWs = null;
+            fastWsConnected = false;
+            consecutiveWsFailures += 1;
+            if (consecutiveWsFailures >= 1) {
+              void discoverFreshBridgePort();
+            }
+            wsReconnectTimer = setTimeout(connectFastBridgeWs, 900);
+          }
+        };
+        ws.onerror = () => {
+          if (activeFastWs === ws) fastWsConnected = false;
+        };
+      } catch {
+        fastWsConnected = false;
+      }
+    }
+
+    function updateFastBridgePort(nextPort) {
+      const p = Number(nextPort || 0);
+      if (!p || p === fastBridgePort) return;
+      fastBridgePort = p;
+      if (activeFastWs) {
+        const prev = activeFastWs;
+        activeFastWs = null;
+        fastWsConnected = false;
+        try {
+          prev.close();
+        } catch {
+          // ignore
+        }
+      }
+      connectFastBridgeWs();
+    }
+
+    async function runNavBridgeLoop() {
+      connectFastBridgeWs();
+      while (true) {
+        if (fastWsConnected) {
+          await new Promise((r) => setTimeout(r, 2500));
+          continue;
+        }
+        try {
+          const res = await apiGet(`/api/wait-nav?since=${lastHandledSeq}`);
+          if (res?.fastPort) {
+            updateFastBridgePort(res.fastPort);
+          }
+          if (res?.nav) {
+            const ack = performJump(res.nav, false);
+            if (ack) {
+              apiPost('/api/ack-nav', ack).catch(() => {});
+            }
+          }
+        } catch {
+          await new Promise((r) => setTimeout(r, 900));
+        }
+      }
+    }
+
+    const PHASE_META = {
+      thinking:     { label: 'Đang suy luận', active: true },
+      running_tool: { label: 'Đang chạy lệnh', active: true },
+      waiting:      { label: 'Chờ xác nhận', active: true },
+      streaming:    { label: 'Đang xuất', active: true },
+      completed:    { label: 'Hoàn thành', active: false },
+      error:        { label: 'Lỗi',   active: false },
+      canceled:     { label: 'Đã dừng', active: false },
+      idle:         { label: 'Sẵn sàng',   active: false },
+    };
+
+    const STYLE_NAMES = {
+      classic: 'Quang học cổ điển',
+      aurora: 'S6 Cực quang lỏng',
+      frameless: 'S10 Nổi không viền',
+    };
+
+    const THEME_NAMES = {
+      smoked: '3D Khói pha lê',
+      cosmos: 'M2 Tinh vân sâu',
+      bamboo: 'M8 Bóng trúc Kyoto',
+      sapphire: 'T2 Sapphire nửa đêm',
+      pewter: 'M10 Sương bạc khắc',
+    };
+
+    const COLLAPSED_NAMES = {
+      e05: 'Đảo động · Tai thỏ',
+      island: 'Đảo động · Viên thuốc nổi',
+      e01: 'E01 Song khoang từ tính',
+      e02: 'E02 Đồng hồ vòng đôi',
+      e03: 'E03 Tháp đồng hồ cát',
+      e04: 'E04 Thiên hà hai quỹ đạo',
+      e06: 'E06 Thanh quang đa rãnh',
+      e07: 'E07 Bàn phím cơ hai phím',
+      e08: 'E08 Sonar kép',
+      e09: 'E09 Cụm hạt nổi không viền',
+      e10: 'E10 Thước quang cân bằng',
+      capsule: 'Viên thuốc rộng hai dòng',
+    };
+
+    const MORPH_NAMES = {
+      m1: 'M1 Giãn lỏng neo góc',
+      m2: 'M2 Neo tĩnh · Bảng nổi dưới',
+      m3: 'M3 Chống nhầm 90ms · Mở linh hoạt',
+      m4: 'M4 Lấy nét chiều sâu quang học',
+    };
+
+    const POS_NAMES = {
+      top_right: 'Góc trên phải',
+      top_center: 'Giữa trên',
+      bottom_right: 'Góc dưới phải',
+      bottom_left: 'Góc dưới trái',
+      custom: 'Vị trí tùy chỉnh',
+    };
+
+    let currentFilter = 'all';
+    let initialUiBuildTag = null;
+    let latestPayload = null;
+
+    function escapeHtml(str) {
+      return String(str || '')
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;')
+        .replace(/"/g, '&quot;');
+    }
+
+    function applyStyleAndTheme(styleMode, themeId) {
+      const validStyle = ['classic', 'aurora', 'frameless'].includes(styleMode) ? styleMode : 'classic';
+      const normalizedTheme = themeId === 'pine' ? 'bamboo' : themeId;
+      const validTheme = ['smoked', 'cosmos', 'bamboo', 'sapphire', 'pewter'].includes(normalizedTheme) ? normalizedTheme : 'cosmos';
+
+      document.documentElement.setAttribute('data-style', validStyle);
+      document.documentElement.setAttribute('data-theme', validStyle === 'aurora' ? 'cosmos' : validTheme);
+      document.getElementById('styleLabelText').textContent = STYLE_NAMES[validStyle] || validStyle;
+      document.getElementById('themeLabelText').textContent = validStyle === 'aurora'
+        ? 'Hai màu cực quang riêng'
+        : (THEME_NAMES[validTheme] || validTheme);
+
+      document.querySelectorAll('#styleGroup .style-btn').forEach((btn) => {
+        btn.classList.toggle('active', btn.dataset.style === validStyle);
+      });
+      document.querySelectorAll('#themeGroup .theme-btn').forEach((btn) => {
+        btn.classList.toggle('active', btn.dataset.theme === validTheme);
+      });
+    }
+
+    function computeProgressPercent(s) {
+      if (typeof s.progress === 'number' && Number.isFinite(s.progress) && s.progress > 0) {
+        return Math.min(98, Math.max(8, Math.round(s.progress)));
+      }
+      if (s.taskStats && s.taskStats.total > 0) {
+        return Math.min(98, Math.max(8, Math.round(((s.taskStats.done + 0.5) / s.taskStats.total) * 100)));
+      }
+      if (s.phase === 'streaming') return 92;
+      const tools = Number(s.turnToolCount || 0);
+      if (tools <= 0) return 24;
+      return Math.min(86, Math.round(26 + 59 * (1 - Math.exp(-tools / 14))));
+    }
+
+    const STAR_PATH = '<path d="M12 2C12.6 7.4 16.6 11.4 22 12C16.6 12.6 12.6 16.6 12 22C11.4 16.6 7.4 12.6 2 12C7.4 11.4 11.4 7.4 12 2Z"/>';
+
+    function renderStatusGlyph(s, meta) {
+      const p = s.phase || 'completed';
+      if (p === 'waiting') return '<div class="status-glyph"><span class="sg-wait">!</span></div>';
+      if (p === 'completed') return '<div class="status-glyph"><span class="sg-done">✓</span></div>';
+      if (p === 'error') return '<div class="status-glyph"><span class="sg-err">!</span></div>';
+      if (meta.active) {
+        const c = p === 'streaming' ? 'var(--hud-stream)' : 'var(--hud-accent)';
+        return `<div class="status-glyph"><svg class="sg-star" style="--dot-fg:${c};" viewBox="0 0 24 24" fill="currentColor">${STAR_PATH}</svg></div>`;
+      }
+      return `<div class="status-glyph"><svg class="sg-star is-idle" viewBox="0 0 24 24" fill="currentColor">${STAR_PATH}</svg></div>`;
+    }
+
+    function renderStageCapsules(s, meta) {
+      if (!meta.active) return '';
+      const p = s.phase || 'thinking';
+      const fg = p === 'streaming' ? 'var(--hud-stream)' : 'var(--hud-accent)';
+      const pills = [];
+      if (s.taskStats && s.taskStats.total > 0 && s.taskStats.total <= 8) {
+        const activeIdx = Math.min(s.taskStats.total - 1, s.taskStats.done);
+        for (let i = 0; i < s.taskStats.total; i++) {
+          const cls = i < s.taskStats.done ? 'done' : (i === activeIdx ? 'active' : 'todo');
+          pills.push(`<span class="stage-pill ${cls}"></span>`);
+        }
+      } else {
+        const stage = Math.max(1, Math.min(4, Number(s.stage || (p === 'streaming' ? 3 : p === 'thinking' ? 1 : 2))));
+        for (let i = 1; i <= 4; i++) {
+          const cls = i < stage ? 'done' : (i === stage ? 'active' : 'todo');
+          pills.push(`<span class="stage-pill ${cls}"></span>`);
+        }
+      }
+      return `<div class="stage-group" style="--stage-fg:${fg};">${pills.join('')}</div>`;
+    }
+
+    const DISMISS_SVG = `
+      <svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round">
+        <line x1="6" y1="6" x2="18" y2="18" />
+        <line x1="18" y1="6" x2="6" y2="18" />
+      </svg>
+    `;
+
+    function render(data) {
+      if (!data?.ok) return;
+      latestPayload = data;
+
+      if (data.fastPort) {
+        updateFastBridgePort(data.fastPort);
+      }
+
+      if (data.uiBuildTag) {
+        if (initialUiBuildTag === null) {
+          initialUiBuildTag = data.uiBuildTag;
+        } else if (data.uiBuildTag !== initialUiBuildTag) {
+          window.location.reload();
+          return;
+        }
+      }
+
+      const { helper, settings, sessions = [] } = data;
+      applyStyleAndTheme(settings.styleMode || 'classic', settings.theme || 'cosmos');
+
+      const cStyle = settings.collapsedStyle || 'e05';
+      document.getElementById('collapsedLabelText').textContent = COLLAPSED_NAMES[cStyle] || cStyle;
+      document.querySelectorAll('#collapsedGroup .collapsed-chip').forEach((btn) => {
+        btn.classList.toggle('active', btn.dataset.cstyle === cStyle);
+      });
+
+      const hMorph = settings.hoverMorph || 'm1';
+      document.getElementById('morphLabelText').textContent = MORPH_NAMES[hMorph] || hMorph;
+      document.querySelectorAll('#morphGroup .morph-chip').forEach((btn) => {
+        btn.classList.toggle('active', btn.dataset.morph === hMorph);
+      });
+
+      const hDelay = Number(settings.hoverDelay ?? 0.18);
+      const delayMs = Math.round(hDelay * 1000);
+      document.getElementById('delayLabelText').textContent = `${delayMs}ms`;
+      document.querySelectorAll('#delayGroup .morph-chip').forEach((btn) => {
+        btn.classList.toggle('active', Math.abs(Number(btn.dataset.delay) - hDelay) < 0.04);
+      });
+
+      const pill = document.getElementById('helperPill');
+      const pillText = document.getElementById('helperText');
+      if (helper?.running) {
+        pill.className = 'status-inline online';
+        pill.title = `Cửa sổ nổi đang chạy · PID ${helper.pid}`;
+        pillText.textContent = 'Đang chạy';
+      } else {
+        pill.className = 'status-inline';
+        pill.title = helper?.installed ? 'Trình hỗ trợ cửa sổ nổi chưa chạy' : 'Chưa biên dịch thành phần gốc';
+        pillText.textContent = helper?.installed ? 'Chưa chạy' : 'Chưa cài';
+      }
+
+      let activeCnt = 0;
+      let waitingCnt = 0;
+      let completedCnt = 0;
+      for (const s of sessions) {
+        const meta = PHASE_META[s.phase] || PHASE_META.completed;
+        if (meta.active) activeCnt++;
+        else completedCnt++;
+        if (s.phase === 'waiting') waitingCnt++;
+      }
+
+      document.getElementById('cntAll').textContent = String(sessions.length);
+      const activeCountEl = document.getElementById('cntActive');
+      activeCountEl.textContent = String(activeCnt);
+      activeCountEl.classList.toggle('warn', waitingCnt > 0);
+      document.getElementById('cntDone').textContent = String(completedCnt);
+
+      document.getElementById('btnToggleVis').textContent = settings.visible ? 'Ẩn cửa sổ nổi' : 'Hiện cửa sổ nổi';
+
+      const clearBtn = document.getElementById('btnClearTop');
+      clearBtn.disabled = completedCnt === 0;
+      clearBtn.textContent = completedCnt > 0 ? `Dọn đã xong (${completedCnt})` : 'Dọn đã xong';
+
+      document.getElementById('chkVisible').checked = Boolean(settings.visible);
+      document.getElementById('chkPinned').checked = Boolean(settings.pinnedExpanded);
+      document.getElementById('chkSound').checked = Boolean(settings.soundEnabled);
+      document.getElementById('chkAutoDim').checked = Boolean(settings.autoDimIdle);
+
+      if (Date.now() > opacityDragLockUntil) {
+        const pct = Math.min(100, Math.max(20, Math.round((settings.opacity ?? 0.94) * 100)));
+        syncOpacityUi(pct);
+      }
+
+      const pos = settings.positionPreset || 'top_right';
+      document.getElementById('posLabelText').textContent = POS_NAMES[pos] || pos;
+      document.querySelectorAll('.pos-hotspot').forEach((btn) => {
+        btn.classList.toggle('active', btn.dataset.pos === pos);
+      });
+      document.getElementById('customPosBadge').classList.toggle('show', pos === 'custom');
+
+      const maxShown = Number(settings.maxSessionsShown || 5);
+      document.querySelectorAll('#maxCountGroup .seg-btn').forEach((btn) => {
+        btn.classList.toggle('active', Number(btn.dataset.max) === maxShown);
+      });
+
+      const filtered = sessions.filter((s) => {
+        const isAct = (PHASE_META[s.phase] || PHASE_META.completed).active;
+        if (currentFilter === 'active') return isAct;
+        if (currentFilter === 'done') return !isAct;
+        return true;
+      });
+
+      const listEl = document.getElementById('sessionList');
+      if (filtered.length === 0) {
+        listEl.innerHTML = `
+          <div class="empty-box">
+            <strong>${currentFilter === 'active' ? 'Hiện không có phiên nào đang chạy' : 'Chưa có lịch sử phiên'}</strong>
+            <span>Sau khi bắt đầu hội thoại mới, mục này và viên thuốc nổi sẽ đồng bộ thời gian thực.</span>
+          </div>
+        `;
+        return;
+      }
+
+      listEl.innerHTML = filtered
+        .map((s) => {
+          const p = s.phase || 'completed';
+          const meta = PHASE_META[p] || PHASE_META.completed;
+          const isWaiting = p === 'waiting';
+          const isError = p === 'error';
+          const title = s.conversationTitle || s.displayTitle || s.workspaceName || `Phiên ${s.shortId}`;
+          const cardCls = [
+            'session-card',
+            meta.active ? 'is-active' : '',
+            isWaiting ? 'phase-waiting' : '',
+          ].filter(Boolean).join(' ');
+
+          const statusLine = (s.taskStats && s.taskStats.currentItem && p === 'thinking')
+            ? s.taskStats.currentItem
+            : (s.detailText || meta.label);
+
+          const dismissBtnHtml = !meta.active
+            ? `<button class="sc-dismiss" data-dismiss="${escapeHtml(s.id)}" title="Xóa mục này">${DISMISS_SVG}</button>`
+            : '';
+
+          if (meta.active || isError) {
+            const pct = computeProgressPercent(s);
+            const washColor = isWaiting ? 'var(--hud-wait-title)' : (p === 'streaming' ? 'var(--hud-stream)' : 'var(--hud-accent)');
+            const washHtml = meta.active
+              ? `<div class="wash-fill" style="width:${pct}%;--wash-color:${washColor};"></div>`
+              : '';
+            const rightTopHtml = isWaiting
+              ? `<span class="sc-wait-tag">Chờ xác nhận</span>`
+              : renderStageCapsules(s, meta);
+
+            return `
+              <div class="${cardCls}" data-cid="${escapeHtml(s.id)}">
+                ${washHtml}
+                ${renderStatusGlyph(s, meta)}
+                <div class="sc-body">
+                  <div class="sc-row-1">
+                    <span class="sc-title">${escapeHtml(title)}</span>
+                    <div class="sc-right">${rightTopHtml}</div>
+                  </div>
+                  <div class="sc-row-2">
+                    <span class="sc-detail">${escapeHtml(statusLine)}</span>
+                    <span class="sc-time">${escapeHtml(s.timeBadge || '')}</span>
+                  </div>
+                </div>
+              </div>
+            `;
+          }
+
+          return `
+            <div class="${cardCls}" data-cid="${escapeHtml(s.id)}">
+              ${renderStatusGlyph(s, meta)}
+              <div class="sc-body">
+                <div class="sc-row-1">
+                  <span class="sc-title">${escapeHtml(title)}</span>
+                  <div class="sc-right">
+                    <span class="sc-time">${escapeHtml(s.timeBadge || '')}</span>
+                    ${dismissBtnHtml}
+                  </div>
+                </div>
+              </div>
+            </div>
+          `;
+        })
+        .join('');
+
+      listEl.querySelectorAll('.session-card').forEach((card) => {
+        card.addEventListener('click', (e) => {
+          const dismissBtn = e.target.closest('[data-dismiss]');
+          if (dismissBtn) {
+            e.stopPropagation();
+            const cid = dismissBtn.dataset.dismiss;
+            apiPost('/api/dismiss-session', { conversationId: cid }).then(() => {
+              showToast('Đã xóa mục này');
+              setTimeout(refresh, 220);
+            });
+            return;
+          }
+          const cid = card.dataset.cid;
+          if (cid && window.sidecar?.ui?.toggleConversation) {
+            window.sidecar.ui.toggleConversation(cid, { openSidePanel: false });
+          }
+        });
+      });
+    }
+
+    async function refresh() {
+      try {
+        const data = await apiGet('/api/state');
+        render(data);
+      } catch {
+        // ignore transient poll error
+      }
+    }
+
+    document.querySelectorAll('#styleGroup .style-btn').forEach((btn) => {
+      btn.addEventListener('click', async () => {
+        const styleMode = btn.dataset.style;
+        const currTheme = latestPayload?.settings?.theme || 'cosmos';
+        applyStyleAndTheme(styleMode, currTheme);
+        await apiPost('/api/settings', { styleMode });
+        showToast(`Đã chuyển sang ${STYLE_NAMES[styleMode] || styleMode}`);
+        refresh();
+      });
+    });
+
+    document.querySelectorAll('#themeGroup .theme-btn').forEach((btn) => {
+      btn.addEventListener('click', async () => {
+        const theme = btn.dataset.theme;
+        const currStyle = latestPayload?.settings?.styleMode || 'classic';
+        applyStyleAndTheme(currStyle, theme);
+        await apiPost('/api/settings', { theme });
+        showToast(`Đã đổi bảng màu sang ${THEME_NAMES[theme] || theme}`);
+        refresh();
+      });
+    });
+
+    document.querySelectorAll('#collapsedGroup .collapsed-chip').forEach((btn) => {
+      btn.addEventListener('click', async () => {
+        const collapsedStyle = btn.dataset.cstyle;
+        document.getElementById('collapsedLabelText').textContent = COLLAPSED_NAMES[collapsedStyle] || collapsedStyle;
+        document.querySelectorAll('#collapsedGroup .collapsed-chip').forEach((b) => {
+          b.classList.toggle('active', b === btn);
+        });
+        await apiPost('/api/settings', { collapsedStyle, pinnedExpanded: false, visible: true });
+        showToast(`Đã đổi kiểu thu gọn sang ${COLLAPSED_NAMES[collapsedStyle] || collapsedStyle}`);
+        refresh();
+      });
+    });
+
+    document.querySelectorAll('#morphGroup .morph-chip').forEach((btn) => {
+      btn.addEventListener('click', async () => {
+        const hoverMorph = btn.dataset.morph;
+        document.getElementById('morphLabelText').textContent = MORPH_NAMES[hoverMorph] || hoverMorph;
+        document.querySelectorAll('#morphGroup .morph-chip').forEach((b) => {
+          b.classList.toggle('active', b === btn);
+        });
+        await apiPost('/api/settings', { hoverMorph });
+        showToast(`Đã đổi hiệu ứng di chuột sang ${MORPH_NAMES[hoverMorph] || hoverMorph}`);
+        refresh();
+      });
+    });
+
+    document.querySelectorAll('#delayGroup .morph-chip').forEach((btn) => {
+      btn.addEventListener('click', async () => {
+        const hoverDelay = Number(btn.dataset.delay);
+        document.getElementById('delayLabelText').textContent = `${Math.round(hoverDelay * 1000)}ms`;
+        document.querySelectorAll('#delayGroup .morph-chip').forEach((b) => {
+          b.classList.toggle('active', b === btn);
+        });
+        await apiPost('/api/settings', { hoverDelay });
+        showToast(`Đã đặt độ trễ di chuột thành ${Math.round(hoverDelay * 1000)}ms`);
+        refresh();
+      });
+    });
+
+    document.getElementById('btnClearTop').addEventListener('click', async () => {
+      await apiPost('/api/clear-completed', {});
+      showToast('Đã dọn sạch toàn bộ phiên hoàn thành');
+      setTimeout(refresh, 220);
+    });
+
+    document.getElementById('btnToggleVis').addEventListener('click', async () => {
+      const next = !document.getElementById('chkVisible').checked;
+      await apiPost('/api/settings', { visible: next });
+      showToast(next ? 'Đã hiện cửa sổ nổi' : 'Đã ẩn cửa sổ nổi');
+      refresh();
+    });
+
+    document.getElementById('btnRestart').addEventListener('click', async () => {
+      await apiPost('/api/helper', { action: 'restart' });
+      showToast('Đang khởi động lại cửa sổ nổi…');
+      setTimeout(refresh, 650);
+    });
+
+    ['chkVisible', 'chkPinned', 'chkSound', 'chkAutoDim'].forEach((id) => {
+      document.getElementById(id).addEventListener('change', async () => {
+        await apiPost('/api/settings', {
+          visible: document.getElementById('chkVisible').checked,
+          pinnedExpanded: document.getElementById('chkPinned').checked,
+          soundEnabled: document.getElementById('chkSound').checked,
+          autoDimIdle: document.getElementById('chkAutoDim').checked,
+        });
+        refresh();
+      });
+    });
+
+    let opacityDragLockUntil = 0;
+    let opacityLiveTimer = null;
+
+    function syncOpacityUi(pct) {
+      const clamped = Math.min(100, Math.max(20, Math.round(Number(pct) || 94)));
+      const rng = document.getElementById('rngOpacity');
+      rng.value = String(clamped);
+      const fillPct = ((clamped - 20) / 80) * 100;
+      rng.style.setProperty('--range-fill', `${fillPct.toFixed(1)}%`);
+      document.getElementById('opacityVal').textContent = `${clamped}%`;
+      document.querySelectorAll('#opacityPresetGroup .op-chip').forEach((chip) => {
+        chip.classList.toggle('active', Math.abs(Number(chip.dataset.op) - clamped) <= 2);
+      });
+    }
+
+    const rngOpacityEl = document.getElementById('rngOpacity');
+    rngOpacityEl.addEventListener('pointerdown', () => {
+      opacityDragLockUntil = Date.now() + 8000;
+    });
+
+    rngOpacityEl.addEventListener('input', (e) => {
+      const pct = Number(e.target.value);
+      opacityDragLockUntil = Date.now() + 2500;
+      syncOpacityUi(pct);
+      if (!opacityLiveTimer) {
+        opacityLiveTimer = setTimeout(() => {
+          opacityLiveTimer = null;
+          const liveOpacity = Number(rngOpacityEl.value) / 100;
+          apiPost('/api/settings', { opacity: liveOpacity }).catch(() => {});
+        }, 60);
+      }
+    });
+
+    rngOpacityEl.addEventListener('change', async (e) => {
+      if (opacityLiveTimer) {
+        clearTimeout(opacityLiveTimer);
+        opacityLiveTimer = null;
+      }
+      const pct = Number(e.target.value);
+      opacityDragLockUntil = Date.now() + 1200;
+      syncOpacityUi(pct);
+      await apiPost('/api/settings', { opacity: pct / 100 });
+      showToast(`Độ mờ đục đã đặt thành ${pct}%`);
+    });
+
+    document.querySelectorAll('#opacityPresetGroup .op-chip').forEach((chip) => {
+      chip.addEventListener('click', async () => {
+        const pct = Number(chip.dataset.op);
+        opacityDragLockUntil = Date.now() + 1200;
+        syncOpacityUi(pct);
+        await apiPost('/api/settings', { opacity: pct / 100 });
+        showToast(`Độ mờ đục đã đặt thành ${pct}%`);
+        refresh();
+      });
+    });
+
+    document.querySelectorAll('.pos-hotspot').forEach((btn) => {
+      btn.addEventListener('click', async () => {
+        await apiPost('/api/settings', { positionPreset: btn.dataset.pos, visible: true });
+        showToast(`Đã chuyển tới ${POS_NAMES[btn.dataset.pos] || ''}`);
+        refresh();
+      });
+    });
+
+    document.querySelectorAll('#maxCountGroup .seg-btn').forEach((btn) => {
+      btn.addEventListener('click', async () => {
+        const maxSessionsShown = Number(btn.dataset.max);
+        await apiPost('/api/settings', { maxSessionsShown });
+        showToast(`Hiển thị tối đa ${maxSessionsShown} phiên`);
+        refresh();
+      });
+    });
+
+    document.querySelectorAll('#filterGroup .tab-btn').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        currentFilter = btn.dataset.filter;
+        document.querySelectorAll('#filterGroup .tab-btn').forEach((b) => {
+          b.classList.toggle('active', b === btn);
+        });
+        if (latestPayload) render(latestPayload);
+      });
+    });
+
+    function isSurfaceVisible() {
+      return !document.hidden && window.innerWidth > 0 && window.innerHeight > 0;
+    }
+
+    let wasSurfaceVisible = isSurfaceVisible();
+
+    void runNavBridgeLoop();
+    void refresh();
+    setInterval(() => {
+      if (isSurfaceVisible()) {
+        void refresh();
+      }
+    }, 1500);
+    document.addEventListener('visibilitychange', () => {
+      if (isSurfaceVisible()) {
+        void refresh();
+      }
+    });
+    window.addEventListener('resize', () => {
+      const nowVisible = isSurfaceVisible();
+      if (nowVisible && !wasSurfaceVisible) {
+        void refresh();
+      }
+      wasSurfaceVisible = nowVisible;
+    });
+  </script>
+</body>
+</html>

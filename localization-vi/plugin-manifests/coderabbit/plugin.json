@@ -1,0 +1,14 @@
+{
+  "name": "coderabbit",
+  "displayName": "CodeRabbit",
+  "description": "Review mã nguồn bằng AI và tự động sửa theo nhận xét review, vận hành bởi CodeRabbit.",
+  "version": "1.2.0",
+  "logo": "assets/logo.png",
+  "author": {
+    "name": "CodeRabbit",
+    "url": "https://coderabbit.ai"
+  },
+  "homepage": "https://docs.coderabbit.ai/cli",
+  "repository": "https://github.com/coderabbitai/skills",
+  "license": "MIT"
+}

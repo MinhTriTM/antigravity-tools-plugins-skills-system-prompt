@@ -1,0 +1,12 @@
+{
+  "name": "gitlab",
+  "displayName": "Gitlab",
+  "description": "Tích hợp nền tảng GitLab DevOps. Quản lý repository, merge request, pipeline CI/CD, issue và wiki. Truy cập đầy đủ các công cụ vòng đời DevOps toàn diện của GitLab.",
+  "version": "1.0.0",
+  "logo": "assets/logo.svg",
+  "suggestedPrompts": [
+    "Run diagnostics and inspect Gitlab capabilities",
+    "Execute Gitlab standard workflow",
+    "Review configuration and settings for Gitlab"
+  ]
+}

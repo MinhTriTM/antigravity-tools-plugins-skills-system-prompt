@@ -1,0 +1,12 @@
+{
+  "name": "skill-creator",
+  "displayName": "Skill Creator",
+  "description": "Tạo kỹ năng mới, cải thiện kỹ năng hiện có và đo lường hiệu năng kỹ năng. Sử dụng khi người dùng muốn tạo kỹ năng từ đầu, cập nhật hoặc tối ưu kỹ năng sẵn có, chạy đánh giá (eval) kiểm thử kỹ năng hoặc đo chuẩn hiệu năng kèm phân tích phương sai.",
+  "version": "1.0.0",
+  "logo": "assets/logo.svg",
+  "suggestedPrompts": [
+    "Run diagnostics and inspect Skill Creator capabilities",
+    "Execute Skill Creator standard workflow",
+    "Review configuration and settings for Skill Creator"
+  ]
+}

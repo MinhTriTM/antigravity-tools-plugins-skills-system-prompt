@@ -1,0 +1,28 @@
+{
+  "name": "agy-memory",
+  "displayName": "agy-memory",
+  "version": "0.4.2",
+  "logo": "assets/logo.svg",
+  "description": "Bảng dự án (Project Blackboard) và Kho lưu trữ phiên nguyên văn cho Google Antigravity (App, CLI và IDE).",
+  "author": {
+    "name": "maxLWS",
+    "url": "https://github.com/maxLWS"
+  },
+  "repository": "https://github.com/maxLWS/agy-memory",
+  "license": "MIT",
+  "keywords": [
+    "memory",
+    "blackboard",
+    "projects",
+    "history",
+    "conversations",
+    "search",
+    "mcp",
+    "swarm"
+  ],
+  "suggestedPrompts": [
+    "Read the active project blackboard before starting work",
+    "Search past sessions in this project for file edits or command errors",
+    "Inspect the conclusions from conversation a1b2c3d4"
+  ]
+}

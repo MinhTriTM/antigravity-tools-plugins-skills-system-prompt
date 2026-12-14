@@ -1,0 +1,27 @@
+{
+  "$schema": "https://antigravity.google/schemas/v1/plugin.json",
+  "name": "mcp-dock",
+  "displayName": "MCP Dock",
+  "version": "1.0.2",
+  "description": "Tạo, nhập JSON, kiểm thử trực tiếp và quản lý các MCP server Stdio hoặc Streamable HTTP tùy chỉnh ngay trong khung chat hoặc bảng điều khiển phụ với cơ chế che giấu thông tin bí mật nghiêm ngặt.",
+  "logo": "assets/logo.svg",
+  "suggestedPrompts": [
+    "Open the inline MCP Creator (/new-mcp) to configure or paste JSON for a new MCP server",
+    "Open MCP Dock (/mcp-dock) to inspect all project and global MCP servers and test live connections",
+    "Help me package a Streamable HTTP MCP server strictly for this single project"
+  ],
+  "author": {
+    "name": "gjellerup1857",
+    "url": "https://www.linkedin.com/in/gjellerup1857"
+  },
+  "homepage": "https://github.com/gjellerup1857/antigravity-mcp-dock",
+  "repository": "https://github.com/gjellerup1857/antigravity-mcp-dock",
+  "license": "MIT",
+  "keywords": [
+    "mcp",
+    "mcp-servers",
+    "mcp-app",
+    "devtools",
+    "productivity"
+  ]
+}

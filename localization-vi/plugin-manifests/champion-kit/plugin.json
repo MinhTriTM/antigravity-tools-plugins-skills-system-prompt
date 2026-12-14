@@ -1,0 +1,12 @@
+{
+  "name": "champion-kit",
+  "displayName": "Champion Kit",
+  "description": "Hỗ trợ các Google Antigravity champion tổ chức hackathon và giờ giải đáp, tìm ra các mẫu hiệu quả đáng chia sẻ, giúp đồng đội từng bước áp dụng AI và viết báo cáo mức độ trưởng thành.",
+  "version": "0.5.0",
+  "logo": "assets/logo.svg",
+  "suggestedPrompts": [
+    "Run hackathon and office hours planning for AI adoption",
+    "Scout repository patterns and good practices across teams",
+    "Generate AI maturity report with seven-factor benchmark scores"
+  ]
+}

@@ -1,0 +1,18 @@
+{
+  "version": 1,
+  "defaultWorkspace": "C:\\Users\\user",
+  "recentWorkspaces": [],
+  "libraries": [
+    {
+      "id": "agents-master",
+      "name": "Skill Dock Library (~/.skill-dock/library)",
+      "path": "C:\\Users\\user\\.skill-dock\\library",
+      "enabled": true
+    }
+  ],
+  "customTags": {},
+  "recentlyDisabledPlugins": [],
+  "dismissedChangeFingerprints": {},
+  "themePreference": "auto",
+  "locale": "vi"
+}

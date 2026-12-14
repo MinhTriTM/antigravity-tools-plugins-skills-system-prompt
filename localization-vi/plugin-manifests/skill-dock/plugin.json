@@ -1,0 +1,28 @@
+{
+  "$schema": "https://antigravity.google/schemas/v1/plugin.json",
+  "name": "skill-dock",
+  "displayName": "Skill Dock",
+  "version": "1.1.1",
+  "description": "Quản lý trực quan Skills, Rules, Agents và MCP server trong không gian làm việc Antigravity với tìm kiếm BM25 song ngữ, gắn theo từng dự án theo nhu cầu và Skill Mixer.",
+  "logo": "assets/logo.svg",
+  "author": {
+    "name": "gjellerup1857",
+    "url": "https://www.linkedin.com/in/gjellerup1857"
+  },
+  "homepage": "https://github.com/gjellerup1857/antigravity-skill-dock",
+  "repository": "https://github.com/gjellerup1857/antigravity-skill-dock",
+  "license": "MIT",
+  "keywords": [
+    "skills",
+    "mcp",
+    "mcp-app",
+    "rules",
+    "devtools",
+    "productivity"
+  ],
+  "suggestedPrompts": [
+    "Open Skill Dock to inspect active Skills, Rules, Agents, and MCP servers in this project",
+    "Search my local Skill Dock library for relevant skills and mount them on demand",
+    "Open Skill Dock to audit this workspace or run Skill Mixer to deduplicate overlapping skills"
+  ]
+}

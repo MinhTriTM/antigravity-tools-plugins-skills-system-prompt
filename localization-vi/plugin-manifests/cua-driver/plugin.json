@@ -1,0 +1,28 @@
+{
+  "$schema": "https://antigravity.google/schemas/v1/plugin.json",
+  "name": "cua-driver",
+  "displayName": "Cua Driver",
+  "version": "0.56.0",
+  "description": "Điều khiển các ứng dụng gốc trên macOS, Windows và Linux chạy nền mà không chiếm quyền lấy nét (focus), sử dụng cây trợ năng (accessibility tree) và các thao tác đã xác minh.",
+  "logo": "assets/logo.svg",
+  "suggestedPrompts": [
+    "Check my Cua Driver installation, daemon status, and permissions",
+    "List my open windows and inspect the controls in an app",
+    "Automate a multi-step GUI task in a native desktop app without stealing focus"
+  ],
+  "author": {
+    "name": "Cua",
+    "url": "https://cua.ai"
+  },
+  "homepage": "https://cua.ai/docs/cua-driver",
+  "repository": "https://github.com/WeZZard/antigravity-cua-driver",
+  "license": "MIT",
+  "keywords": [
+    "cua",
+    "cua-driver",
+    "computer-use",
+    "gui-automation",
+    "desktop",
+    "accessibility"
+  ]
+}

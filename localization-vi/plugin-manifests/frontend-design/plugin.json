@@ -1,0 +1,12 @@
+{
+  "name": "frontend-design",
+  "displayName": "Frontend Design",
+  "description": "Skill thiết kế frontend cho việc triển khai giao diện UI/UX",
+  "version": "1.1.1",
+  "logo": "assets/logo.svg",
+  "suggestedPrompts": [
+    "Run diagnostics and inspect Frontend Design capabilities",
+    "Execute Frontend Design standard workflow",
+    "Review configuration and settings for Frontend Design"
+  ]
+}

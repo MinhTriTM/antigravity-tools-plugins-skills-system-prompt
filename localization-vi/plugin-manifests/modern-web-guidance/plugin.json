@@ -1,0 +1,20 @@
+{
+  "$schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
+  "name": "modern-web-guidance",
+  "version": "1.0.4",
+  "description": "Giúp coding agent của bạn luôn cập nhật các thực hành tốt nhất mới nhất về phát triển web.",
+  "author": {
+    "name": "Google Chrome",
+    "url": "https://developer.chrome.com/"
+  },
+  "homepage": "https://developer.chrome.com/docs/modern-web-guidance",
+  "repository": "https://github.com/GoogleChrome/modern-web-guidance",
+  "license": "Apache-2.0",
+  "keywords": [
+    "web",
+    "html",
+    "css",
+    "javascript",
+    "best-practices"
+  ]
+}

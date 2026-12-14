@@ -1,0 +1,12 @@
+{
+  "name": "feature-dev",
+  "displayName": "Feature Dev",
+  "description": "Quy trình phát triển tính năng toàn diện với các agent chuyên biệt cho khám phá codebase, thiết kế kiến trúc và đánh giá chất lượng",
+  "version": "1.0.1",
+  "logo": "assets/logo.svg",
+  "suggestedPrompts": [
+    "Run diagnostics and inspect Feature Dev capabilities",
+    "Execute Feature Dev standard workflow",
+    "Review configuration and settings for Feature Dev"
+  ]
+}

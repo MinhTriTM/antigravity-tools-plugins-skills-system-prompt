@@ -1,0 +1,30 @@
+# Bảo mật tuyệt đối — không bao giờ commit khóa bí mật hay phiên đăng nhập
+.env
+.env.*
+*.pem
+*.key
+*.p12
+*.pfx
+*secret*
+*credential*
+*oauth*
+*token*
+google_accounts.json
+oauth_creds.json
+installation_id
+history.jsonl
+conversation_summaries.db*
+*.sqlite
+*.db
+*.log
+
+# Thư mục tạm & phụ thuộc nặng
+node_modules/
+__pycache__/
+*.pyc
+.venv/
+venv/
+.DS_Store
+Thumbs.db
+*.tmp
+*.bak

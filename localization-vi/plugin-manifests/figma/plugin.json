@@ -1,0 +1,27 @@
+{
+  "name": "figma",
+  "displayName": "Figma",
+  "version": "2.2.174-agy.82ddeba0",
+  "description": "Biến thiết kế Figma thành mã nguồn production, ánh xạ thành phần với Code Connect và tạo hoặc chỉnh sửa tệp Figma ngay trong Antigravity.",
+  "author": {
+    "name": "Figma",
+    "url": "https://www.figma.com"
+  },
+  "logo": "./Figma Icon (Full-color).svg",
+  "homepage": "https://github.com/figma/mcp-server-guide",
+  "repository": "https://github.com/figma/mcp-server-guide",
+  "keywords": [
+    "figma",
+    "design",
+    "mcp",
+    "ui",
+    "code-connect"
+  ],
+  "category": "Design",
+  "mcpServers": "./.antigravity-plugin/mcp_config.json",
+  "suggestedPrompts": [
+    "Implement this Figma frame as a React component: <link>",
+    "Connect my Button component to its Figma component with Code Connect",
+    "Create a Figma design for a login screen that matches my design system"
+  ]
+}

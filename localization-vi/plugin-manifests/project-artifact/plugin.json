@@ -1,0 +1,12 @@
+{
+  "name": "project-artifact",
+  "displayName": "Project Artifact",
+  "description": "Tạo và xuất bản artifact trạng thái dự án — trang trạng thái chia thẻ có cấu trúc (tổng quan & tiêu chí thành công, chuỗi luồng công việc, bước tiếp theo, cùng bối cảnh / kế hoạch / rủi ro & câu hỏi mở / quyết định-FAQ khi cần) được xuất bản qua công cụ Artifact tích hợp lên trang claude.ai mặc định riêng tư để chia sẻ với đồng đội. Mỗi artifact gắn với cấu hình riêng của dự án, nên lệnh làm mới sẽ thu thập lại trạng thái thực tế, triển khai lại cùng URL và chỉ báo cáo phần thay đổi. Không phụ thuộc lĩnh vực, có chuyên biệt phần mềm cho dự án theo dõi luồng công việc bằng pull request. Yêu cầu công cụ Artifact tích hợp (đăng nhập claude.ai).",
+  "version": "1.0.0",
+  "logo": "assets/logo.svg",
+  "suggestedPrompts": [
+    "Run diagnostics and inspect Project Artifact capabilities",
+    "Execute Project Artifact standard workflow",
+    "Review configuration and settings for Project Artifact"
+  ]
+}

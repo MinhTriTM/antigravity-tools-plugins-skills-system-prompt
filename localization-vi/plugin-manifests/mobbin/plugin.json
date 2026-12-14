@@ -1,0 +1,27 @@
+{
+  "name": "mobbin",
+  "displayName": "Mobbin",
+  "version": "1.5.0",
+  "description": "Cung cấp cho AI agent hơn 600.000 màn hình ứng dụng thực tế cùng kỹ năng khai thác chúng. Bao gồm Mobbin MCP và kỹ năng thiết kế lại màn hình theo mẫu giao diện ứng dụng thực tế trên chính design system của bạn, kèm tham chiếu cho mọi thay đổi.",
+  "logo": "assets/logo.svg",
+  "suggestedPrompts": [
+    "Find home screen examples from banking apps and save them to a collection",
+    "Compare how AI tools design their pricing sections",
+    "Review my paywall screen against the ones I saved in collections"
+  ],
+  "author": {
+    "name": "Mobbin",
+    "email": "support@mobbin.com",
+    "url": "https://mobbin.com"
+  },
+  "homepage": "https://docs.mobbin.com/mcp/introduction",
+  "repository": "https://github.com/mobbin/skills",
+  "license": "MIT",
+  "keywords": [
+    "mobbin",
+    "design",
+    "mcp",
+    "ui",
+    "ux"
+  ]
+}

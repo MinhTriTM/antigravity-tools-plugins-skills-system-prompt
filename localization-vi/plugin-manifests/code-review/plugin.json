@@ -1,0 +1,12 @@
+{
+  "name": "code-review",
+  "displayName": "Code Review",
+  "description": "Tự động review mã nguồn cho pull request bằng nhiều agent chuyên biệt với cơ chế chấm điểm theo độ tin cậy",
+  "version": "1.0.1",
+  "logo": "assets/logo.svg",
+  "suggestedPrompts": [
+    "Run diagnostics and inspect Code Review capabilities",
+    "Execute Code Review standard workflow",
+    "Review configuration and settings for Code Review"
+  ]
+}

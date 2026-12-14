@@ -1,0 +1,12 @@
+{
+  "name": "code-simplifier",
+  "displayName": "Code Simplifier",
+  "description": "Agent giúp đơn giản hóa và tinh chỉnh mã nguồn để rõ ràng, nhất quán và dễ bảo trì hơn mà vẫn giữ nguyên chức năng",
+  "version": "1.0.0",
+  "logo": "assets/logo.svg",
+  "suggestedPrompts": [
+    "Run diagnostics and inspect Code Simplifier capabilities",
+    "Execute Code Simplifier standard workflow",
+    "Review configuration and settings for Code Simplifier"
+  ]
+}

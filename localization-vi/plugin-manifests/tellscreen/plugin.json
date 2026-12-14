@@ -1,0 +1,25 @@
+{
+  "$schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
+  "name": "tellscreen",
+  "version": "1.0.0",
+  "description": "Streamable HTTP MCP server không cần xác thực cho Tellscreen (tellscreen v1.0.0, 4 công cụ trực tiếp): chuyển đổi liên kết video từ xa hoặc bản ghi màn hình cục bộ .mp4/.mov/.webm thành danh sách thay đổi đánh số kèm lời nói, vị trí trên màn hình, bước kiểm tra xác minh và ảnh chụp màn hình gắn dấu thời gian — hoặc mở liên kết ghi hình trình duyệt để người dùng minh họa lỗi hoặc đánh giá UI.",
+  "author": {
+    "name": "Tellscreen",
+    "email": "hello@tellscreen.com",
+    "url": "https://tellscreen.com"
+  },
+  "homepage": "https://tellscreen.com",
+  "repository": "https://github.com/FlicLabs/tellscreen-mcp",
+  "license": "MIT",
+  "keywords": [
+    "mcp",
+    "mcp-server",
+    "screen-recording",
+    "video-to-code",
+    "bug-repro",
+    "design-review",
+    "loom",
+    "ui-feedback",
+    "streamable-http"
+  ]
+}

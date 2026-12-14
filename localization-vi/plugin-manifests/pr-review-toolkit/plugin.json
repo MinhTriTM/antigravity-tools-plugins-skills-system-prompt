@@ -1,0 +1,12 @@
+{
+  "name": "pr-review-toolkit",
+  "displayName": "Pr Review Toolkit",
+  "description": "Bộ agent đánh giá PR toàn diện chuyên sâu về nhận xét mã, kiểm thử, xử lý lỗi, thiết kế kiểu dữ liệu, chất lượng mã và tinh giản mã nguồn.",
+  "version": "1.0.1",
+  "logo": "assets/logo.svg",
+  "suggestedPrompts": [
+    "Run diagnostics and inspect Pr Review Toolkit capabilities",
+    "Execute Pr Review Toolkit standard workflow",
+    "Review configuration and settings for Pr Review Toolkit"
+  ]
+}

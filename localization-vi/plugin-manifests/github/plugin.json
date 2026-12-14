@@ -1,0 +1,12 @@
+{
+  "name": "github",
+  "displayName": "Github",
+  "description": "Máy chủ GitHub MCP chính thức để quản lý kho mã nguồn. Tạo issue, quản lý pull request, review mã nguồn, tìm kiếm repository và tương tác với toàn bộ API của GitHub trực tiếp từ Google Antigravity.",
+  "version": "1.0.0",
+  "logo": "assets/logo.svg",
+  "suggestedPrompts": [
+    "Run diagnostics and inspect Github capabilities",
+    "Execute Github standard workflow",
+    "Review configuration and settings for Github"
+  ]
+}

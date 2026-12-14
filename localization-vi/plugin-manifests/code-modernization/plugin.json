@@ -1,0 +1,12 @@
+{
+  "name": "code-modernization",
+  "displayName": "Code Modernization",
+  "description": "Hiện đại hóa có hướng dẫn cho mọi codebase cũ: bắt đầu với /modernize, nhận đánh giá hiện trạng, bản đồ tương tác, các quy tắc nghiệp vụ trích xuất từ mã nguồn và kế hoạch bạn phê duyệt, sau đó nâng cấp, viết lại hoặc xây dựng lại kèm bằng chứng độc lập rằng mã mới hoạt động giống mã cũ. Bao gồm tăng cường bảo mật, báo cáo một trang, các agent chuyên biệt và khung tiến độ trực tiếp tùy chọn (truy cập sớm).",
+  "version": "1.1.0",
+  "logo": "assets/logo.svg",
+  "suggestedPrompts": [
+    "Run diagnostics and inspect Code Modernization capabilities",
+    "Execute Code Modernization standard workflow",
+    "Review configuration and settings for Code Modernization"
+  ]
+}

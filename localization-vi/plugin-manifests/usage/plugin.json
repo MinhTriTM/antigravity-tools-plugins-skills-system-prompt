@@ -1,0 +1,23 @@
+{
+  "$schema": "https://antigravity.google/schemas/v1/plugin.json",
+  "name": "usage",
+  "displayName": "Usage",
+  "version": "1.1.2",
+  "description": "Theo dõi lượng token đã xử lý, chi phí quy đổi theo API, mức tiết kiệm prompt cache và phân tích chi tiết theo mô hình hoặc phiên trên Antigravity.",
+  "author": "ahmetdotsh",
+  "homepage": "https://github.com/ahmetdotsh/agy-usage",
+  "repository": "https://github.com/ahmetdotsh/agy-usage",
+  "license": "MIT",
+  "keywords": [
+    "usage",
+    "tokens",
+    "cost",
+    "prompt-cache",
+    "analytics",
+    "sidecar"
+  ],
+  "logo": "assets/logo.svg",
+  "suggestedPrompts": [
+    "Open the Usage panel"
+  ]
+}

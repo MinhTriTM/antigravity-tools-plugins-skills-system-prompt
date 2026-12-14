@@ -1,0 +1,34 @@
+{
+  "$schema": "https://antigravity.google/schemas/v1/plugin.json",
+  "name": "antigravity-plugins",
+  "displayName": "Antigravity Plugins Suite",
+  "version": "0.1.0",
+  "description": "Cổng thông tin và trình cài đặt bộ plugin chỉ gồm skill không tốn tài nguyên cho ma trận plugin Antigravity 1 + 4 (memory-harness, context-monitor, agy-cua-desktop, agy-github) — không máy chủ MCP, không hook, không quy tắc luôn bật.",
+  "logo": "assets/logo.svg",
+  "suggestedPrompts": [
+    "运行 antigravity-suite 自检（suite.mjs doctor），检查本机环境与 4 个套件插件状态",
+    "使用预设 core-dev 或交互菜单安装并编排 Antigravity 全栈插件矩阵",
+    "查看跨插件协同工作流（Playbooks）与插件六大工程规范"
+  ],
+  "author": {
+    "name": "Nodifferentiable",
+    "url": "https://github.com/Nodifferentiable"
+  },
+  "homepage": "https://github.com/antigravity-plugins/antigravity-plugins",
+  "repository": "https://github.com/antigravity-plugins/antigravity-plugins",
+  "license": "MIT",
+  "keywords": [
+    "antigravity",
+    "google-antigravity",
+    "antigravity-plugin",
+    "antigravity-plugins",
+    "antigravity-suite",
+    "agy",
+    "skills",
+    "mcp",
+    "memory-harness",
+    "context-monitor",
+    "cua-desktop",
+    "github"
+  ]
+}

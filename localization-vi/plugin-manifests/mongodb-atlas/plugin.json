@@ -1,0 +1,12 @@
+{
+  "name": "mongodb-atlas",
+  "displayName": "MongoDB Atlas (Managed MCP)",
+  "version": "1.2.1",
+  "description": "Plugin chính thức của Antigravity cho MongoDB Atlas (Atlas MCP Server lưu trữ sẵn + Skills). Kết nối tới Atlas MCP server do MongoDB vận hành để khám phá dữ liệu, quản lý collection, tối ưu truy vấn, sinh mã tin cậy, áp dụng thực hành chuẩn và phát triển tính năng nâng cao.",
+  "logo": "assets/logo.png",
+  "suggestedPrompts": [
+    "List my Atlas clusters and the databases on each one",
+    "Review the schema of my orders collection and suggest improvements",
+    "Find slow queries on my Atlas cluster and recommend indexes"
+  ]
+}

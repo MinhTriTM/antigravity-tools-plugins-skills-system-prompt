@@ -1,0 +1,31 @@
+{
+  "$schema": "https://antigravity.google/schemas/v1/plugin.json",
+  "name": "agy-dart",
+  "displayName": "agy-dart",
+  "version": "1.21.25",
+  "description": "Trình tối ưu tốc độ và token cho Antigravity: gộp tìm kiếm/chỉnh sửa/kiểm tra mã nguồn theo lô, lọc đầu ra CLI, bảo vệ ngữ cảnh bằng SQLite FTS5, giám sát KV-cache và Sidecar.",
+  "license": "MIT",
+  "keywords": [
+    "antigravity",
+    "prompt-caching",
+    "kv-cache",
+    "token-optimization",
+    "context-management",
+    "mcp",
+    "fts5",
+    "ripgrep",
+    "performance"
+  ],
+  "logo": "assets/logo.svg",
+  "author": {
+    "name": "zou172866",
+    "url": "https://github.com/zou172866"
+  },
+  "homepage": "https://github.com/zou172866/Antigravity-agy-dart",
+  "repository": "https://github.com/zou172866/Antigravity-agy-dart",
+  "suggestedPrompts": [
+    "Search symbols across the codebase, outline large files, and apply multi-file edits with inline verification",
+    "Analyze a large build or server log in the sandbox and summarize only the root causes",
+    "Show agy-dart context savings report and verify plugin health"
+  ]
+}

@@ -1,0 +1,12 @@
+{
+  "name": "receipts",
+  "displayName": "Receipts",
+  "description": "Báo cáo tác động Google Antigravity cá nhân giúp chứng minh mức sử dụng với quản lý hoặc tự đánh giá: bạn đã hoàn thành gì, đóng góp cho dự án nào và tỷ trọng sử dụng từng dự án. Đọc bản ghi ~/.gemini/config/projects và chạy git chỉ đọc cục bộ; chỉ gửi số đếm và tên dự án để tổng hợp, báo cáo được lưu tại máy của bạn.",
+  "version": "1.0.0",
+  "logo": "assets/logo.svg",
+  "suggestedPrompts": [
+    "Run diagnostics and inspect Receipts capabilities",
+    "Execute Receipts standard workflow",
+    "Review configuration and settings for Receipts"
+  ]
+}

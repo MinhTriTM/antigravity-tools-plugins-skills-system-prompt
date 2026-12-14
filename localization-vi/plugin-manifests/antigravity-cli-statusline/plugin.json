@@ -1,0 +1,29 @@
+{
+  "$schema": "https://antigravity.google/schemas/v1/plugin.json",
+  "name": "antigravity-cli-statusline",
+  "displayName": "Statusline",
+  "version": "2.3.1",
+  "description": "Giám sát quota mô hình theo thời gian thực, chi tiết token ngữ cảnh, trạng thái Git và hoạt động agent trong Antigravity App, đồng thời tùy chỉnh trực quan bố cục thanh trạng thái với 4 ngôn ngữ.",
+  "logo": "assets/logo.svg",
+  "suggestedPrompts": [
+    "Open the Statusline monitor panel to inspect my current quota and context usage",
+    "Customize my statusline indicator order, line breaks, and display language",
+    "Check my current model quota, context token breakdown, and workspace Git status"
+  ],
+  "author": {
+    "name": "andyawd",
+    "url": "https://github.com/AndyAWD"
+  },
+  "homepage": "https://github.com/AndyAWD/antigravity-cli-statusline",
+  "repository": "https://github.com/AndyAWD/antigravity-cli-statusline",
+  "license": "MIT",
+  "keywords": [
+    "statusline",
+    "quota",
+    "context",
+    "tokens",
+    "monitor",
+    "mcp-app",
+    "cli"
+  ]
+}

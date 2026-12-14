@@ -1,0 +1,33 @@
+{
+  "name": "data-agent-kit-plugin",
+  "displayName": "Data Agent Kit",
+  "version": "1.1.0",
+  "description": "Plugin này cung cấp bộ skill chuyên biệt cho kỹ sư dữ liệu và chuyên gia cơ sở dữ liệu làm việc trên Google Cloud. Nó đóng vai trò trợ lý chuyên gia, cho phép bạn dùng câu lệnh ngôn ngữ tự nhiên trong coding agent yêu thích để thiết kế các pipeline dữ liệu phức tạp, biến đổi dữ liệu với dbt, viết notebook Spark và BigQuery SQL, cũng như điều phối quy trình đầu-cuối trên toàn hệ sinh thái dữ liệu của GCP.",
+  "logo": "assets/logo.svg",
+  "suggestedPrompts": [
+    "Create a PySpark notebook to train a distributed Random Forest model on the BigQuery table my_transactions",
+    "Find datasets about customer orders in Knowledge Catalog and show their lineage",
+    "My last Dataflow job failed. Find the root cause in the logs and propose a fix"
+  ],
+  "author": {
+    "name": "Google LLC",
+    "email": "data-agent-kit@google.com"
+  },
+  "homepage": "https://cloud.google.com/products/data-agent-kit",
+  "repository": "https://github.com/GoogleCloudPlatform/data-agent-kit-plugin",
+  "license": "Apache-2.0",
+  "keywords": [
+    "gcp",
+    "data",
+    "bigquery",
+    "dbt",
+    "spark",
+    "spanner",
+    "alloydb",
+    "cloud-sql",
+    "bigtable",
+    "dataflow",
+    "airflow",
+    "notebooks"
+  ]
+}

@@ -1,0 +1,27 @@
+{
+  "$schema": "https://antigravity.google/schemas/v1/plugin.json",
+  "name": "agent-dock",
+  "displayName": "Agent Dock",
+  "version": "1.0.2",
+  "description": "Tạo các agent Antigravity cố định ngay trong khung chat, ghi lại mọi subagent đang chạy hoặc gần đây chỉ bằng một cú nhấp chuột và gọi chúng qua @rules:agent- hoặc context pills.",
+  "logo": "assets/logo.svg",
+  "suggestedPrompts": [
+    "Open the inline Agent Creator form (/new-agent) to build a new permanent custom agent",
+    "Open Subagent Capture (/save-agent) to save recent subagents as reusable permanent agents",
+    "Open Agent Dock (/agent-dock) to manage permanent agents, @rules:agent- bridges, and dispatch tasks"
+  ],
+  "author": {
+    "name": "gjellerup1857",
+    "url": "https://www.linkedin.com/in/gjellerup1857"
+  },
+  "homepage": "https://github.com/gjellerup1857/antigravity-agent-dock",
+  "repository": "https://github.com/gjellerup1857/antigravity-agent-dock",
+  "license": "MIT",
+  "keywords": [
+    "agents",
+    "subagents",
+    "mcp-app",
+    "workflow",
+    "productivity"
+  ]
+}

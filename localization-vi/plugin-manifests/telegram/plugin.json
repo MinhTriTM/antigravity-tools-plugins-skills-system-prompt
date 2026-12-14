@@ -1,0 +1,12 @@
+{
+  "name": "telegram",
+  "displayName": "Telegram",
+  "description": "Kênh Telegram cho Google Antigravity — cầu nối nhắn tin tích hợp sẵn kiểm soát truy cập. Quản lý ghép nối, danh sách cho phép và chính sách qua /telegram:access.",
+  "version": "0.0.7",
+  "logo": "assets/logo.svg",
+  "suggestedPrompts": [
+    "Run diagnostics and inspect Telegram capabilities",
+    "Execute Telegram standard workflow",
+    "Review configuration and settings for Telegram"
+  ]
+}

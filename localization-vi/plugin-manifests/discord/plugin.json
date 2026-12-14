@@ -1,0 +1,12 @@
+{
+  "name": "discord",
+  "displayName": "Discord",
+  "description": "Kênh Discord cho Google Antigravity — cầu nối nhắn tin tích hợp kiểm soát truy cập. Quản lý ghép nối, danh sách cho phép và chính sách qua /discord:access.",
+  "version": "0.0.6",
+  "logo": "assets/logo.svg",
+  "suggestedPrompts": [
+    "Run diagnostics and inspect Discord capabilities",
+    "Execute Discord standard workflow",
+    "Review configuration and settings for Discord"
+  ]
+}

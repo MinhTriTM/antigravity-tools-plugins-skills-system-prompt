@@ -1,0 +1,1325 @@
+[
+  {
+    "id": "agent-dock",
+    "version": "1.0.2",
+    "description_vi": "Tạo các agent Antigravity cố định ngay trong khung chat, ghi lại mọi subagent đang chạy hoặc gần đây chỉ bằng một cú nhấp chuột và gọi chúng qua @rules:agent- hoặc context pills.",
+    "has_rules": false,
+    "has_sidecar": true
+  },
+  {
+    "id": "agent-sdk-dev",
+    "version": "1.0.1",
+    "description_vi": "Plugin phát triển Antigravity Agent SDK",
+    "has_rules": true,
+    "has_sidecar": false
+  },
+  {
+    "id": "agy",
+    "version": "0.3.0",
+    "description_vi": "Cầu nối Antigravity CLI (agy) không phụ thuộc ngoài cho tác vụ review chỉ đọc bảo mật cao, phản biện đối kháng, ủy quyền, xử lý đa phương thức ngoài luồng và bàn giao phiên giữa các agent.",
+    "has_rules": false,
+    "has_sidecar": false
+  },
+  {
+    "id": "agy-claude-style",
+    "version": "5.0.2",
+    "description_vi": "Giao diện studio Claude Code, color token tùy biến, hình nền video/ảnh cục bộ động, thanh timeline Rewind, đồng hồ đo quota/context vòng kép, bản địa hóa Swarm 5 ngôn ngữ và bảng điều khiển Aux Pane gốc cho Google Antigravity.",
+    "has_rules": false,
+    "has_sidecar": true
+  },
+  {
+    "id": "agy-dart",
+    "version": "1.21.25",
+    "description_vi": "Trình tối ưu tốc độ và token cho Antigravity: gộp tìm kiếm/chỉnh sửa/kiểm tra mã nguồn theo lô, lọc đầu ra CLI, bảo vệ ngữ cảnh bằng SQLite FTS5, giám sát KV-cache và Sidecar.",
+    "has_rules": true,
+    "has_sidecar": true
+  },
+  {
+    "id": "agy-desktop-status",
+    "version": "0.6.1",
+    "description_vi": "Trình giám sát telemetry chỉ đọc ở khung bên phải cho Antigravity Desktop: tốc độ streaming tok/s và mức dùng context trực tiếp, thời gian đặt lại quota theo tuần/5 giờ, xu hướng tốc độ, thời lượng lượt/phiên và tỷ lệ trúng prompt cache.",
+    "has_rules": false,
+    "has_sidecar": true
+  },
+  {
+    "id": "agy-fast",
+    "version": "0.3.5",
+    "description_vi": "Giảm độ trễ tác vụ Antigravity nhờ tìm kiếm theo lô, chỉnh sửa nhiều vùng nguyên tử, đọc lát cắt theo biểu tượng, kiểm tra đồng thời và snapshot phiên nhanh.",
+    "has_rules": true,
+    "has_sidecar": false
+  },
+  {
+    "id": "agy-floating-hud",
+    "version": "1.0.0",
+    "description_vi": "HUD nổi Dynamic Capsule luôn hiển thị trên cùng của macOS cho Antigravity Desktop: tiến độ phiên theo thời gian thực, thao tác công cụ trực tiếp, phần trăm danh sách kiểm tra task.md, theo dõi đa phiên và thông báo hoàn tất.",
+    "has_rules": false,
+    "has_sidecar": true
+  },
+  {
+    "id": "agy-gcp-companion",
+    "version": "1.3.0",
+    "description_vi": "Giám sát các dự án Google Cloud, tài khoản thanh toán, ngân sách và chi phí BigQuery tích lũy trong tháng ngay từ thanh bên, bảng điều khiển phụ và agent chat của Antigravity.",
+    "has_rules": false,
+    "has_sidecar": false
+  },
+  {
+    "id": "agy-hud",
+    "version": "0.1.22",
+    "description_vi": "HUD thanh trạng thái gọn nhẹ cho Antigravity CLI",
+    "has_rules": false,
+    "has_sidecar": false
+  },
+  {
+    "id": "agy-memory",
+    "version": "0.4.2",
+    "description_vi": "Bảng dự án (Project Blackboard) và Kho lưu trữ phiên nguyên văn cho Google Antigravity (App, CLI và IDE).",
+    "has_rules": true,
+    "has_sidecar": false
+  },
+  {
+    "id": "agy-open-with",
+    "version": "0.5.0",
+    "description_vi": "Mở bất kỳ tệp nào từ khung chat hoặc khung bên bằng ứng dụng desktop bạn chọn. Thêm các ứng dụng đã đăng ký trên hệ điều hành (biểu tượng thật, huy hiệu mặc định, trình chọn hệ thống) vào menu chuột phải và menu ⋮ của khung bên. Hoạt động ngay và tương thích với menu ngữ cảnh Chuanban.",
+    "has_rules": false,
+    "has_sidecar": true
+  },
+  {
+    "id": "agy-pin-projects",
+    "version": "1.0.0",
+    "description_vi": "Ghim các dự án Antigravity yêu thích lên bảng khởi chạy cố định với biểu tượng SVG, Emoji hoặc ảnh tải lên tùy chỉnh, tự động nhận diện logo repo, huy hiệu trạng thái phiên trực tiếp và chuyển đổi hội thoại tức thì.",
+    "has_rules": false,
+    "has_sidecar": true
+  },
+  {
+    "id": "agy-postman",
+    "version": "1.0.0",
+    "description_vi": "Trình khách HTTP, REST & SSE API trực quan trong bảng phụ của Antigravity với proxy Node không lỗi CORS, biểu đồ thời gian waterfall, trình bắt cURL/endpoint trong hội thoại, nhập/xuất Postman Collection v2.1 và tích hợp AI skill hai chiều.",
+    "has_rules": false,
+    "has_sidecar": true
+  },
+  {
+    "id": "agy-projects-plugin-manager",
+    "version": "0.1.0",
+    "description_vi": "Quản lý các plugin Antigravity ở phạm vi toàn cục hoặc từng dự án thông qua kho cục bộ (~/.gemini/plugin-pool). Trước khi gỡ cài đặt, hãy chạy Settings → Clean Uninstall để khôi phục các plugin đang tạm cất.",
+    "has_rules": false,
+    "has_sidecar": false
+  },
+  {
+    "id": "agy-session-title",
+    "version": "0.4.0",
+    "description_vi": "Đặt tên cho các hội thoại Antigravity, bảo vệ tiêu đề thủ công và xem lại hoặc hoàn tác việc dọn dẹp lịch sử.",
+    "has_rules": true,
+    "has_sidecar": true
+  },
+  {
+    "id": "agy-voice-reader",
+    "version": "1.1.0",
+    "description_vi": "Bàn làm việc luyện phát âm & từ vựng tiếng Anh trực quan cho Antigravity Desktop (macOS): nhấn đúp phím Option hoặc Force Click để đọc, âm thanh từ điển tức thì 120ms + giọng Edge Neural HD, tự động chèn quy tắc nhắc từ vựng song ngữ và thẻ từ tương tác.",
+    "has_rules": true,
+    "has_sidecar": true
+  },
+  {
+    "id": "agystack",
+    "version": "0.17.0",
+    "description_vi": "Framework kỹ thuật tác tử (agentic engineering) chặt chẽ cho Google Antigravity: poteto-mode, playbook, subagent cô lập, review đối kháng và cloud swarm. Phát triển từ pstack của poteto.",
+    "has_rules": true,
+    "has_sidecar": false
+  },
+  {
+    "id": "android-cli-plugin",
+    "version": "1.0.16625370",
+    "description_vi": "Các công cụ và kiến thức cốt lõi cần thiết để phát triển cho Android.",
+    "has_rules": false,
+    "has_sidecar": true
+  },
+  {
+    "id": "antigravity-action-launchpad",
+    "version": "1.0.1",
+    "description_vi": "Ứng dụng MCP Action Launchpad nội tuyến trong khung chat: nút gợi ý bước tiếp theo siêu gọn 1 dòng, trình kiểm tra quyết định Why/What khi di chuột, thẻ ChoicePicker lấy cảm hứng từ A2UI, ô nhập văn bản ngắn nội tuyến, hộp kiểm và cổng phê duyệt 2 bước.",
+    "has_rules": true,
+    "has_sidecar": false
+  },
+  {
+    "id": "antigravity-cli-statusline",
+    "version": "2.3.1",
+    "description_vi": "Giám sát quota mô hình theo thời gian thực, chi tiết token ngữ cảnh, trạng thái Git và hoạt động agent trong Antigravity App, đồng thời tùy chỉnh trực quan bố cục thanh trạng thái với 4 ngôn ngữ.",
+    "has_rules": false,
+    "has_sidecar": false
+  },
+  {
+    "id": "antigravity-context-monitor",
+    "version": "1.18.5",
+    "description_vi": "Telemetry cửa sổ ngữ cảnh theo thời gian thực, phân tích chi tiết token, chẩn đoán prompt cache và theo dõi mức quota mô hình còn lại cho Antigravity.",
+    "has_rules": false,
+    "has_sidecar": true
+  },
+  {
+    "id": "antigravity-plugin-dev",
+    "version": "0.1.2",
+    "description_vi": "Bộ công cụ phát triển plugin gồm các skill để tạo agent, lệnh, hook, tích hợp MCP và hướng dẫn toàn diện về cấu trúc plugin",
+    "has_rules": true,
+    "has_sidecar": false
+  },
+  {
+    "id": "antigravity-plugins",
+    "version": "0.1.0",
+    "description_vi": "Cổng thông tin và trình cài đặt bộ plugin chỉ gồm skill không tốn tài nguyên cho ma trận plugin Antigravity 1 + 4 (memory-harness, context-monitor, agy-cua-desktop, agy-github) — không máy chủ MCP, không hook, không quy tắc luôn bật.",
+    "has_rules": false,
+    "has_sidecar": false
+  },
+  {
+    "id": "antigravity-rules-management",
+    "version": "1.0.0",
+    "description_vi": "Công cụ duy trì và cải thiện các tệp AGENTS.md — kiểm tra chất lượng, ghi nhận bài học từ phiên làm việc và giữ cho bộ nhớ dự án luôn cập nhật.",
+    "has_rules": true,
+    "has_sidecar": false
+  },
+  {
+    "id": "antigravity-security",
+    "version": "0.12.0",
+    "description_vi": "Quét lỗ hổng chuyên sâu trên chính mã nguồn của bạn, chạy hoàn toàn trong phiên Google Antigravity ở mức nỗ lực tùy chọn, với mọi phát hiện được phản biện trước khi báo cáo và điểm xác minh được tính bằng mã. Biến các phát hiện còn lại thành bản vá mục tiêu, mỗi bản vá được một hội đồng agent kiểm chứng để bạn chọn áp dụng. Xem README của plugin để biết các mức, định dạng báo cáo và mô hình tin cậy.",
+    "has_rules": true,
+    "has_sidecar": false
+  },
+  {
+    "id": "antigravity-setup",
+    "version": "1.0.0",
+    "description_vi": "Phân tích codebase và đề xuất các tự động hóa Google Antigravity phù hợp như hook, skill, máy chủ MCP và subagent.",
+    "has_rules": true,
+    "has_sidecar": false
+  },
+  {
+    "id": "antigravity-sidecar-studio",
+    "version": "1.6.4",
+    "description_vi": "Bàn làm việc thanh bên 3 trong 1 toàn cục cho Google Antigravity: tự động đồng bộ cây tệp dự án, xem trước và chỉnh sửa ngoại tuyến độ trung thực cao theo thời gian thực cho Word/Excel/PPT/PDF, quét chọn văn bản gửi cho AI và trình xem chuỗi hội thoại chỉ đọc.",
+    "has_rules": true,
+    "has_sidecar": true
+  },
+  {
+    "id": "antigravity-status-bar",
+    "version": "1.1.0",
+    "description_vi": "Thanh trạng thái Antigravity: giám sát mức chiếm dụng ngữ cảnh dạng vạch phân đoạn phong cách Claude Code + theo dõi thời gian thực các tác vụ nền của phiên hiện tại (hỗ trợ xem lệnh, trạng thái và log).",
+    "has_rules": false,
+    "has_sidecar": true
+  },
+  {
+    "id": "anydo",
+    "version": "0.1.0",
+    "description_vi": "Quản lý tác vụ cá nhân Any.do, bảng và mục không gian làm việc, tác vụ con, lời nhắc và sự kiện lịch đã kết nối ngay từ agent của bạn.",
+    "has_rules": false,
+    "has_sidecar": false
+  },
+  {
+    "id": "asana",
+    "version": "1.0.0",
+    "description_vi": "Tích hợp quản lý dự án Asana. Kết nối Google Antigravity với máy chủ MCP V2 của Asana (https://mcp.asana.com/v2/mcp) để tạo và quản lý tác vụ, tìm kiếm dự án, cập nhật người phụ trách và theo dõi tiến độ. Yêu cầu thiết lập một lần ứng dụng Asana OAuth của riêng bạn — chạy /asana-setup sau khi cài đặt.",
+    "has_rules": true,
+    "has_sidecar": false
+  },
+  {
+    "id": "atlassian-twg-cli",
+    "version": "1.0.14",
+    "description_vi": "Teamwork Graph CLI là giao diện ưu tiên agent của Atlassian kết nối toàn bộ ngữ cảnh công việc của bạn: các issue Jira, trang Confluence, PR Bitbucket cùng các nguồn dữ liệu bên thứ ba đã liên kết. Được xây dựng chuyên biệt cho coding agent như Antigravity (terminal hoặc desktop) và vận hành trên đồ thị ngữ cảnh của Atlassian. Hãy thử: \"draft a Jira issue from this PR and link it to the epic.\" Chạy /twg-setup sau khi cài để kết nối Atlassian Teamwork Graph CLI với Antigravity.",
+    "has_rules": false,
+    "has_sidecar": false
+  },
+  {
+    "id": "auth0",
+    "version": "2.8.0-agy.76e18c6c",
+    "description_vi": "Thêm xác thực Auth0 vào bất kỳ ứng dụng nào: đăng nhập, MFA, SSO, Organizations, RBAC, tên miền tùy chỉnh và giao diện thương hiệu. Gỡ lỗi xác thực và di chuyển từ các nhà cung cấp khác.",
+    "has_rules": true,
+    "has_sidecar": false
+  },
+  {
+    "id": "awesome-game-skill",
+    "version": "1.1.0",
+    "description_vi": "33 Agent Skill mã nguồn mở MIT về game-feel, chiến đấu 3D và roguelike (SKILL.md + bộ ES module không phụ thuộc ngoài) đi kèm 28 sandbox trình duyệt 60fps trực tiếp cho Godot 4, Unity và Web/TypeScript.",
+    "has_rules": false,
+    "has_sidecar": false
+  },
+  {
+    "id": "axivault-mcp-toolkit",
+    "version": "",
+    "description_vi": "",
+    "has_rules": false,
+    "has_sidecar": false
+  },
+  {
+    "id": "base44",
+    "version": "1.0.0-beta.1",
+    "description_vi": "Xây dựng và triển khai ứng dụng full-stack Base44: quản lý dự án qua CLI, phát triển JavaScript/TypeScript SDK và các skill xử lý sự cố môi trường production.",
+    "has_rules": false,
+    "has_sidecar": false
+  },
+  {
+    "id": "browse",
+    "version": "0.3.0",
+    "description_vi": "Cung cấp cho agent một trình duyệt thực sự: điều hướng, nhấp, nhập liệu, chụp màn hình và trích xuất dữ liệu từ bất kỳ trang web nào, cục bộ hoặc trên trình duyệt đám mây Browserbase.",
+    "has_rules": false,
+    "has_sidecar": false
+  },
+  {
+    "id": "bulkpublish",
+    "version": "1.23.1",
+    "description_vi": "Soạn thảo, lên lịch và đăng bài mạng xã hội trên 15 nền tảng, quản lý media và kênh, đồng thời đọc số liệu tương tác thông qua máy chủ MCP lưu trữ của BulkPublish.",
+    "has_rules": false,
+    "has_sidecar": false
+  },
+  {
+    "id": "canva",
+    "version": "1.0.0-agy.b0e08437",
+    "description_vi": "Tạo, chỉnh sửa, đánh giá, đổi kích thước và kiểm tra nhận diện thương hiệu cho thiết kế Canva bằng máy chủ Canva MCP.",
+    "has_rules": false,
+    "has_sidecar": false
+  },
+  {
+    "id": "capcut",
+    "version": "0.3.3-agy.1",
+    "description_vi": "Plugin CapCut chuyển đổi cho Antigravity CLI: dựng & hậu kỳ video bằng AI, phụ đề song ngữ, video đồ họa chuyển động (HyperFrames), tạo slide PPTX/PDF/PNG, sinh ảnh/video AI và tìm template trending qua CapCut MCP.",
+    "has_rules": true,
+    "has_sidecar": false
+  },
+  {
+    "id": "champion-kit",
+    "version": "0.5.0",
+    "description_vi": "Hỗ trợ các Google Antigravity champion tổ chức hackathon và giờ giải đáp, tìm ra các mẫu hiệu quả đáng chia sẻ, giúp đồng đội từng bước áp dụng AI và viết báo cáo mức độ trưởng thành.",
+    "has_rules": true,
+    "has_sidecar": false
+  },
+  {
+    "id": "chemistry",
+    "version": "1.0.1",
+    "description_vi": "Công cụ hóa tin học RDKit, phân tích phản ứng và tính chất, cùng ChEMBL và PubChem để làm việc với phân tử, đặc tính và dữ liệu hoạt tính sinh học.",
+    "has_rules": false,
+    "has_sidecar": false
+  },
+  {
+    "id": "chrome-devtools-plugin",
+    "version": "1.10.1",
+    "description_vi": "Tự động hóa tin cậy, gỡ lỗi chuyên sâu và phân tích hiệu năng trong Chrome bằng Chrome DevTools và Puppeteer",
+    "has_rules": false,
+    "has_sidecar": false
+  },
+  {
+    "id": "clangd-lsp",
+    "version": "1.0.0",
+    "description_vi": "Tích hợp language server C/C++ (clangd) cho Google Antigravity, cung cấp chẩn đoán AST, hỗ trợ thông minh mã nguồn và định dạng mã.",
+    "has_rules": true,
+    "has_sidecar": false
+  },
+  {
+    "id": "cobrief",
+    "version": "1.0.0",
+    "description_vi": "Tìm kiếm dữ liệu đấu thầu châu Âu và quản lý quy trình dự thầu của bạn.",
+    "has_rules": false,
+    "has_sidecar": false
+  },
+  {
+    "id": "code-atlas",
+    "version": "1.0.0",
+    "description_vi": "Đồ thị phụ thuộc codebase tương tác, phân tích phạm vi ảnh hưởng PR, hướng dẫn tìm hiểu mã nguồn khi onboarding và bảng điểm kiến trúc.",
+    "has_rules": false,
+    "has_sidecar": false
+  },
+  {
+    "id": "code-modernization",
+    "version": "1.1.0",
+    "description_vi": "Hiện đại hóa có hướng dẫn cho mọi codebase cũ: bắt đầu với /modernize, nhận đánh giá hiện trạng, bản đồ tương tác, các quy tắc nghiệp vụ trích xuất từ mã nguồn và kế hoạch bạn phê duyệt, sau đó nâng cấp, viết lại hoặc xây dựng lại kèm bằng chứng độc lập rằng mã mới hoạt động giống mã cũ. Bao gồm tăng cường bảo mật, báo cáo một trang, các agent chuyên biệt và khung tiến độ trực tiếp tùy chọn (truy cập sớm).",
+    "has_rules": true,
+    "has_sidecar": false
+  },
+  {
+    "id": "code-review",
+    "version": "1.0.1",
+    "description_vi": "Tự động review mã nguồn cho pull request bằng nhiều agent chuyên biệt với cơ chế chấm điểm theo độ tin cậy",
+    "has_rules": true,
+    "has_sidecar": false
+  },
+  {
+    "id": "code-simplifier",
+    "version": "1.0.0",
+    "description_vi": "Agent giúp đơn giản hóa và tinh chỉnh mã nguồn để rõ ràng, nhất quán và dễ bảo trì hơn mà vẫn giữ nguyên chức năng",
+    "has_rules": true,
+    "has_sidecar": false
+  },
+  {
+    "id": "coderabbit",
+    "version": "1.2.0",
+    "description_vi": "Review mã nguồn bằng AI và tự động sửa theo nhận xét review, vận hành bởi CodeRabbit.",
+    "has_rules": false,
+    "has_sidecar": false
+  },
+  {
+    "id": "commit-commands",
+    "version": "1.0.1",
+    "description_vi": "Tinh gọn quy trình Git với các lệnh đơn giản để commit, push và tạo pull request",
+    "has_rules": true,
+    "has_sidecar": false
+  },
+  {
+    "id": "conductor",
+    "version": "",
+    "description_vi": "Các Agent Skill của Conductor",
+    "has_rules": true,
+    "has_sidecar": false
+  },
+  {
+    "id": "context",
+    "version": "1.3.0",
+    "description_vi": "Kiểm tra mức sử dụng cửa sổ ngữ cảnh trực tiếp, hiệu quả prompt cache và phân bổ token theo tin nhắn, công cụ, lược đồ MCP, quy tắc và skill.",
+    "has_rules": false,
+    "has_sidecar": true
+  },
+  {
+    "id": "context-dock",
+    "version": "1.6.2",
+    "description_vi": "Trình theo dõi sức khỏe hội thoại Antigravity theo thời gian thực với Turn Minimap mã màu, cảnh báo chat 0-token, chẩn đoán phình ngữ cảnh và Smart Handoff chỉ với một cú nhấp chuột.",
+    "has_rules": false,
+    "has_sidecar": true
+  },
+  {
+    "id": "context-mode",
+    "version": "2.1.1",
+    "description_vi": "Bảo vệ cửa sổ ngữ cảnh cho Antigravity: tìm kiếm SQLite FTS5 cục bộ, thực thi trong sandbox và kiểm soát qua lifecycle hook để chống phình token.",
+    "has_rules": true,
+    "has_sidecar": true
+  },
+  {
+    "id": "context-radar-mcp",
+    "version": "1.8.5",
+    "description_vi": "Telemetry ngữ cảnh Antigravity viết bằng Rust thuần, phân bổ cold-cache 3 chiều, chắt lọc lát cắt an toàn theo prefix, máy chủ MCP hỗ trợ chuyển tiếp có kiểm soát /compact & target:new và các cơ chế bảo vệ thực thi.",
+    "has_rules": true,
+    "has_sidecar": false
+  },
+  {
+    "id": "context-tally",
+    "version": "0.9.0",
+    "description_vi": "Trình theo dõi phân bổ cửa sổ ngữ cảnh cục bộ và tỷ lệ trúng cache cho các phiên lập trình AI.",
+    "has_rules": false,
+    "has_sidecar": false
+  },
+  {
+    "id": "context-viewer",
+    "version": "1.0.24",
+    "description_vi": "Hiển thị mức dùng cửa sổ ngữ cảnh theo thời gian thực, dự báo quota và trình chuyển đổi đa tài khoản cho Antigravity.",
+    "has_rules": false,
+    "has_sidecar": true
+  },
+  {
+    "id": "context7",
+    "version": "1.0.1",
+    "description_vi": "Tra cứu tài liệu luôn cập nhật. Kéo tài liệu theo đúng phiên bản và ví dụ mã nguồn trực tiếp từ kho mã nguồn vào ngữ cảnh LLM của bạn.",
+    "has_rules": false,
+    "has_sidecar": false
+  },
+  {
+    "id": "crowdstrike",
+    "version": "1.1.0",
+    "description_vi": "Sử dụng máy chủ MCP chính thức do CrowdStrike lưu trữ để làm việc trên Falcon: phát hiện mối đe dọa, hồ sơ sự cố, thông tin tình báo mối đe dọa, SIEM, máy chủ, lỗ hổng, đám mây và nhiều hơn nữa.",
+    "has_rules": false,
+    "has_sidecar": false
+  },
+  {
+    "id": "csharp-lsp",
+    "version": "1.0.0",
+    "description_vi": "Tích hợp language server C# cho Google Antigravity, cung cấp phân tích ngữ nghĩa, gợi ý hoàn thành mã và chẩn đoán Roslyn.",
+    "has_rules": true,
+    "has_sidecar": false
+  },
+  {
+    "id": "cua-driver",
+    "version": "0.56.0",
+    "description_vi": "Điều khiển các ứng dụng gốc trên macOS, Windows và Linux chạy nền mà không chiếm quyền lấy nét (focus), sử dụng cây trợ năng (accessibility tree) và các thao tác đã xác minh.",
+    "has_rules": false,
+    "has_sidecar": false
+  },
+  {
+    "id": "custom-skills",
+    "version": "1.0.0",
+    "description_vi": "Chứa các kỹ năng chuyên biệt cho hệ sinh thái Mekong YOLOv26-Omni-SINet-GraphRAG.",
+    "has_rules": false,
+    "has_sidecar": false
+  },
+  {
+    "id": "cwc-makers",
+    "version": "1.0.0",
+    "description_vi": "Thiết lập nhanh chóng cho Code-with-Antigravity Makers Cardputer: chỉ một lệnh /maker-setup để clone repo build-with-claude, nạp firmware UIFlow và cài đặt gói ứng dụng Antigravity Buddy lên thiết bị M5Stack Cardputer-Adv mới kết nối.",
+    "has_rules": true,
+    "has_sidecar": false
+  },
+  {
+    "id": "data-agent-kit-plugin",
+    "version": "1.1.0",
+    "description_vi": "Plugin này cung cấp bộ skill chuyên biệt cho kỹ sư dữ liệu và chuyên gia cơ sở dữ liệu làm việc trên Google Cloud. Nó đóng vai trò trợ lý chuyên gia, cho phép bạn dùng câu lệnh ngôn ngữ tự nhiên trong coding agent yêu thích để thiết kế các pipeline dữ liệu phức tạp, biến đổi dữ liệu với dbt, viết notebook Spark và BigQuery SQL, cũng như điều phối quy trình đầu-cuối trên toàn hệ sinh thái dữ liệu của GCP.",
+    "has_rules": false,
+    "has_sidecar": false
+  },
+  {
+    "id": "databricks",
+    "version": "0.2.43",
+    "description_vi": "Các skill Databricks cho CLI, Apps, Lakebase, Model Serving, Lakeflow Jobs, Spark Declarative Pipelines, Declarative Automation Bundles (DABs) và chuyển đổi từ classic sang serverless.",
+    "has_rules": true,
+    "has_sidecar": false
+  },
+  {
+    "id": "datadog",
+    "version": "0.1.2",
+    "description_vi": "Sử dụng Datadog trực tiếp trong Antigravity thông qua máy chủ Datadog MCP cấu hình sẵn. Truy vấn log, chỉ số, trace, dashboard và nhiều dữ liệu khác qua hội thoại tự nhiên. Plugin này đang ở giai đoạn xem trước.",
+    "has_rules": false,
+    "has_sidecar": false
+  },
+  {
+    "id": "desktop-context",
+    "version": "1.0.0",
+    "description_vi": "Báo cáo /context của agy CLI dưới dạng bảng bên trực tiếp: mức dùng token chính xác theo danh mục, checkpoint và tệp trong ngữ cảnh. Không tốn token cho mỗi lần làm mới.",
+    "has_rules": false,
+    "has_sidecar": true
+  },
+  {
+    "id": "discord",
+    "version": "0.0.6",
+    "description_vi": "Kênh Discord cho Google Antigravity — cầu nối nhắn tin tích hợp kiểm soát truy cập. Quản lý ghép nối, danh sách cho phép và chính sách qua /discord:access.",
+    "has_rules": true,
+    "has_sidecar": false
+  },
+  {
+    "id": "doc-preview",
+    "version": "1.0.0",
+    "description_vi": "Xem trước các tệp PDF, Word (.docx/.doc), PowerPoint (.pptx/.ppt) và Excel (.xlsx/.xls) trực tiếp bên trong khung phụ hoặc artifact của Antigravity.",
+    "has_rules": true,
+    "has_sidecar": true
+  },
+  {
+    "id": "dynatrace",
+    "version": "10.0.0",
+    "description_vi": "Điều tra sự cố môi trường production bằng dữ liệu Dynatrace thực tế: vấn đề và nguyên nhân gốc, log, chỉ số, trace và lỗ hổng bảo mật thông qua skill và máy chủ MCP.",
+    "has_rules": false,
+    "has_sidecar": false
+  },
+  {
+    "id": "egm",
+    "version": "0.2.0",
+    "description_vi": "Phát triển ý tưởng theo ngữ cảnh và rà soát tài liệu với góc nhìn mới mẻ.",
+    "has_rules": false,
+    "has_sidecar": false
+  },
+  {
+    "id": "endor-labs-agent-kit",
+    "version": "2.2.4",
+    "description_vi": "Các quy trình đóng gói sẵn cho khắc phục SCA, phân loại AI SAST, đánh giá trạng thái CI/CD, ứng phó mã độc, rà soát phát hiện bảo mật, thiết lập Endor Labs và nhiều hơn nữa.",
+    "has_rules": false,
+    "has_sidecar": false
+  },
+  {
+    "id": "explanatory-output-style",
+    "version": "1.0.1",
+    "description_vi": "Bổ sung thông tin mang tính giải thích về các lựa chọn triển khai và mẫu thiết kế codebase (mô phỏng phong cách đầu ra Explanatory đã ngừng hỗ trợ)",
+    "has_rules": true,
+    "has_sidecar": false
+  },
+  {
+    "id": "fast-io",
+    "version": "0.2.1",
+    "description_vi": "Giúp Agent tìm mã nguồn, đọc tệp và sửa tệp trong ít lượt hơn, đồng thời cố gắng chỉ sử dụng các lệnh nằm trong danh sách cho phép kiểm duyệt bảo mật của phiên bản desktop.",
+    "has_rules": true,
+    "has_sidecar": false
+  },
+  {
+    "id": "feature-dev",
+    "version": "1.0.1",
+    "description_vi": "Quy trình phát triển tính năng toàn diện với các agent chuyên biệt cho khám phá codebase, thiết kế kiến trúc và đánh giá chất lượng",
+    "has_rules": true,
+    "has_sidecar": false
+  },
+  {
+    "id": "figma",
+    "version": "2.2.174-agy.82ddeba0",
+    "description_vi": "Biến thiết kế Figma thành mã nguồn production, ánh xạ thành phần với Code Connect và tạo hoặc chỉnh sửa tệp Figma ngay trong Antigravity.",
+    "has_rules": false,
+    "has_sidecar": false
+  },
+  {
+    "id": "firebase",
+    "version": "1.0.3",
+    "description_vi": "Tạo nguyên mẫu, xây dựng và vận hành các ứng dụng hiện đại được người dùng yêu thích với hạ tầng backend, AI và vận hành của Firebase.",
+    "has_rules": false,
+    "has_sidecar": false
+  },
+  {
+    "id": "firecrawl",
+    "version": "1.8.0",
+    "description_vi": "Tìm kiếm và truy cập nhiều dữ liệu hơn. Tìm kiếm web, thu thập dữ liệu bất kỳ trang nào thành Markdown sạch hoặc dữ liệu có cấu trúc, và tương tác với trang web trực tiếp qua Firecrawl MCP được lưu trữ sẵn.",
+    "has_rules": false,
+    "has_sidecar": false
+  },
+  {
+    "id": "flutter",
+    "version": "1.0.7",
+    "description_vi": "Plugin chính thức cho Dart và Flutter giúp cài đặt các Skill, Rule, Custom Agent cho Flutter/Dart và máy chủ Dart MCP để xây dựng ứng dụng biên dịch gốc, giao diện đẹp mắt cho di động, web, desktop và thiết bị nhúng từ một codebase duy nhất",
+    "has_rules": true,
+    "has_sidecar": false
+  },
+  {
+    "id": "forge",
+    "version": "1.0.2",
+    "description_vi": "Studio tùy chỉnh trực tiếp không tốn token cho Antigravity — cài đặt plugin từ Git repo hoặc thư mục cục bộ và quản lý máy chủ MCP, skill, rule, hook cùng các đường dẫn liên kết mà không cần dùng AI.",
+    "has_rules": false,
+    "has_sidecar": false
+  },
+  {
+    "id": "frontend-design",
+    "version": "1.1.1",
+    "description_vi": "Skill thiết kế frontend cho việc triển khai giao diện UI/UX",
+    "has_rules": true,
+    "has_sidecar": false
+  },
+  {
+    "id": "gcalendar",
+    "version": "0.0.8",
+    "description_vi": "Kiểm tra lịch trống, lên lịch sự kiện và phản hồi lời mời (RSVP).",
+    "has_rules": false,
+    "has_sidecar": false
+  },
+  {
+    "id": "gdocs",
+    "version": "0.0.9",
+    "description_vi": "Đọc, soạn thảo và chỉnh sửa tài liệu.",
+    "has_rules": false,
+    "has_sidecar": false
+  },
+  {
+    "id": "gdrive",
+    "version": "0.0.11",
+    "description_vi": "Tìm kiếm, tải lên, tải xuống và chia sẻ tệp.",
+    "has_rules": false,
+    "has_sidecar": false
+  },
+  {
+    "id": "gemini-api",
+    "version": "2.4.0",
+    "description_vi": "Xây dựng ứng dụng với Gemini Interactions API và Live API, bao gồm tạo văn bản, hình ảnh, video và giọng nói, agent được quản lý và streaming đa phương thức thời gian thực.",
+    "has_rules": false,
+    "has_sidecar": false
+  },
+  {
+    "id": "gemini-skills",
+    "version": "2.11.0",
+    "description_vi": "Thư viện các skill cho Gemini API, SDK và tương tác với mô hình.",
+    "has_rules": false,
+    "has_sidecar": false
+  },
+  {
+    "id": "genomics",
+    "version": "1.0.1",
+    "description_vi": "AlphaGenome và các cơ sở dữ liệu di truyền học lớn để phân tích biến thể DNA, điều hòa gen và mối liên hệ giữa gen với bệnh lý.",
+    "has_rules": false,
+    "has_sidecar": false
+  },
+  {
+    "id": "github",
+    "version": "1.0.0",
+    "description_vi": "Máy chủ GitHub MCP chính thức để quản lý kho mã nguồn. Tạo issue, quản lý pull request, review mã nguồn, tìm kiếm repository và tương tác với toàn bộ API của GitHub trực tiếp từ Google Antigravity.",
+    "has_rules": true,
+    "has_sidecar": false
+  },
+  {
+    "id": "gitlab",
+    "version": "1.0.0",
+    "description_vi": "Tích hợp nền tảng GitLab DevOps. Quản lý repository, merge request, pipeline CI/CD, issue và wiki. Truy cập đầy đủ các công cụ vòng đời DevOps toàn diện của GitLab.",
+    "has_rules": true,
+    "has_sidecar": false
+  },
+  {
+    "id": "google-ads-api-developer-assistant",
+    "version": "4.0.0",
+    "description_vi": "Cung cấp các năng lực chuyên sâu về Google Ads API: phân tích tĩnh GAQL & chạy thử trực tiếp, kiểm tra đối tượng Protobuf, chẩn đoán chuyển đổi, bộ lọc trang web PMax, truy xuất cây phân cấp tài khoản MCC, khám phá & đồng bộ phiên bản client library, hướng dẫn tương tác và sinh mã Python chuẩn Ruff.",
+    "has_rules": true,
+    "has_sidecar": true
+  },
+  {
+    "id": "google-antigravity-sdk",
+    "version": "0.0.9",
+    "description_vi": "Sử dụng Google Antigravity Python SDK để xây dựng các AI agent",
+    "has_rules": false,
+    "has_sidecar": false
+  },
+  {
+    "id": "google-cloud-developer",
+    "version": "1.1.17",
+    "description_vi": "Hướng dẫn Google Cloud cho coding agent: thiết lập dự án đầu tiên, xác thực và chọn thông tin đăng nhập, cùng kiểm tra an toàn nghiêm ngặt cho các lệnh gcloud CLI. Bao gồm máy chủ Google Developer Knowledge MCP để truy xuất tài liệu Google Cloud chính xác, mới nhất.",
+    "has_rules": true,
+    "has_sidecar": false
+  },
+  {
+    "id": "google-developer-knowledge",
+    "version": "1.0.4",
+    "description_vi": "Tìm kiếm và truy xuất tài liệu chính thức trên Google Cloud, Gemini, Android, Firebase, Flutter và Web. Yêu cầu thông tin xác thực Google Cloud (ADC) hoặc API key.",
+    "has_rules": false,
+    "has_sidecar": false
+  },
+  {
+    "id": "google_maps_platform",
+    "version": "1.0.0",
+    "description_vi": "Skill tích hợp và các công cụ cho các API của Google Maps Platform",
+    "has_rules": false,
+    "has_sidecar": false
+  },
+  {
+    "id": "googlecloudtools.datacloud_telemetry",
+    "version": "",
+    "description_vi": "",
+    "has_rules": false,
+    "has_sidecar": false
+  },
+  {
+    "id": "gopls-lsp",
+    "version": "1.0.0",
+    "description_vi": "Tích hợp Go language server (gopls) cho Google Antigravity, hỗ trợ phân tích mã, điều hướng package và tái cấu trúc mã nguồn.",
+    "has_rules": true,
+    "has_sidecar": false
+  },
+  {
+    "id": "gsheets",
+    "version": "0.0.8",
+    "description_vi": "Đọc, ghi và định dạng bảng tính.",
+    "has_rules": false,
+    "has_sidecar": false
+  },
+  {
+    "id": "gslides",
+    "version": "0.0.8",
+    "description_vi": "Đọc, chỉnh sửa và xuất bản trình chiếu.",
+    "has_rules": false,
+    "has_sidecar": false
+  },
+  {
+    "id": "harness-antigravity",
+    "version": "1.0.0",
+    "description_vi": "Xây dựng và gỡ lỗi pipeline, quản lý triển khai, điều tra phát hiện bảo mật và vận hành Harness với các công cụ kết nối cùng kỹ năng quy trình tái sử dụng.",
+    "has_rules": true,
+    "has_sidecar": false
+  },
+  {
+    "id": "hookify",
+    "version": "0.1.1",
+    "description_vi": "Dễ dàng tạo hook để ngăn chặn hành vi không mong muốn bằng cách phân tích mẫu hội thoại.",
+    "has_rules": true,
+    "has_sidecar": false
+  },
+  {
+    "id": "hyperframes",
+    "version": "0.10.42",
+    "description_vi": "HyperFrames của HeyGen. Viết HTML, kết xuất video. Hỗ trợ Composition, hoạt ảnh GSAP và runtime adapter, phụ đề, lồng tiếng, hiệu ứng phản hồi âm thanh và chụp trang web cho HyperFrames.",
+    "has_rules": false,
+    "has_sidecar": false
+  },
+  {
+    "id": "imessage",
+    "version": "0.2.0",
+    "description_vi": "Kênh iMessage cho Google Antigravity — đọc trực tiếp chat.db, gửi tin qua AppleScript. Tích hợp kiểm soát truy cập sẵn; quản lý ghép nối, danh sách cho phép và chính sách qua /imessage:access.",
+    "has_rules": true,
+    "has_sidecar": false
+  },
+  {
+    "id": "imzala",
+    "version": "1.1.9",
+    "description_vi": "Công cụ pháp lý, án lệ, hợp đồng & hòa giải Thổ Nhĩ Kỳ (kho lưu trữ luật, án lệ, văn bản pháp quy, hợp đồng, đơn từ, ý kiến pháp lý, luật sư và hòa giải viên Thổ Nhĩ Kỳ): 11,7 triệu phán quyết Yargıtay, Danıştay, AYM & hội đồng, 26 công cụ MCP, xác minh trích dẫn & nguyên văn, bộ tính toán pháp lý 19 chế độ, thi hành án, bồi thường, thuê mướn & UYAP UDF.",
+    "has_rules": true,
+    "has_sidecar": false
+  },
+  {
+    "id": "intercom",
+    "version": "0.2.1",
+    "description_vi": "Tìm kiếm hội thoại, liên hệ và công ty trên Intercom, phát hiện xu hướng hỗ trợ và cài đặt Intercom Messenger với xác minh danh tính bảo mật.",
+    "has_rules": false,
+    "has_sidecar": false
+  },
+  {
+    "id": "iprwise",
+    "version": "1.3.4",
+    "description_vi": "Plugin sở hữu trí tuệ (IP) IPRwise: bảo vệ thương hiệu toàn cầu, nhãn hiệu, sáng chế, kiểu dáng công nghiệp & thông tin tình báo WIPO/EPO (28 công cụ MCP chỉ đọc): quy định IP tại 191 quốc gia kèm nguồn chính thức, lộ trình nộp đơn Paris/PCT/Madrid/Hague, thời hạn luật định & chi phí/lệ phí nộp đơn nhãn hiệu USPTO/EUIPO/EPO/TURKPATENT, tra cứu sáng chế toàn cầu EPO Open Patent Services (OPS) & trạng thái pháp lý/họ sáng chế INPADOC, phân loại từ chối tạm thời & thông báo thẩm định, kiểm tra hàng hóa/dịch vụ Nice 2027, diễn đạt & dịch thuật hàng hóa/dịch vụ WIPO MGS, giám sát thương hiệu, hồ sơ đối thủ cạnh tranh, hủy bỏ do không sử dụng, khoảng trống tên miền, hơn 25.000 luật sư & đại diện IP và tác vụ mở.",
+    "has_rules": true,
+    "has_sidecar": false
+  },
+  {
+    "id": "jdtls-lsp",
+    "version": "1.0.0",
+    "description_vi": "Eclipse JDT.LS language server cho các dự án Java trong Google Antigravity.",
+    "has_rules": true,
+    "has_sidecar": false
+  },
+  {
+    "id": "keenable",
+    "version": "1.1.0",
+    "description_vi": "Tìm kiếm web và đọc bất kỳ trang nào dưới dạng Markdown sạch với Keenable — công cụ tìm kiếm xây dựng cho AI agent. Không cần khóa: không phải đăng ký hay dùng API key.",
+    "has_rules": false,
+    "has_sidecar": false
+  },
+  {
+    "id": "keenable-select",
+    "version": "1.0.0",
+    "description_vi": "Đặt câu hỏi trên web trực tiếp và nhận lại bảng dữ liệu. Keenable SELECT chạy nhiều lượt tìm kiếm, đọc trang và trích xuất các trường bạn cần chỉ trong một lần gọi. Đăng nhập bằng tài khoản Keenable.",
+    "has_rules": false,
+    "has_sidecar": false
+  },
+  {
+    "id": "kotlin-lsp",
+    "version": "1.0.0",
+    "description_vi": "Kotlin language server cho các dự án Kotlin và Android trong Google Antigravity.",
+    "has_rules": true,
+    "has_sidecar": false
+  },
+  {
+    "id": "laravel-boost",
+    "version": "1.0.0",
+    "description_vi": "MCP server bộ công cụ phát triển Laravel. Hỗ trợ thông minh cho ứng dụng Laravel gồm lệnh Artisan, truy vấn Eloquent, routing, migration và sinh mã chuẩn framework.",
+    "has_rules": true,
+    "has_sidecar": false
+  },
+  {
+    "id": "leapwork-play",
+    "version": "1.0.0",
+    "description_vi": "Tạo, chạy và gỡ lỗi bài kiểm thử cùng danh sách chạy Leapwork Play, xây dựng agent và bàn giao công việc cho quy trình AI của Play ngay từ Antigravity.",
+    "has_rules": true,
+    "has_sidecar": false
+  },
+  {
+    "id": "learning-output-style",
+    "version": "1.0.1",
+    "description_vi": "Chế độ học tập tương tác yêu cầu người dùng đóng góp mã nguồn có ý nghĩa tại các điểm quyết định (mô phỏng phong cách đầu ra Learning chưa phát hành).",
+    "has_rules": true,
+    "has_sidecar": false
+  },
+  {
+    "id": "linear",
+    "version": "1.0.0-agy.4dbbe23f",
+    "description_vi": "Hệ thống phát triển sản phẩm cho đội ngũ và agent. Quản lý issue, dự án và tài liệu trên không gian làm việc Linear từ Antigravity.",
+    "has_rules": false,
+    "has_sidecar": false
+  },
+  {
+    "id": "litgravity",
+    "version": "0.1.30",
+    "description_vi": "Quy trình làm việc LitFamily cho Antigravity CLI: kích hoạt lit thuần túy, lập kế hoạch, thực thi gắn bằng chứng, đánh giá, nghiên cứu, bàn giao và trau chuốt văn phong tiếng Hàn.",
+    "has_rules": true,
+    "has_sidecar": false
+  },
+  {
+    "id": "looker",
+    "version": "1.0.0",
+    "description_vi": "Kết nối tới Looker MCP server được quản lý để khám phá dữ liệu, chạy các Look đã lưu, xây dựng dashboard và xác thực LookML.",
+    "has_rules": false,
+    "has_sidecar": false
+  },
+  {
+    "id": "lua-lsp",
+    "version": "1.0.0",
+    "description_vi": "Lua language server cho lập trình Lua, phát triển game và Neovim trong Google Antigravity.",
+    "has_rules": true,
+    "has_sidecar": false
+  },
+  {
+    "id": "manufacturing",
+    "version": "1.0.0",
+    "description_vi": "Plugin cho ngành sản xuất. Các kỹ năng phục vụ vận hành thực tế tại nhà máy: gộp dữ liệu xuất và hệ thống thành một bộ dữ liệu, báo giá gia công theo đơn từ bản vẽ, lập báo cáo không phù hợp (NCR) và 8D, chẩn đoán sự cố dừng máy và báo cáo số liệu đầu ngày. Hoạt động với Microsoft 365, Oracle NetSuite, Infor M3 và Autodesk Fusion sau khi kết nối, kết nối các hệ thống khác qua custom-connector và chạy trên tệp xuất định kỳ khi hệ thống không có connector. Cài đặt rồi yêu cầu Antigravity hướng dẫn thiết lập ban đầu.",
+    "has_rules": true,
+    "has_sidecar": false
+  },
+  {
+    "id": "math-olympiad",
+    "version": "1.0.0",
+    "description_vi": "Giải toán thi đấu (IMO, Putnam, USAMO) với cơ chế xác minh đối kháng giúp phát hiện lỗi mà tự kiểm tra thường bỏ sót. Các bộ xác minh ngữ cảnh mới sẽ tấn công chứng minh theo từng mẫu lỗi cụ thể, ưu tiên từ chối có hiệu chỉnh thay vì đoán mò.",
+    "has_rules": true,
+    "has_sidecar": false
+  },
+  {
+    "id": "math-proof",
+    "version": "1.0.0",
+    "description_vi": "Hai kỹ năng giải toán khó, đều kết thúc bằng tệp proof.md độc lập: /math-proof:solo để phiên làm việc tự giải từng bước kèm tệp ghi chú; /math-proof:siege xử lý liên tục nhiều giờ qua các vòng sub-agent giám khảo và thực thi, nêu rõ phần nào đã và chưa được chứng minh.",
+    "has_rules": true,
+    "has_sidecar": false
+  },
+  {
+    "id": "mcp-dock",
+    "version": "1.0.2",
+    "description_vi": "Tạo, nhập JSON, kiểm thử trực tiếp và quản lý các MCP server Stdio hoặc Streamable HTTP tùy chỉnh ngay trong khung chat hoặc bảng điều khiển phụ với cơ chế che giấu thông tin bí mật nghiêm ngặt.",
+    "has_rules": false,
+    "has_sidecar": true
+  },
+  {
+    "id": "mcp-server-dev",
+    "version": "1.0.0",
+    "description_vi": "Kỹ năng thiết kế và xây dựng MCP server hoạt động mượt mà với Antigravity — hướng dẫn chi tiết qua các mô hình triển khai (remote HTTP, MCPB, cục bộ), mẫu thiết kế công cụ, xác thực và ứng dụng MCP tương tác.",
+    "has_rules": true,
+    "has_sidecar": false
+  },
+  {
+    "id": "mcp-tunnels",
+    "version": "1.0.0",
+    "description_vi": "Kết nối Antigravity tới MCP server riêng tư thông qua đường hầm MCP thuộc Hệ sinh thái Google Antigravity. Hướng dẫn trọn vẹn quickstart Docker Compose: chứng chỉ, cấu hình proxy, cloudflared và máy chủ mẫu có thể kiểm chứng.",
+    "has_rules": true,
+    "has_sidecar": false
+  },
+  {
+    "id": "mcpmails",
+    "version": "1.5.0",
+    "description_vi": "Gửi thư vật lý USPS thật (bưu thiếp ảnh, thư First-Class, thư bảo đảm + ERR, séc MICR, gửi hàng loạt CSV, EDDM) và quản lý hệ thống email tên miền riêng bare-metal qua Streamable HTTP MCP với Stripe hoặc HTTP x402 Base USDC.",
+    "has_rules": false,
+    "has_sidecar": false
+  },
+  {
+    "id": "mobbin",
+    "version": "1.5.0",
+    "description_vi": "Cung cấp cho AI agent hơn 600.000 màn hình ứng dụng thực tế cùng kỹ năng khai thác chúng. Bao gồm Mobbin MCP và kỹ năng thiết kế lại màn hình theo mẫu giao diện ứng dụng thực tế trên chính design system của bạn, kèm tham chiếu cho mọi thay đổi.",
+    "has_rules": false,
+    "has_sidecar": false
+  },
+  {
+    "id": "modern-web-guidance",
+    "version": "1.0.4",
+    "description_vi": "Giúp coding agent của bạn luôn cập nhật các thực hành tốt nhất mới nhất về phát triển web.",
+    "has_rules": false,
+    "has_sidecar": false
+  },
+  {
+    "id": "modern-web-guidance-plugin",
+    "version": "0.0.197",
+    "description_vi": "Giúp coding agent của bạn luôn cập nhật các thực hành tốt nhất mới nhất về phát triển web.",
+    "has_rules": false,
+    "has_sidecar": false
+  },
+  {
+    "id": "monday",
+    "version": "1.2.0",
+    "description_vi": "Lập kế hoạch và theo dõi công việc trên monday.com từ Antigravity: tạo, cập nhật và phân công hạng mục, viết tài liệu và tạo biểu mẫu chuyển yêu cầu thành hạng mục công việc.",
+    "has_rules": true,
+    "has_sidecar": false
+  },
+  {
+    "id": "mongodb-atlas",
+    "version": "1.2.1",
+    "description_vi": "Plugin chính thức của Antigravity cho MongoDB Atlas (Atlas MCP Server lưu trữ sẵn + Skills). Kết nối tới Atlas MCP server do MongoDB vận hành để khám phá dữ liệu, quản lý collection, tối ưu truy vấn, sinh mã tin cậy, áp dụng thực hành chuẩn và phát triển tính năng nâng cao.",
+    "has_rules": false,
+    "has_sidecar": false
+  },
+  {
+    "id": "netlify",
+    "version": "1.9.0",
+    "description_vi": "Xây dựng và triển khai trên Netlify: functions, edge functions, blobs, cơ sở dữ liệu, định danh, biểu mẫu, CDN hình ảnh, bộ nhớ đệm và AI Gateway, cùng Netlify MCP server.",
+    "has_rules": false,
+    "has_sidecar": false
+  },
+  {
+    "id": "notion",
+    "version": "0.1.0-agy.287cc5f2",
+    "description_vi": "Kết nối Antigravity với không gian làm việc Notion thông qua Notion MCP server, kèm kỹ năng nghiên cứu, viết tài liệu, chuẩn bị cuộc họp, đặc tả kỹ thuật, bảng theo dõi và cập nhật dự án.",
+    "has_rules": false,
+    "has_sidecar": false
+  },
+  {
+    "id": "ora",
+    "version": "0.1.0",
+    "description_vi": "Trí tuệ lập trình tiết kiệm token cho Antigravity: cắt lát đồ thị quyết định mã nguồn & tính năng k-hop, nén đầu ra CaptureOnce kèm ẩn thông tin bí mật, tìm kiếm dấu vết BM25 song ngữ, chế độ tự lái Thin Conductor DAG phi trạng thái và bảng điều khiển Ora tương tác.",
+    "has_rules": false,
+    "has_sidecar": true
+  },
+  {
+    "id": "pandadoc",
+    "version": "1.0.0-agy.51552cac",
+    "description_vi": "Tạo và gửi đề xuất, báo giá và hợp đồng để ký điện tử. Theo dõi tiến độ ký và xác định các tài liệu cần đôn đốc.",
+    "has_rules": false,
+    "has_sidecar": false
+  },
+  {
+    "id": "parallel",
+    "version": "0.10.1",
+    "description_vi": "Tìm kiếm web trực tiếp và lấy nội dung trang với MCP server lưu trữ sẵn của Parallel. Truy cập miễn phí không cần tài khoản Parallel, API key hay Parallel CLI.",
+    "has_rules": false,
+    "has_sidecar": false
+  },
+  {
+    "id": "php-lsp",
+    "version": "1.0.0",
+    "description_vi": "Tích hợp PHP language server cho các dự án PHP và Laravel trong Google Antigravity.",
+    "has_rules": true,
+    "has_sidecar": false
+  },
+  {
+    "id": "ping-identity-pingone",
+    "version": "1.0.0",
+    "description_vi": "Plugin agent cho PingOne đa người thuê (multi-tenant). Bao gồm các kỹ năng và MCP server từ xa cho phép AI agent cấu hình và giám sát các môi trường PingOne của bạn.",
+    "has_rules": false,
+    "has_sidecar": false
+  },
+  {
+    "id": "playground",
+    "version": "1.0.0",
+    "description_vi": "Tạo HTML playground tương tác — trình khám phá đơn tệp độc lập có bộ điều khiển trực quan, xem trước trực tiếp và đầu ra prompt kèm nút sao chép.",
+    "has_rules": true,
+    "has_sidecar": false
+  },
+  {
+    "id": "playwright",
+    "version": "1.0.0",
+    "description_vi": "MCP server tự động hóa trình duyệt và kiểm thử đầu cuối (end-to-end) của Microsoft. Cho phép Antigravity tương tác với trang web, chụp màn hình, điền biểu mẫu, nhấp phần tử và chạy quy trình kiểm thử trình duyệt tự động.",
+    "has_rules": true,
+    "has_sidecar": false
+  },
+  {
+    "id": "postman",
+    "version": "0.2.0",
+    "description_vi": "Trang bị cho Antigravity các kỹ năng Postman chuyên sâu cho toàn bộ vòng đời API. Khám phá, thiết kế, kiểm thử, viết tài liệu, giả lập (mock), giám sát và cải thiện API qua quy trình ưu tiên hệ thống tệp thân thiện với agent.",
+    "has_rules": true,
+    "has_sidecar": false
+  },
+  {
+    "id": "pr-review-toolkit",
+    "version": "1.0.1",
+    "description_vi": "Bộ agent đánh giá PR toàn diện chuyên sâu về nhận xét mã, kiểm thử, xử lý lỗi, thiết kế kiểu dữ liệu, chất lượng mã và tinh giản mã nguồn.",
+    "has_rules": true,
+    "has_sidecar": false
+  },
+  {
+    "id": "project-artifact",
+    "version": "1.0.0",
+    "description_vi": "Tạo và xuất bản artifact trạng thái dự án — trang trạng thái chia thẻ có cấu trúc (tổng quan & tiêu chí thành công, chuỗi luồng công việc, bước tiếp theo, cùng bối cảnh / kế hoạch / rủi ro & câu hỏi mở / quyết định-FAQ khi cần) được xuất bản qua công cụ Artifact tích hợp lên trang claude.ai mặc định riêng tư để chia sẻ với đồng đội. Mỗi artifact gắn với cấu hình riêng của dự án, nên lệnh làm mới sẽ thu thập lại trạng thái thực tế, triển khai lại cùng URL và chỉ báo cáo phần thay đổi. Không phụ thuộc lĩnh vực, có chuyên biệt phần mềm cho dự án theo dõi luồng công việc bằng pull request. Yêu cầu công cụ Artifact tích hợp (đăng nhập claude.ai).",
+    "has_rules": true,
+    "has_sidecar": false
+  },
+  {
+    "id": "pyright-lsp",
+    "version": "1.0.0",
+    "description_vi": "Trình kiểm tra kiểu tĩnh Pyright và language server cho các dự án Python trong Google Antigravity.",
+    "has_rules": true,
+    "has_sidecar": false
+  },
+  {
+    "id": "qodo",
+    "version": "2.1.11",
+    "description_vi": "Thiết lập Qodo, khám phá mã nguồn và lịch sử kho lưu trữ, đánh giá thay đổi cục bộ và xử lý các phát hiện trên pull request trực tiếp từ Antigravity.",
+    "has_rules": false,
+    "has_sidecar": false
+  },
+  {
+    "id": "railway",
+    "version": "1.7.0",
+    "description_vi": "Triển khai, cấu hình, giám sát và khắc phục sự cố ứng dụng, cơ sở dữ liệu và hạ tầng trên Railway từ Antigravity với agent skill và MCP server lưu trữ sẵn của Railway.",
+    "has_rules": false,
+    "has_sidecar": false
+  },
+  {
+    "id": "ralph-loop",
+    "version": "1.0.1",
+    "description_vi": "Vòng lặp AI tự tham chiếu liên tục cho phát triển lặp tương tác, triển khai kỹ thuật Ralph Wiggum. Chạy Antigravity trong vòng lặp while-true với cùng một prompt cho đến khi hoàn thành tác vụ.",
+    "has_rules": true,
+    "has_sidecar": false
+  },
+  {
+    "id": "receipts",
+    "version": "1.0.0",
+    "description_vi": "Báo cáo tác động Google Antigravity cá nhân giúp chứng minh mức sử dụng với quản lý hoặc tự đánh giá: bạn đã hoàn thành gì, đóng góp cho dự án nào và tỷ trọng sử dụng từng dự án. Đọc bản ghi ~/.gemini/config/projects và chạy git chỉ đọc cục bộ; chỉ gửi số đếm và tên dự án để tổng hợp, báo cáo được lưu tại máy của bạn.",
+    "has_rules": true,
+    "has_sidecar": false
+  },
+  {
+    "id": "robotics",
+    "version": "0.1.16",
+    "description_vi": "Kỹ năng robotics cho mọi robot: nhận thức 3D, lập kế hoạch chuyển động tránh va chạm, điều khiển thị giác (visual servoing), khởi tạo robot, sim2real, lặp agent, mô phỏng MuJoCo, tạo và kiểm tra vật lý tài sản 3D SimReady cùng giao diện web sidecar 3D MuJoCo Studio trực tiếp.",
+    "has_rules": true,
+    "has_sidecar": true
+  },
+  {
+    "id": "ruby-lsp",
+    "version": "1.0.0",
+    "description_vi": "Ruby LSP language server cho các dự án Ruby và Rails trong Google Antigravity.",
+    "has_rules": true,
+    "has_sidecar": false
+  },
+  {
+    "id": "rust-analyzer-lsp",
+    "version": "1.0.0",
+    "description_vi": "rust-analyzer language server cho các dự án Rust trong Google Antigravity.",
+    "has_rules": true,
+    "has_sidecar": false
+  },
+  {
+    "id": "science-overview",
+    "version": "1.0.0",
+    "description_vi": "Các điểm nổi bật của Antigravity dành cho khoa học và tổng quan về các plugin khoa học chính.",
+    "has_rules": false,
+    "has_sidecar": false
+  },
+  {
+    "id": "scientific-literature",
+    "version": "1.0.1",
+    "description_vi": "Tìm kiếm bài báo khoa học, thử nghiệm lâm sàng, hồ sơ FDA và văn bản lịch sử.",
+    "has_rules": false,
+    "has_sidecar": false
+  },
+  {
+    "id": "scriptivox",
+    "version": "1.2.2",
+    "description_vi": "Chuyển giọng nói thành văn bản cho cuộc họp, phỏng vấn, podcast và video bằng 119 ngôn ngữ, sau đó viết biên bản, ghi chú chương trình và phụ đề từ bản chép lời.",
+    "has_rules": false,
+    "has_sidecar": false
+  },
+  {
+    "id": "security-guidance",
+    "version": "2.0.21",
+    "description_vi": "Đánh giá bảo mật cho mã do Antigravity sinh ra. Cảnh báo theo mẫu khi chỉnh sửa, đánh giá diff bằng LLM khi dừng và agent đánh giá commit giúp phát hiện injection, XSS, SSRF, thông tin bí mật hardcode cùng hơn 25 nhóm lỗ hổng khác.",
+    "has_rules": true,
+    "has_sidecar": false
+  },
+  {
+    "id": "semrush",
+    "version": "1.0.0",
+    "description_vi": "Quy trình SEO trên dữ liệu Semrush trực tiếp: nghiên cứu từ khóa, kiểm toán trang web, backlink, phân tích đối thủ, lưu lượng và thị trường, PPC và mức độ hiện diện thương hiệu AI.",
+    "has_rules": false,
+    "has_sidecar": false
+  },
+  {
+    "id": "sentinelone-purple-mcp",
+    "version": "0.7.0",
+    "description_vi": "Truy vấn SentinelOne Singularity Console từ Antigravity qua Purple AI MCP server tự lưu trữ, chỉ đọc. Yêu cầu đã triển khai console đang hoạt động, có URL console và API token.",
+    "has_rules": false,
+    "has_sidecar": false
+  },
+  {
+    "id": "sentry",
+    "version": "1.4.6",
+    "description_vi": "Thiết lập giám sát Sentry, điều tra lỗi môi trường production và cấu hình cảnh báo cùng bản phát hành với kỹ năng chuyên sâu và ngữ cảnh trực tiếp từ các dự án Sentry của bạn.",
+    "has_rules": false,
+    "has_sidecar": false
+  },
+  {
+    "id": "serena",
+    "version": "1.0.0",
+    "description_vi": "MCP server phân tích mã ngữ nghĩa cung cấp khả năng hiểu mã thông minh, gợi ý tái cấu trúc và điều hướng codebase thông qua tích hợp giao thức LSP.",
+    "has_rules": true,
+    "has_sidecar": false
+  },
+  {
+    "id": "session-report",
+    "version": "1.0.0",
+    "description_vi": "Tạo báo cáo HTML có thể khám phá về mức sử dụng phiên Google Antigravity — token, hiệu suất bộ nhớ đệm, subagent, kỹ năng và các prompt tốn kém nhất — từ bản ghi ~/.gemini/config/projects cục bộ.",
+    "has_rules": true,
+    "has_sidecar": false
+  },
+  {
+    "id": "skill-creator",
+    "version": "1.0.0",
+    "description_vi": "Tạo kỹ năng mới, cải thiện kỹ năng hiện có và đo lường hiệu năng kỹ năng. Sử dụng khi người dùng muốn tạo kỹ năng từ đầu, cập nhật hoặc tối ưu kỹ năng sẵn có, chạy đánh giá (eval) kiểm thử kỹ năng hoặc đo chuẩn hiệu năng kèm phân tích phương sai.",
+    "has_rules": true,
+    "has_sidecar": false
+  },
+  {
+    "id": "skill-dock",
+    "version": "1.1.1",
+    "description_vi": "Quản lý trực quan Skills, Rules, Agents và MCP server trong không gian làm việc Antigravity với tìm kiếm BM25 song ngữ, gắn theo từng dự án theo nhu cầu và Skill Mixer.",
+    "has_rules": false,
+    "has_sidecar": true
+  },
+  {
+    "id": "skill-forge",
+    "version": "1.0.0",
+    "description_vi": "Chuyển đổi kỹ năng Claude Code và Cursor thành plugin gốc, tối ưu ngân sách 20k token, tách tệp 24KB và kiểm lỗi (lint) manifest.",
+    "has_rules": false,
+    "has_sidecar": false
+  },
+  {
+    "id": "soc",
+    "version": "1.1.0",
+    "description_vi": "Phân loại cảnh báo và sự vụ Exabeam New-Scale đầu cuối: thu thập bằng chứng, ánh xạ MITRE, đưa ra kết luận và ghi nhận sau bước phê duyệt.",
+    "has_rules": false,
+    "has_sidecar": false
+  },
+  {
+    "id": "sre",
+    "version": "0.1.25",
+    "description_vi": "🐉 Các kỹ năng SRE chuyên biệt cho điều tra sự cố gián đoạn, biểu đồ giám sát và phân tích hậu kiểm (post-mortem) trên Google Cloud Platform.",
+    "has_rules": false,
+    "has_sidecar": false
+  },
+  {
+    "id": "stitch",
+    "version": "1.1.0",
+    "description_vi": "Tạo mẫu giao diện UI/UX trên đám mây, tổng hợp token DESIGN.md, 18 công cụ MCP và 17 kỹ năng chuyển thiết kế thành mã cho React, Vite, Tailwind và React Native.",
+    "has_rules": true,
+    "has_sidecar": false
+  },
+  {
+    "id": "stripe",
+    "version": "0.0.2",
+    "description_vi": "Chấp nhận thanh toán và phát triển doanh nghiệp. MCP server chính thức của Stripe cho phép AI agent quản lý khách hàng, sản phẩm, bảng giá, liên kết thanh toán, hóa đơn, gói đăng ký và hoàn tiền, cũng như tra cứu tài liệu Stripe.",
+    "has_rules": false,
+    "has_sidecar": false
+  },
+  {
+    "id": "structural-biology",
+    "version": "1.0.1",
+    "description_vi": "AlphaFold, công cụ trực quan hóa 3D và cơ sở dữ liệu protein để khám phá cấu trúc protein, trình tự, con đường sinh học và tương tác thuốc.",
+    "has_rules": true,
+    "has_sidecar": true
+  },
+  {
+    "id": "supabase",
+    "version": "0.1.17-agy.a224d9f1",
+    "description_vi": "Plugin Supabase chính thức cho Antigravity kèm kỹ năng Supabase và quyền truy cập MCP để quản lý dự án, thao tác cơ sở dữ liệu, xác thực, lưu trữ và thực hành chuẩn Postgres.",
+    "has_rules": false,
+    "has_sidecar": false
+  },
+  {
+    "id": "superpowers",
+    "version": "7.0.2",
+    "description_vi": "Giúp coding agent của bạn trở thành kỹ sư giỏi hơn.",
+    "has_rules": false,
+    "has_sidecar": false
+  },
+  {
+    "id": "swift-lsp",
+    "version": "1.0.0",
+    "description_vi": "SourceKit-LSP language server cho phát triển Swift và nền tảng Apple trong Google Antigravity.",
+    "has_rules": true,
+    "has_sidecar": false
+  },
+  {
+    "id": "telegram",
+    "version": "0.0.7",
+    "description_vi": "Kênh Telegram cho Google Antigravity — cầu nối nhắn tin tích hợp sẵn kiểm soát truy cập. Quản lý ghép nối, danh sách cho phép và chính sách qua /telegram:access.",
+    "has_rules": true,
+    "has_sidecar": false
+  },
+  {
+    "id": "telegram-bot",
+    "version": "1.0.0",
+    "description_vi": "Cầu nối Telegram bot hai chiều cho Antigravity hỗ trợ Groups/Topics, tách Markdown thông minh, tiến độ Plan/Subagents trực tiếp, truyền tệp và tóm tắt diff.",
+    "has_rules": true,
+    "has_sidecar": true
+  },
+  {
+    "id": "tellscreen",
+    "version": "1.0.0",
+    "description_vi": "Streamable HTTP MCP server không cần xác thực cho Tellscreen (tellscreen v1.0.0, 4 công cụ trực tiếp): chuyển đổi liên kết video từ xa hoặc bản ghi màn hình cục bộ .mp4/.mov/.webm thành danh sách thay đổi đánh số kèm lời nói, vị trí trên màn hình, bước kiểm tra xác minh và ảnh chụp màn hình gắn dấu thời gian — hoặc mở liên kết ghi hình trình duyệt để người dùng minh họa lỗi hoặc đánh giá UI.",
+    "has_rules": false,
+    "has_sidecar": false
+  },
+  {
+    "id": "terraform",
+    "version": "1.0.0",
+    "description_vi": "Terraform MCP Server cung cấp tích hợp liền mạch với hệ sinh thái Terraform, hỗ trợ tự động hóa và tương tác nâng cao cho phát triển Infrastructure as Code (IaC).",
+    "has_rules": true,
+    "has_sidecar": false
+  },
+  {
+    "id": "trello",
+    "version": "0.1.0",
+    "description_vi": "Plugin Trello chính thức kèm Trello MCP server và kỹ năng thao tác bảng (board), danh sách, thẻ, danh sách kiểm tra, Inbox và Planner.",
+    "has_rules": false,
+    "has_sidecar": false
+  },
+  {
+    "id": "typescript-lsp",
+    "version": "1.0.0",
+    "description_vi": "TypeScript và JavaScript language server cho các dự án Node.js, React và web trong Google Antigravity.",
+    "has_rules": true,
+    "has_sidecar": false
+  },
+  {
+    "id": "ultrafast",
+    "version": "0.3.0",
+    "description_vi": "Shader, 3D, kiểu chữ chuyển động và quang học máy ảnh do agent viết và kết xuất trên GPU. Bao gồm kỹ năng ultrafast (định dạng tài liệu và vòng lặp kiểm tra, xem, đánh giá và xuất) và MCP server cục bộ uf mcp với 20 công cụ. Cần lệnh uf: curl -fsSL https://ultrafast.mov/install.sh | sh",
+    "has_rules": false,
+    "has_sidecar": false
+  },
+  {
+    "id": "unity",
+    "version": "0.1.9-beta",
+    "description_vi": "Plugin chính thức của Unity cho Antigravity, gồm các kỹ năng tuyển chọn cho phát triển game, kiếm tiền và tối ưu hiệu năng.",
+    "has_rules": false,
+    "has_sidecar": false
+  },
+  {
+    "id": "usage",
+    "version": "1.1.2",
+    "description_vi": "Theo dõi lượng token đã xử lý, chi phí quy đổi theo API, mức tiết kiệm prompt cache và phân tích chi tiết theo mô hình hoặc phiên trên Antigravity.",
+    "has_rules": false,
+    "has_sidecar": true
+  },
+  {
+    "id": "vercel-plugin",
+    "version": "0.55.0-agy.4b94cb5a",
+    "description_vi": "Xây dựng và triển khai ứng dụng web cùng AI agent trên Vercel với kỹ năng cho Next.js, AI SDK và dịch vụ đám mây, cùng Vercel MCP server chính thức.",
+    "has_rules": false,
+    "has_sidecar": false
+  },
+  {
+    "id": "virtual-tech-company",
+    "version": "2.7.2",
+    "description_vi": "Mô hình Công ty Công nghệ Ảo (Multi-Agent) chuẩn Pure-Gemini Smart-Tier v2.7 gồm 4 quy trình /discovery (Zero-Code), /refine (Phản biện & Sửa đồng bộ hồ sơ .company/), /company (Swarm Worktree, OS Anti-Hang Wrapper, Dual-QA, Gate 2 Swarm Teardown), /quick (No-Swarm Fast Track), kho UI Skills và UX Animation/Haptics Skills.",
+    "has_rules": true,
+    "has_sidecar": false
+  },
+  {
+    "id": "virustotal",
+    "version": "0.1.1",
+    "description_vi": "Điều tra tệp, URL, tên miền và địa chỉ IP với thông tin tình báo mối đe dọa, phân tích và khôi phục mẫu gửi của VirusTotal.",
+    "has_rules": false,
+    "has_sidecar": false
+  },
+  {
+    "id": "wispr-flow",
+    "version": "1.0.0",
+    "description_vi": "Tìm kiếm và đọc ghi chú cuộc họp, bản chép lời, ghi chú nháp và sự kiện lịch trên Wispr Flow. Quyền truy cập chỉ đọc vào tài khoản của chính bạn.",
+    "has_rules": false,
+    "has_sidecar": false
+  },
+  {
+    "id": "wix",
+    "version": "1.41.3",
+    "description_vi": "Xây dựng ứng dụng Wix và trang headless, đồng thời quản lý cửa hàng Wix, đặt lịch, CMS và nhiều tính năng khác với kỹ năng Wix CLI cùng Wix MCP server chính thức.",
+    "has_rules": false,
+    "has_sidecar": false
+  },
+  {
+    "id": "wordpress",
+    "version": "1.0.0",
+    "description_vi": "Xây dựng, xuất bản và quản lý trang WordPress.com và trang kết nối Jetpack. Soạn nháp bài viết, chỉnh sửa block, kiểm tra thống kê truy cập, kiểm duyệt bình luận và quản lý plugin.",
+    "has_rules": false,
+    "has_sidecar": false
+  },
+  {
+    "id": "zoho-bigin",
+    "version": "1.0.0-agy.04426f5e",
+    "description_vi": "Quản lý Bigin CRM từ Antigravity: xem quy trình bán hàng, tìm liên hệ và giao dịch, ghi nhật ký cuộc gọi, lên lịch theo dõi tiếp và gửi email cho khách hàng.",
+    "has_rules": true,
+    "has_sidecar": false
+  },
+  {
+    "id": "zoho-crm-plugin",
+    "version": "1.0.0",
+    "description_vi": "Phát triển trên Zoho CRM v8: REST API, hàm Deluge, ClientScript, widget, COQL và kết nối, kèm dữ liệu CRM trực tiếp thông qua Zoho MCP server của bạn.",
+    "has_rules": true,
+    "has_sidecar": false
+  },
+  {
+    "id": "zoho-desk-antigravity",
+    "version": "1.0.0",
+    "description_vi": "Plugin Zoho Desk cho Antigravity. Xem xét, ưu tiên và cập nhật ticket Zoho Desk trực tiếp từ Antigravity qua Zoho Desk MCP, tích hợp Ticket Prioritization Agent để phân loại và cập nhật mức độ ưu tiên.",
+    "has_rules": true,
+    "has_sidecar": false
+  },
+  {
+    "id": "zoho-projects",
+    "version": "0.1.0-agy.f500c340",
+    "description_vi": "Kết nối Zoho Projects với Antigravity để biến tác vụ và issue thành mã nguồn hoàn chỉnh. Truy cập ngữ cảnh dự án, điều tra lỗi và cập nhật hạng mục công việc ngay khi lập trình.",
+    "has_rules": true,
+    "has_sidecar": false
+  },
+  {
+    "id": "zohobooks-antigravity",
+    "version": "1.0.0",
+    "description_vi": "Vận hành Zoho Books từ Antigravity: lập hóa đơn, hóa đơn mua hàng, giao dịch ngân hàng, bút toán nhật ký, dự án, mặt hàng, thuế, tùy biến và tự động hóa.",
+    "has_rules": true,
+    "has_sidecar": false
+  }
+]

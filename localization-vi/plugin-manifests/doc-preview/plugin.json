@@ -1,0 +1,11 @@
+{
+  "name": "doc-preview",
+  "displayName": "文档预览 (Doc / PDF / PPT)",
+  "description": "Xem trước các tệp PDF, Word (.docx/.doc), PowerPoint (.pptx/.ppt) và Excel (.xlsx/.xls) trực tiếp bên trong khung phụ hoặc artifact của Antigravity.",
+  "version": "1.0.0",
+  "suggestedPrompts": [
+    "在文档预览面板中打开当前工作区的文档",
+    "把当前目录的 PDF 或 PPTX 转成可预览页面",
+    "打开文档预览面板"
+  ]
+}

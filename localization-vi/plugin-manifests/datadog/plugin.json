@@ -1,0 +1,27 @@
+{
+  "$schema": "https://antigravity.google/schemas/v1/plugin.json",
+  "name": "datadog",
+  "displayName": "Datadog",
+  "version": "0.1.2",
+  "description": "Sử dụng Datadog trực tiếp trong Antigravity thông qua máy chủ Datadog MCP cấu hình sẵn. Truy vấn log, chỉ số, trace, dashboard và nhiều dữ liệu khác qua hội thoại tự nhiên. Plugin này đang ở giai đoạn xem trước.",
+  "logo": "assets/logo.png",
+  "author": {
+    "name": "Datadog",
+    "url": "https://www.datadoghq.com"
+  },
+  "homepage": "https://github.com/datadog-labs/antigravity-plugin",
+  "repository": "https://github.com/datadog-labs/antigravity-plugin.git",
+  "license": "Apache-2.0",
+  "keywords": [
+    "datadog",
+    "infrastructure",
+    "mcp",
+    "observability",
+    "productivity"
+  ],
+  "suggestedPrompts": [
+    "Show me error logs for the \"checkout\" service from the last hour",
+    "What monitors are currently alerting?",
+    "Find traces for service \"api-gateway\" with latency > 500ms"
+  ]
+}

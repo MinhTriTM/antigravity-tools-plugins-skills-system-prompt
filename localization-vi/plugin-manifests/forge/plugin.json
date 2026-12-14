@@ -1,0 +1,18 @@
+{
+  "name": "forge",
+  "displayName": "Forge",
+  "description": "Studio tùy chỉnh trực tiếp không tốn token cho Antigravity — cài đặt plugin từ Git repo hoặc thư mục cục bộ và quản lý máy chủ MCP, skill, rule, hook cùng các đường dẫn liên kết mà không cần dùng AI.",
+  "version": "1.0.2",
+  "author": {
+    "name": "Anshumaan Das",
+    "url": "https://github.com/Anshhh0306"
+  },
+  "homepage": "https://github.com/Anshhh0306/agy-forge",
+  "repository": "https://github.com/Anshhh0306/agy-forge",
+  "logo": "assets/logo.svg",
+  "suggestedPrompts": [
+    "Open Forge to install a plugin from a Git repository URL",
+    "Open Forge to add or paste an MCP server configuration",
+    "Open Forge to create or edit skills, rules, and hooks"
+  ]
+}

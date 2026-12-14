@@ -1,0 +1,30 @@
+{
+  "name": "bulkpublish",
+  "version": "1.23.1",
+  "description": "Bộ công cụ tự động hóa mạng xã hội — lên lịch đăng bài, quản lý kênh và theo dõi phân tích trên 15 nền tảng qua MCP",
+  "author": {
+    "name": "BulkPublish",
+    "email": "support@bulkpublish.com",
+    "url": "https://bulkpublish.com"
+  },
+  "homepage": "https://bulkpublish.com",
+  "privacyPolicyUrl": "https://www.bulkpublish.com/privacy/",
+  "termsOfServiceUrl": "https://www.bulkpublish.com/terms/",
+  "supportUrl": "https://help.bulkpublish.com",
+  "repository": "https://github.com/bulkpublish/bulkpublish-ai-toolkit",
+  "license": "MIT",
+  "keywords": [
+    "social-media",
+    "automation",
+    "scheduling",
+    "analytics",
+    "mcp",
+    "publishing"
+  ],
+  "mcpServers": {
+    "bulkpublish": {
+      "type": "http",
+      "url": "https://mcp.bulkpublish.com/mcp/full"
+    }
+  }
+}

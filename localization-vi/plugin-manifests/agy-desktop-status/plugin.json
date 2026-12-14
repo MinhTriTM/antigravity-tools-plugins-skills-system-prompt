@@ -1,0 +1,14 @@
+{
+  "name": "agy-desktop-status",
+  "displayName": "AGY Desktop Status",
+  "description": "Trình giám sát telemetry chỉ đọc ở khung bên phải cho Antigravity Desktop: tốc độ streaming tok/s và mức dùng context trực tiếp, thời gian đặt lại quota theo tuần/5 giờ, xu hướng tốc độ, thời lượng lượt/phiên và tỷ lệ trúng prompt cache.",
+  "version": "0.6.1",
+  "logo": "assets/logo.svg",
+  "repository": "https://github.com/2fa0/agy-vitals",
+  "homepage": "https://github.com/2fa0/agy-vitals",
+  "suggestedPrompts": [
+    "Open the AGY Status side panel",
+    "Show my current session speed and context usage",
+    "Check my prompt cache hit rate and turn duration"
+  ]
+}

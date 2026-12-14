@@ -1,0 +1,31 @@
+{
+  "$schema": "https://antigravity.google/schemas/v1/plugin.json",
+  "name": "agystack",
+  "displayName": "agystack",
+  "version": "0.17.0",
+  "description": "Framework kỹ thuật tác tử (agentic engineering) chặt chẽ cho Google Antigravity: poteto-mode, playbook, subagent cô lập, review đối kháng và cloud swarm. Phát triển từ pstack của poteto.",
+  "author": {
+    "name": "Joel Taroreh",
+    "url": "https://github.com/jtaroreh/agystack"
+  },
+  "homepage": "https://github.com/jtaroreh/agystack",
+  "repository": "https://github.com/jtaroreh/agystack",
+  "license": "MIT",
+  "logo": "assets/logo.svg",
+  "keywords": [
+    "agystack",
+    "pstack",
+    "poteto-mode",
+    "workflow",
+    "principles",
+    "agent-style",
+    "subagents",
+    "unslop",
+    "deslop"
+  ],
+  "suggestedPrompts": [
+    "/agystack plan and implement this feature",
+    "/interrogate this implementation with multi-model adversarial reviews",
+    "/create-verification-skill for this project"
+  ]
+}

@@ -1,0 +1,12 @@
+{
+  "name": "session-report",
+  "displayName": "Session Report",
+  "description": "Tạo báo cáo HTML có thể khám phá về mức sử dụng phiên Google Antigravity — token, hiệu suất bộ nhớ đệm, subagent, kỹ năng và các prompt tốn kém nhất — từ bản ghi ~/.gemini/config/projects cục bộ.",
+  "version": "1.0.0",
+  "logo": "assets/logo.svg",
+  "suggestedPrompts": [
+    "Run diagnostics and inspect Session Report capabilities",
+    "Execute Session Report standard workflow",
+    "Review configuration and settings for Session Report"
+  ]
+}

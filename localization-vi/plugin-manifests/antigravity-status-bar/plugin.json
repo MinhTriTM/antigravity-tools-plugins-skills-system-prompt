@@ -1,0 +1,7 @@
+{
+  "name": "antigravity-status-bar",
+  "displayName": "Antigravity 状态栏",
+  "description": "Thanh trạng thái Antigravity: giám sát mức chiếm dụng ngữ cảnh dạng vạch phân đoạn phong cách Claude Code + theo dõi thời gian thực các tác vụ nền của phiên hiện tại (hỗ trợ xem lệnh, trạng thái và log).",
+  "version": "1.1.0",
+  "logo": "assets/logo.svg"
+}

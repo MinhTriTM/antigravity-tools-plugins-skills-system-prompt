@@ -1,0 +1,12 @@
+{
+  "name": "ralph-loop",
+  "displayName": "Ralph Loop",
+  "description": "Vòng lặp AI tự tham chiếu liên tục cho phát triển lặp tương tác, triển khai kỹ thuật Ralph Wiggum. Chạy Antigravity trong vòng lặp while-true với cùng một prompt cho đến khi hoàn thành tác vụ.",
+  "version": "1.0.1",
+  "logo": "assets/logo.svg",
+  "suggestedPrompts": [
+    "Run diagnostics and inspect Ralph Loop capabilities",
+    "Execute Ralph Loop standard workflow",
+    "Review configuration and settings for Ralph Loop"
+  ]
+}

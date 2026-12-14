@@ -1,0 +1,12 @@
+{
+  "name": "antigravity-setup",
+  "displayName": "Antigravity Setup",
+  "description": "Phân tích codebase và đề xuất các tự động hóa Google Antigravity phù hợp như hook, skill, máy chủ MCP và subagent.",
+  "version": "1.0.0",
+  "logo": "assets/logo.svg",
+  "suggestedPrompts": [
+    "Run diagnostics and inspect Antigravity Setup capabilities",
+    "Execute Antigravity Setup standard workflow",
+    "Review configuration and settings for Antigravity Setup"
+  ]
+}

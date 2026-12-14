@@ -1,0 +1,7 @@
+{
+  "$schema": "https://antigravity.google/schemas/v1/plugin.json",
+  "name": "litgravity",
+  "description": "Quy trình làm việc LitFamily cho Antigravity CLI: kích hoạt lit thuần túy, lập kế hoạch, thực thi gắn bằng chứng, đánh giá, nghiên cứu, bàn giao và trau chuốt văn phong tiếng Hàn.",
+  "version": "0.1.30",
+  "logo": "assets/logo.svg"
+}

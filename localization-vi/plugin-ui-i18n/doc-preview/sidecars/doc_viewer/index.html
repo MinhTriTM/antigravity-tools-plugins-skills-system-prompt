@@ -1,0 +1,748 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Xem trước tài liệu</title>
+  <script src="/preload.js"></script>
+  <style>
+    * { box-sizing: border-box; }
+    html, body {
+      height: 100%;
+      margin: 0;
+      padding: 0;
+      background: var(--background, #f8fafc);
+      color: var(--foreground, #1e293b);
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "Microsoft YaHei", sans-serif;
+      font-size: 13px;
+    }
+    .app {
+      display: flex;
+      flex-direction: column;
+      height: 100vh;
+      overflow: hidden;
+    }
+    .topbar {
+      flex-shrink: 0;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      align-items: center;
+      padding: 8px 10px;
+      border-bottom: 1px solid var(--border, #e2e8f0);
+      background: var(--card, #ffffff);
+    }
+    .topbar select, .topbar input[type="text"] {
+      flex: 1 1 180px;
+      min-width: 120px;
+      height: 30px;
+      padding: 0 8px;
+      border: 1px solid var(--border, #cbd5e1);
+      border-radius: 6px;
+      background: var(--background, #ffffff);
+      color: var(--foreground, #1e293b);
+      font-size: 12px;
+      outline: none;
+    }
+    .btn {
+      height: 30px;
+      padding: 0 10px;
+      border: 1px solid var(--border, #cbd5e1);
+      border-radius: 6px;
+      background: var(--card, #ffffff);
+      color: var(--foreground, #1e293b);
+      font-size: 12px;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      white-space: nowrap;
+    }
+    .btn:hover:not(:disabled) {
+      border-color: var(--primary, #2563eb);
+      color: var(--primary, #2563eb);
+    }
+    .btn:disabled { opacity: 0.45; cursor: not-allowed; }
+    .btn-primary {
+      background: var(--primary, #2563eb);
+      color: var(--primary-foreground, #ffffff);
+      border-color: var(--primary, #2563eb);
+    }
+    .btn-primary:hover:not(:disabled) {
+      opacity: 0.92;
+      color: var(--primary-foreground, #ffffff);
+    }
+    .toolbar {
+      flex-shrink: 0;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      align-items: center;
+      justify-content: space-between;
+      padding: 6px 10px;
+      border-bottom: 1px solid var(--border, #e2e8f0);
+      background: var(--sidebar, #f1f5f9);
+      font-size: 12px;
+    }
+    .toolbar-group {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+    .badge {
+      padding: 2px 7px;
+      border-radius: 999px;
+      background: var(--card, #ffffff);
+      border: 1px solid var(--border, #cbd5e1);
+      font-variant-numeric: tabular-nums;
+    }
+    .viewer {
+      flex: 1 1 auto;
+      min-height: 0;
+      overflow-y: auto;
+      overflow-x: auto;
+      padding: 14px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 16px;
+    }
+    .viewer.drop-active {
+      outline: 2px dashed var(--primary, #2563eb);
+      outline-offset: -8px;
+    }
+    .page-card {
+      flex: 0 0 auto;
+      background: #ffffff;
+      border: 1px solid var(--border, #cbd5e1);
+      border-radius: 6px;
+      box-shadow: 0 2px 10px rgba(0, 0, 0, 0.08);
+      overflow: hidden;
+      max-width: 100%;
+    }
+    .page-card img {
+      display: block;
+      width: 100%;
+      height: auto;
+      user-select: none;
+    }
+    .page-label {
+      padding: 5px 10px;
+      font-size: 11px;
+      color: #64748b;
+      background: #f8fafc;
+      border-top: 1px solid #e2e8f0;
+      text-align: center;
+    }
+    .empty {
+      margin: auto;
+      text-align: center;
+      max-width: 340px;
+      color: var(--muted-foreground, #64748b);
+      line-height: 1.7;
+    }
+    .empty h3 {
+      margin: 0 0 8px 0;
+      font-size: 15px;
+      color: var(--foreground, #1e293b);
+    }
+    .status-bar {
+      flex-shrink: 0;
+      padding: 4px 10px;
+      font-size: 11px;
+      color: var(--muted-foreground, #64748b);
+      border-top: 1px solid var(--border, #e2e8f0);
+      background: var(--card, #ffffff);
+      display: flex;
+      justify-content: space-between;
+      gap: 8px;
+    }
+    .file-chips {
+      flex-shrink: 0;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      padding: 6px 10px;
+      border-bottom: 1px solid var(--border, #e2e8f0);
+      background: var(--card, #ffffff);
+      overflow-x: auto;
+      scrollbar-width: thin;
+    }
+    .file-chip {
+      flex: 0 0 auto;
+      max-width: 220px;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      white-space: nowrap;
+      padding: 4px 10px;
+      border-radius: 999px;
+      border: 1px solid var(--border, #cbd5e1);
+      background: var(--sidebar, #f8fafc);
+      color: var(--foreground, #334155);
+      font-size: 12px;
+      cursor: pointer;
+    }
+    .file-chip:hover {
+      border-color: var(--primary, #2563eb);
+      color: var(--primary, #2563eb);
+    }
+    .file-chip.active {
+      background: var(--primary, #2563eb);
+      border-color: var(--primary, #2563eb);
+      color: var(--primary-foreground, #ffffff);
+      font-weight: 500;
+    }
+    .hidden { display: none !important; }
+  </style>
+</head>
+<body>
+  <div class="app">
+    <div class="topbar">
+      <select id="fileSelect" title="Chọn tài liệu trong không gian làm việc hiện tại">
+        <option value="">-- Chọn PDF / Word / PPT / Excel trong không gian làm việc --</option>
+      </select>
+      <button id="refreshBtn" class="btn" title="Làm mới danh sách tài liệu">Làm mới</button>
+      <button id="openLocalBtn" type="button" class="btn btn-primary" title="Mở tài liệu trên máy (tự động định vị thư mục hiện tại)">Mở tệp trên máy</button>
+      <input id="fileInput" type="file" accept=".pdf,.docx,.doc,.pptx,.ppt,.xlsx,.xls,.rtf" class="hidden">
+    </div>
+
+    <div class="topbar" style="padding-top: 4px; padding-bottom: 6px;">
+      <input id="pathInput" type="text" placeholder="Hoặc dán đường dẫn tệp cục bộ (vd: D:\...\report.docx / .pdf / .pptx) rồi nhấn Enter">
+      <button id="openPathBtn" class="btn">Mở đường dẫn</button>
+    </div>
+
+    <div id="fileChips" class="file-chips hidden" title="Nhấp để chuyển nhanh tài liệu"></div>
+
+    <div id="toolbar" class="toolbar hidden">
+      <div class="toolbar-group">
+        <button id="prevBtn" class="btn">◀ Trang trước</button>
+        <span id="pageInfo" class="badge">1 / 1</span>
+        <button id="nextBtn" class="btn">Trang sau ▶</button>
+      </div>
+      <div class="toolbar-group">
+        <button id="modeBtn" class="btn" title="Chuyển giữa chế độ từng trang hoặc cuộn liên tục">Từng trang</button>
+        <button id="zoomOutBtn" class="btn">-</button>
+        <span id="zoomInfo" class="badge">100%</span>
+        <button id="zoomInBtn" class="btn">+</button>
+        <button id="openExtBtn" type="button" class="btn btn-primary" title="Mở bằng phần mềm mặc định trên máy (Adobe / Word / PowerPoint / Excel)">Mở bằng ứng dụng ngoài</button>
+        <button id="revealBtn" type="button" class="btn" title="Hiển thị tệp trong File Explorer">Mở thư mục</button>
+        <button id="commentBtn" class="btn" title="Trích dẫn trang hiện tại vào khung chat">Trích dẫn trang này</button>
+      </div>
+    </div>
+
+    <div id="viewer" class="viewer">
+      <div id="emptyState" class="empty">
+        <h3>Trình xem trước tài liệu (PDF / Word / PPT / Excel)</h3>
+        <div>Chọn tài liệu từ danh sách phía trên, nhấn “Mở tệp trên máy”, hoặc kéo thả tệp trực tiếp vào đây để xem trước.</div>
+      </div>
+    </div>
+
+    <div class="status-bar">
+      <span id="statusText">Sẵn sàng</span>
+      <span id="fileMeta"></span>
+    </div>
+  </div>
+
+  <script>
+    const fileSelect = document.getElementById('fileSelect');
+    const refreshBtn = document.getElementById('refreshBtn');
+    const openLocalBtn = document.getElementById('openLocalBtn');
+    const fileInput = document.getElementById('fileInput');
+    const pathInput = document.getElementById('pathInput');
+    const openPathBtn = document.getElementById('openPathBtn');
+    const toolbar = document.getElementById('toolbar');
+    const viewer = document.getElementById('viewer');
+    const prevBtn = document.getElementById('prevBtn');
+    const nextBtn = document.getElementById('nextBtn');
+    const pageInfo = document.getElementById('pageInfo');
+    const modeBtn = document.getElementById('modeBtn');
+    const zoomOutBtn = document.getElementById('zoomOutBtn');
+    const zoomInBtn = document.getElementById('zoomInBtn');
+    const zoomInfo = document.getElementById('zoomInfo');
+    const openExtBtn = document.getElementById('openExtBtn');
+    const revealBtn = document.getElementById('revealBtn');
+    const commentBtn = document.getElementById('commentBtn');
+    const statusText = document.getElementById('statusText');
+    const fileMeta = document.getElementById('fileMeta');
+
+    let currentDoc = null; // { cacheId, name, path, pageCount }
+    let currentPage = 1;
+    let zoomPct = 100;
+    let scrollAll = true; // default to continuous scroll
+    let workspaceUris = [];
+    let workspaceFiles = [];
+    let recentPaths = [];
+    let lastActiveTs = 0;
+    let isOpening = false;
+    let pendingOpen = null; // { path, ts }
+
+    const fileChips = document.getElementById('fileChips');
+
+    function normPath(p) {
+      return (p || '').trim().replace(/\//g, '\\').toLowerCase();
+    }
+
+    function getRequestedFileFromUrl() {
+      const searchParams = new URLSearchParams(location.search);
+      let file = searchParams.get('file');
+      if (!file && location.hash && location.hash.includes('file=')) {
+        const hashQuery = location.hash.replace(/^#\/?\??/, '');
+        file = new URLSearchParams(hashQuery).get('file');
+      }
+      if (!file) return '';
+      if (/^file:\/\//i.test(file)) {
+        file = decodeURIComponent(file.replace(/^file:\/\/\/?/i, '')).replace(/\//g, '\\');
+      }
+      return file.trim();
+    }
+
+    function renderFileChips() {
+      const items = [];
+      const seen = new Set();
+      for (const f of workspaceFiles) {
+        const key = normPath(f.path);
+        if (key && !seen.has(key)) {
+          seen.add(key);
+          items.push({ path: f.path, name: f.name });
+        }
+      }
+      for (const p of recentPaths) {
+        const key = normPath(p);
+        if (key && !seen.has(key)) {
+          seen.add(key);
+          const name = p.split(/[\\/]/).pop() || p;
+          items.push({ path: p, name });
+        }
+      }
+      if (!items.length) {
+        fileChips.classList.add('hidden');
+        fileChips.innerHTML = '';
+        return;
+      }
+      const activeKey = normPath(currentDoc?.path || pathInput.value);
+      fileChips.classList.remove('hidden');
+      fileChips.innerHTML = '';
+      for (const item of items) {
+        const btn = document.createElement('button');
+        btn.type = 'button';
+        btn.className = 'file-chip' + (normPath(item.path) === activeKey ? ' active' : '');
+        btn.textContent = item.name;
+        btn.title = item.path;
+        btn.addEventListener('click', () => {
+          if (normPath(item.path) !== normPath(currentDoc?.path)) {
+            openPath(item.path, 0, true);
+          }
+        });
+        fileChips.appendChild(btn);
+      }
+    }
+
+    function clientLog(msg) {
+      try {
+        window.sidecar.fetch('/api/client-log', {
+          method: 'POST',
+          body: JSON.stringify({ msg }),
+        }).catch(() => {});
+      } catch {
+        // ignore
+      }
+    }
+
+    window.addEventListener('error', (e) => clientLog(`window.error: ${e.message}`));
+    window.addEventListener('unhandledrejection', (e) => clientLog(`unhandledrejection: ${e.reason}`));
+
+    function setStatus(msg, meta) {
+      statusText.textContent = msg;
+      if (meta !== undefined) fileMeta.textContent = meta;
+    }
+
+    function pageUrl(cacheId, page) {
+      const tok = new URLSearchParams(location.search).get('token');
+      const q = tok ? `&token=${encodeURIComponent(tok)}` : '';
+      return `/api/page?cacheId=${encodeURIComponent(cacheId)}&page=${page}${q}`;
+    }
+
+    function updateNavButtons() {
+      if (!currentDoc) return;
+      prevBtn.disabled = currentPage <= 1;
+      nextBtn.disabled = currentPage >= currentDoc.pageCount;
+      pageInfo.textContent = `${currentPage} / ${currentDoc.pageCount}`;
+      zoomInfo.textContent = `${zoomPct}%`;
+      modeBtn.textContent = scrollAll ? 'Từng trang' : 'Cuộn liên tục';
+    }
+
+    function scrollToPage(pageNum) {
+      const target = viewer.querySelector(`.page-card[data-page="${pageNum}"]`);
+      if (target) {
+        target.scrollIntoView({ behavior: 'smooth', block: 'start' });
+        currentPage = pageNum;
+        updateNavButtons();
+      }
+    }
+
+    function makePageCard(pageNum) {
+      const card = document.createElement('div');
+      card.className = 'page-card';
+      card.dataset.page = String(pageNum);
+      card.style.width = `${zoomPct}%`;
+      const img = document.createElement('img');
+      img.src = pageUrl(currentDoc.cacheId, pageNum);
+      if (pageNum === 1) {
+        img.addEventListener('load', () => {
+          clientLog(`img1 loaded ${img.naturalWidth}x${img.naturalHeight} viewerH=${viewer.clientHeight} cardH=${card.clientHeight}`);
+        });
+      }
+      img.addEventListener('error', () => {
+        clientLog(`img${pageNum} error src=${img.src}`);
+        const errBox = document.createElement('div');
+        errBox.style.cssText = 'padding:16px;color:#dc2626;font-size:12px;text-align:center;';
+        errBox.textContent = `Tải ảnh trang ${pageNum} thất bại`;
+        card.insertBefore(errBox, img.nextSibling);
+      });
+      const lbl = document.createElement('div');
+      lbl.className = 'page-label';
+      lbl.textContent = `Trang ${pageNum} / ${currentDoc.pageCount}`;
+      card.appendChild(img);
+      card.appendChild(lbl);
+      return card;
+    }
+
+    function renderPages() {
+      if (!currentDoc) return;
+      toolbar.classList.remove('hidden');
+      viewer.innerHTML = '';
+
+      if (scrollAll) {
+        for (let p = 1; p <= currentDoc.pageCount; p++) {
+          viewer.appendChild(makePageCard(p));
+        }
+        viewer.scrollTop = 0;
+      } else {
+        viewer.appendChild(makePageCard(currentPage));
+        viewer.scrollTop = 0;
+      }
+      updateNavButtons();
+    }
+
+    async function openPath(filePath, syncTs = 0, showLoadingBanner = false) {
+      const cleaned = (filePath || '').trim().replace(/^["']+|["']+$/g, '');
+      if (!cleaned) return;
+      if (isOpening) {
+        pendingOpen = { path: cleaned, ts: syncTs };
+        return;
+      }
+      isOpening = true;
+      pathInput.value = cleaned;
+      setStatus('Đang kết xuất trang tài liệu (chuyển đổi Word/PPT lần đầu mất vài giây)...', cleaned);
+      clientLog(`openPath start=${cleaned} showBanner=${showLoadingBanner}`);
+      if (!currentDoc || showLoadingBanner) {
+        viewer.innerHTML = `<div class="empty"><h3>Đang mở tài liệu...</h3><div>${cleaned.replace(/[<>&]/g, c => ({'<':'&lt;','>':'&gt;','&':'&amp;'}[c]))}</div></div>`;
+      }
+      try {
+        const res = await window.sidecar.fetch('/api/open', {
+          method: 'POST',
+          body: JSON.stringify({ path: cleaned }),
+        });
+        const data = await res.json();
+        if (!res.ok || data.error) throw new Error(data.error || 'Mở tệp thất bại');
+        currentDoc = data;
+        currentPage = 1;
+        pathInput.value = data.path || cleaned;
+        if (pathInput.value && !recentPaths.some(p => normPath(p) === normPath(pathInput.value))) {
+          recentPaths.unshift(pathInput.value);
+        }
+        if (data.activeTs) lastActiveTs = Math.max(lastActiveTs, data.activeTs);
+        if (syncTs) lastActiveTs = Math.max(lastActiveTs, syncTs);
+        if ([...fileSelect.options].some(o => normPath(o.value) === normPath(pathInput.value))) {
+          const match = [...fileSelect.options].find(o => normPath(o.value) === normPath(pathInput.value));
+          if (match) fileSelect.value = match.value;
+        }
+        renderFileChips();
+        setStatus(data.cached ? 'Đã tải từ bộ nhớ đệm' : 'Kết xuất hoàn tất', `${data.name} · ${data.pageCount} trang`);
+        renderPages();
+        clientLog(`openPath rendered name=${data.name} pages=${data.pageCount}`);
+      } catch (err) {
+        clientLog(`openPath err=${err.message}`);
+        setStatus('Tải thất bại: ' + err.message, cleaned);
+        viewer.innerHTML = `<div class="empty"><h3>Mở tệp thất bại</h3><div>${String(err.message || err).replace(/[<>&]/g, c => ({'<':'&lt;','>':'&gt;','&':'&amp;'}[c]))}</div></div>`;
+      } finally {
+        isOpening = false;
+        if (pendingOpen) {
+          const next = pendingOpen;
+          pendingOpen = null;
+          if (normPath(next.path) !== normPath(currentDoc?.path)) {
+            openPath(next.path, next.ts, showLoadingBanner);
+          }
+        }
+      }
+    }
+
+    async function openFileObject(file) {
+      setStatus(`Đang đọc ${file.name}...`, '');
+      const buf = await file.arrayBuffer();
+      let binary = '';
+      const bytes = new Uint8Array(buf);
+      const chunk = 0x8000;
+      for (let i = 0; i < bytes.length; i += chunk) {
+        binary += String.fromCharCode(...bytes.subarray(i, i + chunk));
+      }
+      const base64 = btoa(binary);
+      try {
+        const res = await window.sidecar.fetch('/api/open', {
+          method: 'POST',
+          body: JSON.stringify({ fileName: file.name, base64 }),
+        });
+        const data = await res.json();
+        if (!res.ok || data.error) throw new Error(data.error || 'Mở tệp thất bại');
+        currentDoc = data;
+        currentPage = 1;
+        setStatus('Kết xuất hoàn tất', `${data.name} · ${data.pageCount} trang`);
+        renderPages();
+      } catch (err) {
+        setStatus('Tải thất bại: ' + err.message, '');
+      }
+    }
+
+    async function refreshList(autoOpen = false) {
+      try {
+        const res = await window.sidecar.fetch('/api/list', {
+          method: 'POST',
+          body: JSON.stringify({ workspaceUris }),
+        });
+        const data = await res.json();
+        workspaceFiles = data.files || [];
+        const prev = fileSelect.value;
+        fileSelect.innerHTML = '<option value="">-- Chọn PDF / Word / PPT / Excel trong không gian làm việc --</option>';
+        for (const f of workspaceFiles) {
+          const opt = document.createElement('option');
+          opt.value = f.path;
+          opt.textContent = `${f.name} (${(f.size / 1024).toFixed(0)} KB)`;
+          fileSelect.appendChild(opt);
+        }
+        if (prev && [...fileSelect.options].some(o => o.value === prev)) {
+          fileSelect.value = prev;
+        }
+        if (data.activeTs) lastActiveTs = Math.max(lastActiveTs, data.activeTs);
+        renderFileChips();
+        if (autoOpen && !currentDoc) {
+          const requestedFile = getRequestedFileFromUrl();
+          const target = requestedFile || data.activePath || (workspaceFiles[0]?.path);
+          if (target) {
+            await openPath(target, lastActiveTs);
+          }
+        }
+      } catch (err) {
+        setStatus('Quét không gian làm việc thất bại: ' + err.message);
+      }
+    }
+
+    // Track current page during continuous scroll
+    viewer.addEventListener('scroll', () => {
+      if (!scrollAll || !currentDoc) return;
+      const cards = viewer.querySelectorAll('.page-card');
+      const vTop = viewer.getBoundingClientRect().top + 40;
+      let bestPage = currentPage;
+      for (const c of cards) {
+        const rect = c.getBoundingClientRect();
+        if (rect.top <= vTop && rect.bottom >= vTop) {
+          bestPage = parseInt(c.dataset.page || '1', 10);
+          break;
+        }
+        if (rect.top > vTop) {
+          bestPage = parseInt(c.dataset.page || '1', 10);
+          break;
+        }
+      }
+      if (bestPage !== currentPage) {
+        currentPage = bestPage;
+        updateNavButtons();
+      }
+    });
+
+    fileSelect.addEventListener('change', () => {
+      if (fileSelect.value) openPath(fileSelect.value, 0, true);
+    });
+    refreshBtn.addEventListener('click', () => refreshList(false));
+    openPathBtn.addEventListener('click', () => openPath(pathInput.value, 0, true));
+    pathInput.addEventListener('keydown', (e) => {
+      if (e.key === 'Enter') openPath(pathInput.value, 0, true);
+    });
+    openLocalBtn.addEventListener('click', async () => {
+      openLocalBtn.disabled = true;
+      setStatus('Đang mở hộp thoại chọn tệp...', currentDoc?.path || '');
+      clientLog('openLocalBtn clicked');
+      try {
+        const res = await window.sidecar.fetch('/api/pick', {
+          method: 'POST',
+          body: JSON.stringify({
+            currentPath: currentDoc?.path || pathInput.value || '',
+            workspaceUris,
+          }),
+        });
+        if (res.status === 404) {
+          clientLog('pick returned 404 fallback');
+          setStatus('Đang dùng trình chọn tệp dự phòng (bật lại plugin để kích hoạt tự định vị thư mục)', '');
+          fileInput.click();
+          return;
+        }
+        const data = await res.json();
+        clientLog(`pick response canceled=${data.canceled} path=${data.path}`);
+        if (!res.ok || data.error) {
+          throw new Error(data.error || `HTTP ${res.status}`);
+        }
+        if (!data.canceled && data.path) {
+          await openPath(data.path, 0, true);
+        } else {
+          setStatus('Đã hủy chọn', data.initialDir ? `Thư mục mặc định: ${data.initialDir}` : '');
+        }
+      } catch (err) {
+        clientLog(`pick catch err=${err.message || err}`);
+        setStatus('Mở hộp thoại chọn tệp thất bại: ' + (err.message || err), '');
+      } finally {
+        openLocalBtn.disabled = false;
+      }
+    });
+    fileInput.addEventListener('change', () => {
+      if (fileInput.files && fileInput.files[0]) openFileObject(fileInput.files[0]);
+      fileInput.value = '';
+    });
+
+    prevBtn.addEventListener('click', () => {
+      if (!currentDoc || currentPage <= 1) return;
+      if (scrollAll) {
+        scrollToPage(currentPage - 1);
+      } else {
+        currentPage--;
+        renderPages();
+      }
+    });
+    nextBtn.addEventListener('click', () => {
+      if (!currentDoc || currentPage >= currentDoc.pageCount) return;
+      if (scrollAll) {
+        scrollToPage(currentPage + 1);
+      } else {
+        currentPage++;
+        renderPages();
+      }
+    });
+    modeBtn.addEventListener('click', () => {
+      scrollAll = !scrollAll;
+      renderPages();
+      if (scrollAll) scrollToPage(currentPage);
+    });
+    zoomOutBtn.addEventListener('click', () => {
+      zoomPct = Math.max(50, zoomPct - 15);
+      renderPages();
+      if (scrollAll) scrollToPage(currentPage);
+    });
+    zoomInBtn.addEventListener('click', () => {
+      zoomPct = Math.min(200, zoomPct + 15);
+      renderPages();
+      if (scrollAll) scrollToPage(currentPage);
+    });
+    async function launchExternal(mode) {
+      const target = (currentDoc?.path || pathInput.value || '').trim();
+      if (!target) {
+        setStatus('Vui lòng chọn hoặc mở một tài liệu trước', '');
+        return;
+      }
+      setStatus(mode === 'reveal' ? 'Đang mở thư mục chứa tệp...' : 'Đang mở bằng phần mềm mặc định...', target);
+      try {
+        const res = await window.sidecar.fetch('/api/open-external', {
+          method: 'POST',
+          body: JSON.stringify({ path: target, mode }),
+        });
+        if (res.status === 404) {
+          throw new Error('Vui lòng tắt rồi bật lại doc-preview trong trình quản lý plugin để kích hoạt tính năng mở cục bộ');
+        }
+        const data = await res.json();
+        if (!res.ok || data.error) throw new Error(data.error || `HTTP ${res.status}`);
+        setStatus(mode === 'reveal' ? 'Đã mở tệp trong File Explorer' : 'Đã mở bằng phần mềm mặc định', data.path);
+      } catch (err) {
+        setStatus('Mở cục bộ thất bại: ' + (err.message || err), target);
+      }
+    }
+
+    openExtBtn.addEventListener('click', () => launchExternal('open'));
+    revealBtn.addEventListener('click', () => launchExternal('reveal'));
+    commentBtn.addEventListener('click', () => {
+      if (!currentDoc) return;
+      window.sidecar.ui.addArtifactComment({
+        uri: currentDoc.path ? 'file:///' + currentDoc.path.replace(/\\/g, '/') : undefined,
+        pageTitle: `${currentDoc.name} Trang ${currentPage}`,
+        comment: `Về ${currentDoc.name} trang ${currentPage}: `,
+      });
+    });
+
+    document.addEventListener('keydown', (e) => {
+      if (document.activeElement === pathInput) return;
+      if (!currentDoc) return;
+      if (e.key === 'ArrowLeft' && currentPage > 1) {
+        if (scrollAll) scrollToPage(currentPage - 1);
+        else { currentPage--; renderPages(); }
+      }
+      if (e.key === 'ArrowRight' && currentPage < currentDoc.pageCount) {
+        if (scrollAll) scrollToPage(currentPage + 1);
+        else { currentPage++; renderPages(); }
+      }
+    });
+
+    viewer.addEventListener('dragover', (e) => {
+      e.preventDefault();
+      viewer.classList.add('drop-active');
+    });
+    viewer.addEventListener('dragleave', () => viewer.classList.remove('drop-active'));
+    viewer.addEventListener('drop', (e) => {
+      e.preventDefault();
+      viewer.classList.remove('drop-active');
+      if (e.dataTransfer.files && e.dataTransfer.files[0]) {
+        openFileObject(e.dataTransfer.files[0]);
+      }
+    });
+
+    async function syncActiveNow() {
+      if (isOpening) return;
+      try {
+        const res = await fetch('/api/active');
+        if (!res.ok) return;
+        const active = await res.json();
+        if (active && active.path && active.ts > lastActiveTs) {
+          if (normPath(active.path) === normPath(currentDoc?.path)) {
+            lastActiveTs = active.ts;
+            return;
+          }
+          await refreshList(false);
+          await openPath(active.path, active.ts);
+        }
+      } catch {
+        // ignore transient poll errors
+      }
+    }
+
+    function syncFromUrlChange() {
+      const requested = getRequestedFileFromUrl();
+      if (requested && normPath(requested) !== normPath(currentDoc?.path)) {
+        openPath(requested, lastActiveTs);
+      }
+    }
+
+    // Live polling & focus sync: auto-switch when Agent/Hook updates _active.json or URL query changes
+    setInterval(syncActiveNow, 1000);
+    window.addEventListener('focus', syncActiveNow);
+    window.addEventListener('hashchange', syncFromUrlChange);
+    window.addEventListener('popstate', syncFromUrlChange);
+    document.addEventListener('visibilitychange', () => {
+      if (!document.hidden) syncActiveNow();
+    });
+
+    (async () => {
+      workspaceUris = await window.sidecar.getWorkspaceUris();
+      await refreshList(true);
+      window.sidecar.onWorkspaceChange(async (uris) => {
+        workspaceUris = uris;
+        await refreshList(false);
+      });
+    })();
+  </script>
+</body>
+</html>

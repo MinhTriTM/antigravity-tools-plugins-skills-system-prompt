@@ -1,0 +1,386 @@
+<!doctype html>
+<html lang="vi">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Postman Studio</title>
+  <link rel="stylesheet" href="/styles.css" />
+  <script src="/preload.js"></script>
+</head>
+<body>
+  <div class="app-shell">
+    <!-- Top Header -->
+    <header class="topbar">
+      <div class="brand">
+        <span class="brand-icon" aria-hidden="true">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none">
+            <path d="M3 11.5L21 3L14.5 21L10.5 13.5L3 11.5Z" fill="currentColor"/>
+          </svg>
+        </span>
+        <span class="brand-title">Postman Studio</span>
+        <span id="live-badge" class="live-badge hidden">ĐANG STREAM</span>
+      </div>
+
+      <div class="topbar-actions">
+        <select id="env-select" class="env-select" title="Chuyển biến môi trường ({{VAR}})"></select>
+        <button id="env-manage-btn" class="icon-btn" title="Quản lý biến môi trường {{VAR}} và cài đặt chung">⚙️</button>
+        <button id="open-import-btn" class="pill-btn" title="Dán cURL hoặc nhập Postman Collection v2.1">📥 Nhập</button>
+      </div>
+    </header>
+
+    <!-- AI Sync Notification Banner -->
+    <div id="ai-banner" class="ai-banner hidden">
+      <span id="ai-banner-text" class="ai-banner-text">🤖 AI đã đồng bộ yêu cầu</span>
+      <button id="ai-banner-close" class="banner-close" title="Đóng">✕</button>
+    </div>
+
+    <!-- Main 4-Tab Nav -->
+    <nav class="main-tabs" role="tablist">
+      <button class="main-tab active" data-tab="builder" role="tab">🚀 Yêu cầu</button>
+      <button class="main-tab" data-tab="sniffer" role="tab">
+        📡 Bắt gói <span id="sniff-count" class="tab-badge">0</span>
+      </button>
+      <button class="main-tab" data-tab="collections" role="tab">
+        📁 Bộ sưu tập <span id="col-count" class="tab-badge">0</span>
+      </button>
+      <button class="main-tab" data-tab="history" role="tab">
+        🕒 Lịch sử <span id="hist-count" class="tab-badge">0</span>
+      </button>
+    </nav>
+
+    <!-- TAB 1: REQUEST BUILDER & RESPONSE WORKBENCH -->
+    <main id="tab-builder" class="tab-view active">
+      <!-- URL Composer -->
+      <section class="composer-card">
+        <div class="url-row">
+          <select id="req-method" class="method-select" data-method="GET" aria-label="Phương thức HTTP">
+            <option value="GET">GET</option>
+            <option value="POST">POST</option>
+            <option value="PUT">PUT</option>
+            <option value="PATCH">PATCH</option>
+            <option value="DELETE">DELETE</option>
+            <option value="HEAD">HEAD</option>
+            <option value="OPTIONS">OPTIONS</option>
+          </select>
+          <input
+            id="req-url"
+            type="text"
+            class="url-input"
+            placeholder="Nhập URL (hỗ trợ {{BASE_URL}}) hoặc dán trực tiếp toàn bộ lệnh cURL..."
+            autocomplete="off"
+            spellcheck="false"
+          />
+          <button id="send-btn" class="send-btn" title="Gửi yêu cầu (⌘Enter / Ctrl+Enter)">Gửi</button>
+          <button id="stop-stream-btn" class="stop-btn hidden" title="Dừng luồng SSE">⏹ Dừng</button>
+        </div>
+
+        <div class="composer-toolbar">
+          <div class="toolbar-left">
+            <label class="toggle-chip" title="Bật theo dõi SSE (text/event-stream) / phân mảnh luồng theo thời gian thực">
+              <input id="req-stream" type="checkbox" />
+              <span>🌊 Luồng SSE</span>
+            </label>
+            <button id="toggle-req-editor-btn" class="ghost-btn" title="Thu gọn/mở rộng vùng chỉnh sửa tham số yêu cầu">▾ Bảng tham số</button>
+          </div>
+          <div class="toolbar-right">
+            <button id="copy-curl-btn" class="ghost-btn" title="Sao chép thành lệnh cURL">📋 cURL</button>
+            <button id="open-save-modal-btn" class="ghost-btn" title="Lưu vào bộ sưu tập API">💾 Lưu</button>
+            <button id="quick-bench-btn" class="ghost-btn accent-ghost" title="Mở kiểm tra tải nhanh">⚡ Đo tải</button>
+          </div>
+        </div>
+
+        <!-- Collapsible Request Spec Sub-panel -->
+        <div id="req-editor-wrap" class="req-editor-wrap">
+          <div class="sub-tabs">
+            <button class="sub-tab active" data-reqtab="params">Params <span id="badge-params" class="mini-count">0</span></button>
+            <button class="sub-tab" data-reqtab="headers">Headers <span id="badge-headers" class="mini-count">0</span></button>
+            <button class="sub-tab" data-reqtab="auth">Auth <span id="badge-auth" class="mini-dot hidden"></span></button>
+            <button class="sub-tab" data-reqtab="body">Body <span id="badge-body" class="mini-dot hidden"></span></button>
+          </div>
+
+          <!-- Params -->
+          <div id="reqtab-params" class="req-pane active">
+            <div id="params-list" class="kv-list"></div>
+            <button id="add-param-btn" class="add-row-btn">+ Thêm tham số Query</button>
+          </div>
+
+          <!-- Headers -->
+          <div id="reqtab-headers" class="req-pane">
+            <div id="headers-list" class="kv-list"></div>
+            <div class="pane-footer-row">
+              <button id="add-header-btn" class="add-row-btn">+ Thêm Header</button>
+              <button id="preset-json-header-btn" class="tiny-link-btn">+ Header JSON</button>
+            </div>
+          </div>
+
+          <!-- Auth -->
+          <div id="reqtab-auth" class="req-pane">
+            <div class="form-row">
+              <label class="field-label">Phương thức xác thực</label>
+              <select id="auth-type" class="select-sm">
+                <option value="none">Không xác thực (None)</option>
+                <option value="bearer">Bearer Token</option>
+                <option value="basic">Basic Auth (Tài khoản &amp; mật khẩu)</option>
+                <option value="apikey">API Key (Header / Query)</option>
+              </select>
+            </div>
+            <div id="auth-fields" class="auth-fields"></div>
+          </div>
+
+          <!-- Body -->
+          <div id="reqtab-body" class="req-pane">
+            <div class="body-mode-bar">
+              <div class="radio-pills" id="body-mode-group">
+                <button type="button" class="mode-pill active" data-bodymode="none">none</button>
+                <button type="button" class="mode-pill" data-bodymode="json">JSON</button>
+                <button type="button" class="mode-pill" data-bodymode="urlencoded">x-www-form</button>
+                <button type="button" class="mode-pill" data-bodymode="raw">Raw</button>
+              </div>
+              <button id="format-json-btn" class="tiny-link-btn hidden">✨ Định dạng JSON</button>
+            </div>
+
+            <div id="body-none-hint" class="muted-hint">Yêu cầu hiện tại không mang phần thân (Body).</div>
+            <textarea
+              id="body-raw-input"
+              class="code-textarea hidden"
+              rows="6"
+              spellcheck="false"
+              placeholder='{"key": "value", "id": "{{$uuid}}"}'
+            ></textarea>
+            <div id="body-form-wrap" class="hidden">
+              <div id="body-form-list" class="kv-list"></div>
+              <button id="add-form-btn" class="add-row-btn">+ Thêm trường biểu mẫu</button>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- RESPONSE WORKBENCH -->
+      <section class="response-card">
+        <div class="res-status-bar">
+          <div id="res-meta-left" class="res-meta-left">
+            <span id="res-status-pill" class="status-pill neutral">SẴN SÀNG</span>
+            <span id="res-time-meta" class="meta-chip hidden">0 ms</span>
+            <span id="res-size-meta" class="meta-chip hidden">0 B</span>
+          </div>
+          <div class="res-meta-right">
+            <button id="copy-body-btn" class="tiny-btn" title="Sao chép nội dung phản hồi">Sao chép phản hồi</button>
+            <button id="copy-ai-diag-btn" class="tiny-btn diag-btn" title="Sao chép nhanh bản chụp chẩn đoán API đầy đủ để dán cho AI xử lý sự cố">🩺 Chép chẩn đoán AI</button>
+          </div>
+        </div>
+
+        <div class="sub-tabs res-tabs">
+          <button class="sub-tab active" data-restab="body">Nội dung phản hồi</button>
+          <button class="sub-tab" data-restab="sse">🌊 Sự kiện luồng <span id="badge-sse" class="mini-count">0</span></button>
+          <button class="sub-tab" data-restab="waterfall">⏱ Biểu đồ thời gian</button>
+          <button class="sub-tab" data-restab="bench">⚡ Đo tải</button>
+          <button class="sub-tab" data-restab="headers">Headers <span id="badge-res-headers" class="mini-count">0</span></button>
+        </div>
+
+        <!-- Response Body Pane -->
+        <div id="restab-body" class="res-pane active">
+          <div id="res-view-switch" class="res-view-switch hidden">
+            <div class="radio-pills">
+              <button type="button" class="mode-pill active" data-bodyview="tree">Cây JSON</button>
+              <button type="button" class="mode-pill" data-bodyview="pretty">Định dạng mã</button>
+              <button type="button" class="mode-pill" data-bodyview="raw">Thô (Raw)</button>
+            </div>
+            <input id="json-filter-input" type="text" class="filter-input" placeholder="Lọc trường / từ khóa..." />
+          </div>
+          <div id="res-empty" class="empty-state">
+            <div class="empty-icon">🛰️</div>
+            <div class="empty-title">Sẵn sàng gửi yêu cầu</div>
+            <div class="empty-desc">Nhập địa chỉ và nhấn <kbd>⌘Enter</kbd> để gửi, dán trực tiếp <kbd>curl</kbd> để tự động tách tham số, hoặc chuyển sang «📡 Bắt gói» để lấy nhanh API từ cuộc hội thoại.</div>
+          </div>
+          <div id="res-error-box" class="error-box hidden"></div>
+          <div id="res-image-box" class="image-box hidden"></div>
+          <div id="res-json-tree" class="json-tree hidden"></div>
+          <pre id="res-pretty-pre" class="code-pre hidden"></pre>
+        </div>
+
+        <!-- SSE Stream Events Pane -->
+        <div id="restab-sse" class="res-pane">
+          <div id="sse-agg-wrap" class="sse-agg-card hidden">
+            <div class="sse-agg-header">
+              <span>✨ Xem trước văn bản gộp theo luồng (LLM / Delta)</span>
+              <button id="copy-sse-agg-btn" class="tiny-link-btn">Sao chép văn bản</button>
+            </div>
+            <pre id="sse-agg-text" class="sse-agg-pre"></pre>
+          </div>
+          <div id="sse-events-list" class="sse-list">
+            <div class="muted-hint">Chọn «🌊 Luồng SSE» ở trên rồi gửi yêu cầu để theo dõi thời gian từng gói và dữ liệu sự kiện theo thời gian thực.</div>
+          </div>
+        </div>
+
+        <!-- Timing Waterfall Pane -->
+        <div id="restab-waterfall" class="res-pane">
+          <div id="waterfall-box" class="waterfall-box">
+            <div class="muted-hint">Sau khi gửi một yêu cầu, bạn có thể xem phân bố thời gian toàn tuyến DNS / TCP / TLS / TTFB / Tải xuống.</div>
+          </div>
+        </div>
+
+        <!-- Quick Benchmark Pane -->
+        <div id="restab-bench" class="res-pane">
+          <div class="bench-controls">
+            <label class="bench-field">
+              <span>Tổng số yêu cầu</span>
+              <input id="bench-total" type="number" min="1" max="200" value="20" class="input-xs" />
+            </label>
+            <label class="bench-field">
+              <span>Số luồng đồng thời</span>
+              <input id="bench-conc" type="number" min="1" max="20" value="5" class="input-xs" />
+            </label>
+            <button id="run-bench-btn" class="send-btn sm-btn">▶ Bắt đầu đo tải</button>
+          </div>
+          <div id="bench-result-box" class="bench-result-box">
+            <div class="muted-hint">Chạy kiểm thử tải đồng thời nhẹ cho yêu cầu hiện tại để đo nhanh RPS và độ trễ đuôi P50 / P95 / P99.</div>
+          </div>
+        </div>
+
+        <!-- Response Headers Pane -->
+        <div id="restab-headers" class="res-pane">
+          <div id="res-headers-table" class="headers-table">
+            <div class="muted-hint">Chưa có Header phản hồi.</div>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <!-- TAB 2: CONVERSATION SNIFFER -->
+    <section id="tab-sniffer" class="tab-view">
+      <div class="panel-header-bar">
+        <select id="sniff-conv-select" class="select-sm flex-1"></select>
+        <button id="sniff-refresh-btn" class="pill-btn">🔄 Làm mới bắt gói</button>
+      </div>
+      <div id="sniff-origin-hint" class="origin-hint hidden"></div>
+      <div id="sniff-list" class="card-list"></div>
+    </section>
+
+    <!-- TAB 3: COLLECTIONS -->
+    <section id="tab-collections" class="tab-view">
+      <div class="panel-header-bar">
+        <input id="new-col-name-input" type="text" class="text-input flex-1" placeholder="Nhập tên bộ sưu tập mới (Enter hoặc nhấn Tạo mới)..." />
+        <button id="new-col-btn" class="pill-btn">+ Tạo bộ sưu tập</button>
+        <button id="import-col-btn" class="pill-btn">📥 Nhập v2.1</button>
+      </div>
+      <div id="collections-list" class="card-list"></div>
+    </section>
+
+    <!-- TAB 4: HISTORY -->
+    <section id="tab-history" class="tab-view">
+      <div class="panel-header-bar">
+        <input id="hist-filter-input" type="text" class="filter-input flex-1" placeholder="Tìm URL / mã trạng thái / phương thức..." />
+        <button id="clear-hist-btn" class="pill-btn danger-btn">Xóa lịch sử</button>
+      </div>
+      <div id="history-list" class="card-list"></div>
+    </section>
+
+    <!-- MODAL: Import cURL / Postman JSON -->
+    <div id="import-modal" class="modal-backdrop hidden">
+      <div class="modal-card">
+        <div class="modal-head">
+          <span class="modal-title">📥 Nhập cURL / Bộ sưu tập &amp; Môi trường Postman</span>
+          <button id="close-import-modal" class="banner-close">✕</button>
+        </div>
+        <div class="modal-body">
+          <p class="modal-tip">Hỗ trợ dán trực tiếp lệnh <code>curl ...</code>, hoặc dán/chọn tệp Postman Collection v2.1 / Environment <code>.json</code>:</p>
+          <textarea
+            id="import-textarea"
+            class="code-textarea"
+            rows="7"
+            spellcheck="false"
+            placeholder="curl -X POST 'https://api.example.com/v1/chat' -H 'Authorization: Bearer {{TOKEN}}' -d '{&quot;prompt&quot;:&quot;hi&quot;}'"
+          ></textarea>
+          <div class="modal-actions">
+            <label class="pill-btn file-label">
+              📂 Chọn tệp JSON
+              <input id="import-file-input" type="file" accept=".json,application/json" class="hidden" />
+            </label>
+            <button id="confirm-import-btn" class="send-btn sm-btn">Phân tích &amp; Nhập</button>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- MODAL: Save Request to Collection -->
+    <div id="save-modal" class="modal-backdrop hidden">
+      <div class="modal-card">
+        <div class="modal-head">
+          <span class="modal-title">💾 Lưu API vào bộ sưu tập</span>
+          <button id="close-save-modal" class="banner-close">✕</button>
+        </div>
+        <div class="modal-body">
+          <label class="field-block">
+            <span>Tên API</span>
+            <input id="save-req-name" type="text" class="text-input" placeholder="Ví dụ: API tạo đơn hàng" />
+          </label>
+          <label class="field-block">
+            <span>Bộ sưu tập đích</span>
+            <select id="save-col-select" class="select-sm"></select>
+          </label>
+          <label class="field-block">
+            <span>Thư mục nhóm (tùy chọn)</span>
+            <input id="save-req-folder" type="text" class="text-input" placeholder="Ví dụ: Users / Auth" />
+          </label>
+          <div class="modal-actions end">
+            <button id="confirm-save-req-btn" class="send-btn sm-btn">Xác nhận lưu</button>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- MODAL: Environment Variables & Settings -->
+    <div id="env-modal" class="modal-backdrop hidden">
+      <div class="modal-card wide">
+        <div class="modal-head">
+          <span class="modal-title">⚙️ Biến môi trường {{VAR}} &amp; Cài đặt yêu cầu</span>
+          <button id="close-env-modal" class="banner-close">✕</button>
+        </div>
+        <div class="modal-body">
+          <div class="env-bar">
+            <select id="modal-env-select" class="select-sm flex-1"></select>
+            <button id="add-env-btn" class="pill-btn">+ Tạo môi trường</button>
+            <button id="del-env-btn" class="pill-btn danger-btn">Xóa</button>
+          </div>
+          <input id="modal-env-name" type="text" class="text-input mb-6" placeholder="Tên môi trường (vd: Staging)" />
+          <div id="env-vars-list" class="kv-list"></div>
+          <button id="add-env-var-btn" class="add-row-btn">+ Thêm biến (hỗ trợ tham chiếu {{VAR}})</button>
+          <div class="muted-hint mt-6">Biến động tích hợp sẵn: <code>{{$timestamp}}</code> · <code>{{$isoTimestamp}}</code> · <code>{{$uuid}}</code> · <code>{{$randomInt}}</code></div>
+
+          <hr class="divider" />
+          <div class="settings-grid">
+            <label class="check-row">
+              <input id="set-follow-redirects" type="checkbox" />
+              <span>Tự động theo chuyển hướng 3xx</span>
+            </label>
+            <label class="check-row">
+              <input id="set-insecure-tls" type="checkbox" />
+              <span>Bỏ qua kiểm tra chứng chỉ SSL tự ký (HTTPS cục bộ)</span>
+            </label>
+            <label class="check-row">
+              <input id="set-redact-auth" type="checkbox" />
+              <span>Tự động che Bearer Token khi sao chép gói chẩn đoán AI</span>
+            </label>
+            <label class="check-row">
+              <input id="set-auto-ai-sync" type="checkbox" />
+              <span>Cho phép AI Skill đẩy yêu cầu theo thời gian thực vào bảng</span>
+            </label>
+            <label class="bench-field">
+              <span>Thời gian chờ (ms)</span>
+              <input id="set-timeout-ms" type="number" min="1000" max="300000" step="1000" class="input-sm" />
+            </label>
+          </div>
+
+          <div class="modal-actions end mt-8">
+            <button id="save-env-settings-btn" class="send-btn sm-btn">Lưu môi trường &amp; cài đặt</button>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div id="toast" class="toast hidden" role="status" aria-live="polite"></div>
+  </div>
+
+  <script src="/app.js"></script>
+</body>
+</html>

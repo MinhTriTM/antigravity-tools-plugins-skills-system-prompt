@@ -1,0 +1,34 @@
+{
+  "name": "supabase",
+  "displayName": "Supabase",
+  "version": "0.1.17-agy.a224d9f1",
+  "description": "Plugin Supabase chính thức cho Antigravity kèm kỹ năng Supabase và quyền truy cập MCP để quản lý dự án, thao tác cơ sở dữ liệu, xác thực, lưu trữ và thực hành chuẩn Postgres.",
+  "logo": "assets/logo.svg",
+  "suggestedPrompts": [
+    "Set up Supabase Auth and protected routes for my app",
+    "Review my Supabase schema and RLS policies for security issues",
+    "Optimize my Postgres queries and indexes using Supabase best practices"
+  ],
+  "category": "Databases",
+  "keywords": [
+    "supabase",
+    "postgres",
+    "database",
+    "backend",
+    "mcp",
+    "auth",
+    "storage",
+    "realtime",
+    "edge-functions",
+    "migrations",
+    "rls"
+  ],
+  "author": {
+    "name": "Supabase",
+    "email": "support@supabase.io",
+    "url": "https://supabase.com"
+  },
+  "homepage": "https://supabase.com",
+  "repository": "https://github.com/supabase-community/supabase-plugin",
+  "license": "MIT"
+}

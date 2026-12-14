@@ -1,0 +1,18 @@
+{
+  "name": "virtual-tech-company",
+  "displayName": "Virtual Tech Company (Multi-Agent Studio)",
+  "version": "2.7.2",
+  "description": "Mô hình Công ty Công nghệ Ảo (Multi-Agent) chuẩn Pure-Gemini Smart-Tier v2.7 gồm 4 quy trình /discovery (Zero-Code), /refine (Phản biện & Sửa đồng bộ hồ sơ .company/), /company (Swarm Worktree, OS Anti-Hang Wrapper, Dual-QA, Gate 2 Swarm Teardown), /quick (No-Swarm Fast Track), kho UI Skills và UX Animation/Haptics Skills.",
+  "logo": "assets/logo.svg",
+  "homepage": "https://github.com/bqhkda/virtual-tech-company",
+  "suggestedPrompts": [
+    "/discovery Tôi có ý tưởng sản phẩm mới — hãy phản biện, cho tôi chọn skill UI & Animation, đánh giá khả thi và xuất tài liệu chuẩn (chưa code)",
+    "/refine Tinh chỉnh và phản biện có trọng tâm trên hồ sơ .company/ hiện có (không viết code, không mở Swarm)",
+    "/company Xây dựng ứng dụng hoặc tính năng mới từ A-Z theo quy trình Công ty Công nghệ Ảo v2.7",
+    "/quick Sửa lỗi nhỏ, tinh chỉnh giao diện hoặc thêm tiện ích nhanh theo chuẩn Surgical Minimal Diff (No-Swarm)"
+  ],
+  "author": {
+    "name": "Bùi Quang Huy (@bqhkda)",
+    "url": "https://github.com/bqhkda/virtual-tech-company"
+  }
+}

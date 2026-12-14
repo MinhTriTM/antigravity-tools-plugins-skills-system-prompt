@@ -1,0 +1,12 @@
+{
+  "name": "mcp-server-dev",
+  "displayName": "Mcp Server Dev",
+  "description": "Kỹ năng thiết kế và xây dựng MCP server hoạt động mượt mà với Antigravity — hướng dẫn chi tiết qua các mô hình triển khai (remote HTTP, MCPB, cục bộ), mẫu thiết kế công cụ, xác thực và ứng dụng MCP tương tác.",
+  "version": "1.0.0",
+  "logo": "assets/logo.svg",
+  "suggestedPrompts": [
+    "Run diagnostics and inspect Mcp Server Dev capabilities",
+    "Execute Mcp Server Dev standard workflow",
+    "Review configuration and settings for Mcp Server Dev"
+  ]
+}

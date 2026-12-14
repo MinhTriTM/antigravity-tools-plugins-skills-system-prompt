@@ -1,0 +1,14 @@
+﻿{
+  "version": "1.0.0",
+  "keywords": [
+    "vien-nghien-cuu",
+    "mekong-agro",
+    "yolov26",
+    "sinet",
+    "graphrag"
+  ],
+  "author": "KhoaLuan-CanTho",
+  "displayName": "Custom Local Skills Plugin",
+  "description": "Chứa các kỹ năng chuyên biệt cho hệ sinh thái Mekong YOLOv26-Omni-SINet-GraphRAG.",
+  "name": "custom-skills"
+}

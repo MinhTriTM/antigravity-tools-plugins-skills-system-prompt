@@ -1,0 +1,29 @@
+{
+  "name": "zoho-crm-plugin",
+  "displayName": "Zoho CRM",
+  "version": "1.0.0",
+  "description": "Phát triển trên Zoho CRM v8: REST API, hàm Deluge, ClientScript, widget, COQL và kết nối, kèm dữ liệu CRM trực tiếp thông qua Zoho MCP server của bạn.",
+  "logo": "assets/logo.png",
+  "suggestedPrompts": [
+    "Write a Deluge function that updates a Deal's stage when its related Task is closed",
+    "Write a COQL query for all open Leads created this month, with their owner names",
+    "Create a ClientScript that hides the Fax field on Contacts when Lead Source is Web"
+  ],
+  "keywords": [
+    "zoho",
+    "zoho-crm",
+    "crm",
+    "deluge",
+    "coql",
+    "clientscript",
+    "widgets",
+    "mcp"
+  ],
+  "author": {
+    "name": "Zoho Corporation",
+    "url": "https://www.zoho.com"
+  },
+  "homepage": "https://github.com/zoho/crm-skills",
+  "repository": "https://github.com/zoho/crm-skills",
+  "license": "Apache-2.0"
+}

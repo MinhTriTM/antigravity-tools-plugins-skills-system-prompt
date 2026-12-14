@@ -1,0 +1,13 @@
+{
+  "name": "agy-open-with",
+  "displayName": "Open With",
+  "description": "Mở bất kỳ tệp nào từ khung chat hoặc khung bên bằng ứng dụng desktop bạn chọn. Thêm các ứng dụng đã đăng ký trên hệ điều hành (biểu tượng thật, huy hiệu mặc định, trình chọn hệ thống) vào menu chuột phải và menu ⋮ của khung bên. Hoạt động ngay và tương thích với menu ngữ cảnh Chuanban.",
+  "version": "0.5.0",
+  "logo": "assets/logo.svg",
+  "author": {
+    "name": "Carsonn-Liu",
+    "url": "https://github.com/Carsonn-Liu"
+  },
+  "homepage": "https://github.com/Carsonn-Liu/agy_open_with",
+  "repository": "https://github.com/Carsonn-Liu/agy_open_with"
+}

@@ -1,0 +1,12 @@
+{
+  "name": "imessage",
+  "displayName": "Imessage",
+  "description": "Kênh iMessage cho Google Antigravity — đọc trực tiếp chat.db, gửi tin qua AppleScript. Tích hợp kiểm soát truy cập sẵn; quản lý ghép nối, danh sách cho phép và chính sách qua /imessage:access.",
+  "version": "0.2.0",
+  "logo": "assets/logo.svg",
+  "suggestedPrompts": [
+    "Run diagnostics and inspect Imessage capabilities",
+    "Execute Imessage standard workflow",
+    "Review configuration and settings for Imessage"
+  ]
+}

@@ -1,0 +1,35 @@
+{
+  "$schema": "https://antigravity.google/schemas/v1/plugin.json",
+  "name": "agy-gcp-companion",
+  "displayName": "GCP Companion",
+  "version": "1.3.0",
+  "description": "Giám sát các dự án Google Cloud, tài khoản thanh toán, ngân sách và chi phí BigQuery tích lũy trong tháng ngay từ thanh bên, bảng điều khiển phụ và agent chat của Antigravity.",
+  "logo": "assets/logo.svg",
+  "suggestedPrompts": [
+    "Show me my current Google Cloud month-to-date spend and top spending projects",
+    "Which GCP services are driving costs in my active project this month?",
+    "List my unbilled or sandbox GCP projects and switch my active gcloud project"
+  ],
+  "author": {
+    "name": "EricSk",
+    "url": "https://github.com/ericsk"
+  },
+  "homepage": "https://github.com/ericsk/agy-gcp-companion",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/ericsk/agy-gcp-companion.git"
+  },
+  "license": "Apache-2.0",
+  "keywords": [
+    "gcp",
+    "google-cloud",
+    "billing",
+    "cost",
+    "bigquery",
+    "projects",
+    "gcloud",
+    "finops",
+    "mcp-app",
+    "sidebar"
+  ]
+}

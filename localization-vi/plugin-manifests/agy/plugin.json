@@ -1,0 +1,6 @@
+{
+  "author": "CLYEH",
+  "description": "Cầu nối Antigravity CLI (agy) không phụ thuộc ngoài cho tác vụ review chỉ đọc bảo mật cao, phản biện đối kháng, ủy quyền, xử lý đa phương thức ngoài luồng và bàn giao phiên giữa các agent.",
+  "name": "agy",
+  "version": "0.3.0"
+}

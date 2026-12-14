@@ -1,0 +1,28 @@
+{
+  "name": "keenable-select",
+  "displayName": "Keenable SELECT",
+  "version": "1.0.0",
+  "description": "Đặt câu hỏi trên web trực tiếp và nhận lại bảng dữ liệu. Keenable SELECT chạy nhiều lượt tìm kiếm, đọc trang và trích xuất các trường bạn cần chỉ trong một lần gọi. Đăng nhập bằng tài khoản Keenable.",
+  "logo": "assets/logo.png",
+  "suggestedPrompts": [
+    "Which open-source vector databases come up most in 2026 comparisons? Give me a table with license, latest version and a source for each",
+    "List AI agent startups that announced a seed round in the last 30 days, with amount, lead investor and source",
+    "Compare the pricing of the main LLM observability tools in one table: free tier, paid entry price, what is metered"
+  ],
+  "keywords": [
+    "web-search",
+    "research",
+    "structured-data",
+    "extraction",
+    "sql",
+    "mcp"
+  ],
+  "author": {
+    "name": "Keenable",
+    "email": "support@keenable.ai",
+    "url": "https://keenable.ai"
+  },
+  "homepage": "https://docs.keenable.ai/select",
+  "repository": "https://github.com/keenableai/keenable-select-antigravity",
+  "license": "MIT"
+}

@@ -1,0 +1,12 @@
+{
+  "description": "Tìm kiếm bài báo khoa học, thử nghiệm lâm sàng, hồ sơ FDA và văn bản lịch sử.",
+  "displayName": "Scientific Literature",
+  "logo": "logo.svg",
+  "name": "scientific-literature",
+  "suggestedPrompts": [
+    "Write a literature review on earthquake mechanics and show me the sources of the papers which evidence the content in this review.",
+    "Query PubMed database for papers on using plants to clean heavy metals from soil.",
+    "Find preprints from the past month on asteroid deflection and planetary defense."
+  ],
+  "version": "1.0.1"
+}

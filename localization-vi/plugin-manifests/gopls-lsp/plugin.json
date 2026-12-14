@@ -1,0 +1,12 @@
+{
+  "name": "gopls-lsp",
+  "displayName": "Go Language Server (gopls)",
+  "description": "Tích hợp Go language server (gopls) cho Google Antigravity, hỗ trợ phân tích mã, điều hướng package và tái cấu trúc mã nguồn.",
+  "version": "1.0.0",
+  "logo": "assets/logo.svg",
+  "suggestedPrompts": [
+    "Check Go Language Server (gopls) status and server diagnostics",
+    "Find references and definitions in .go files",
+    "Run type checking and code analysis with gopls"
+  ]
+}

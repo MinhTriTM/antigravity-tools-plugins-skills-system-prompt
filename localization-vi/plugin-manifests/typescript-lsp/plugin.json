@@ -1,0 +1,12 @@
+{
+  "name": "typescript-lsp",
+  "displayName": "TypeScript/JavaScript Language Server",
+  "description": "TypeScript và JavaScript language server cho các dự án Node.js, React và web trong Google Antigravity.",
+  "version": "1.0.0",
+  "logo": "assets/logo.svg",
+  "suggestedPrompts": [
+    "Check TypeScript/JavaScript Language Server status and server diagnostics",
+    "Find references and definitions in .ts files",
+    "Run type checking and code analysis with typescript-language-server"
+  ]
+}

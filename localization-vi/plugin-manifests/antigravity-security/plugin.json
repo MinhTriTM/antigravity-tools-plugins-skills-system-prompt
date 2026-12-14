@@ -1,0 +1,12 @@
+{
+  "name": "antigravity-security",
+  "displayName": "Antigravity Security",
+  "description": "Quét lỗ hổng chuyên sâu trên chính mã nguồn của bạn, chạy hoàn toàn trong phiên Google Antigravity ở mức nỗ lực tùy chọn, với mọi phát hiện được phản biện trước khi báo cáo và điểm xác minh được tính bằng mã. Biến các phát hiện còn lại thành bản vá mục tiêu, mỗi bản vá được một hội đồng agent kiểm chứng để bạn chọn áp dụng. Xem README của plugin để biết các mức, định dạng báo cáo và mô hình tin cậy.",
+  "version": "0.12.0",
+  "logo": "assets/logo.svg",
+  "suggestedPrompts": [
+    "Run diagnostics and inspect Antigravity Security capabilities",
+    "Execute Antigravity Security standard workflow",
+    "Review configuration and settings for Antigravity Security"
+  ]
+}
