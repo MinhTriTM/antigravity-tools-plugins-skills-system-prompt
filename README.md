@@ -72,6 +72,13 @@ Script sẽ tự động đồng bộ `GEMINI.md`, `AGENTS.md`, toàn bộ 202 `
 - **`ai-video-director`** — Đạo diễn & sản xuất video bằng AI end-to-end (Veo 3, Sora, Kling, Runway Gen-4, Seedance, Wan 2.1, ComfyUI) kèm khóa nhất quán nhân vật & ghép thoại `free-tts`.
 - **`ffmpeg-video-automation`** — Tự động hóa hậu kỳ FFmpeg: Ken Burns, đốt phụ đề động ASS/SRT kiểu CapCut, cắt khoảng lặng, chuyển 16:9 ↔ 9:16, trộn nhạc nền.
 - **`threejs-blender-video`** — Làm video 3D bằng mã Three.js/WebGPU và tự động hóa render không đầu Blender Python (`bpy`).
+- **`short-form-video-factory`** (kèm `scripts/make_short.py`) — Nhà máy làm video ngắn dọc 9:16 (TikTok / Shorts / Reels) tự động cắt khung hình, đốt phụ đề vùng an toàn & trộn giọng đọc.
+- **`whisper-auto-subtitle-dubbing`** — Tự động tạo phụ đề chuẩn từng từ (`faster-whisper`), tách nhạc nền (`demucs`) và lồng tiếng AI khớp timecode.
+- **`code-to-screencast-demo`** — Làm video demo phần mềm, terminal & web app sắc nét bằng VHS (Charmbracelet), asciinema và Playwright recording.
+- **`ai-avatar-lipsync-studio`** — Video MC ảo / talking-head khớp khẩu hình từ ảnh tĩnh + giọng đọc (MuseTalk, LivePortrait, EchoMimic, SadTalker — tối ưu GPU 8GB VRAM).
+- **`slide-to-narrated-video`** (kèm `scripts/slides_to_video.py`) — Biến slide PPTX / PDF / Marp Markdown thành video bài giảng 1080p có thuyết minh tự động.
+- **`podcast-audiogram-video`** — Chuyển podcast/audio thành video sóng âm động (`showwaves`/`showfreqs`) kèm ảnh bìa và phụ đề.
+- **`comfyui-video-workflows`** — Tự động hóa ComfyUI API (Wan 2.1, HunyuanVideo, LTX-Video, AnimateDiff, Flux) để render ảnh & video hàng loạt bằng Python.
 - Kết hợp sẵn với các plugin video đã cài: **Remotion** (`remotion-best-practices`, `remotion-multimedia`), **HyperFrames**, **CapCut**, **TellScreen**.
 
 ### Công cụ & Bộ Agent Skills mở rộng (`agent-skills-collection/`)
