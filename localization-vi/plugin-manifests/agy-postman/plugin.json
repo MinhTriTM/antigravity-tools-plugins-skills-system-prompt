@@ -14,8 +14,8 @@
   },
   "logo": "assets/logo.svg",
   "suggestedPrompts": [
-    "打开 Postman Studio 接口调试面板",
-    "扫描当前对话里的 API 接口并放进 Postman 面板测试",
-    "帮我构造一个测试请求发到右侧 Postman 面板并做一次并发压测"
+    "Mở bảng kiểm thử API Postman Studio",
+    "Quét các API trong hội thoại hiện tại và đưa vào bảng Postman để kiểm thử",
+    "Tạo yêu cầu kiểm thử gửi tới bảng Postman bên phải và chạy đo tải đồng thời"
   ]
 }

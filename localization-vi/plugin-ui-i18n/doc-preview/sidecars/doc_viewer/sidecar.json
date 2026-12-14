@@ -1,0 +1,23 @@
+{
+  "command": "node",
+  "args": [
+    "main.mjs"
+  ],
+  "restart_policy": "always",
+  "display_name": "Xem trước tài liệu",
+  "description": "Preview PDF, Word (.docx/.doc), PowerPoint (.pptx/.ppt), and Excel (.xlsx/.xls) files directly inside Antigravity.",
+  "has_web_ui": true,
+  "agent_permissions": {
+    "allows_user_interactions": false
+  },
+  "ui_config": {
+    "display_name": "Xem trước tài liệu",
+    "views": [
+      {
+        "path": "/",
+        "entrypoint": "SIDECAR_UI_ENTRYPOINT_AUX_PANE",
+        "title": "Xem trước tài liệu"
+      }
+    ]
+  }
+}

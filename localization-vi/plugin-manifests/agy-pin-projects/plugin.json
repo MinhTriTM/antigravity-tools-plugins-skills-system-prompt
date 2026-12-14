@@ -14,8 +14,8 @@
   },
   "logo": "assets/logo.svg",
   "suggestedPrompts": [
-    "打开 Project Pinboard 置顶项目看板",
-    "把当前工作区项目置顶，并帮我配一个自定义图标",
-    "扫描本地项目目录图标并整理我的置顶项目列表"
+    "Mở bảng ghim dự án (Project Pinboard)",
+    "Ghim dự án hiện tại và gắn biểu tượng tùy chỉnh",
+    "Quét biểu tượng thư mục dự án cục bộ và sắp xếp danh sách dự án đã ghim"
   ]
 }

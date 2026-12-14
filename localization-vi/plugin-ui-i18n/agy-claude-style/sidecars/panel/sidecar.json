@@ -1,0 +1,26 @@
+{
+  "command": "node",
+  "args": [
+    "--max-old-space-size=192",
+    "main.mjs"
+  ],
+  "env": {
+    "NODE_USE_ENV_PROXY": "1",
+    "NO_PROXY": "localhost,127.0.0.1,::1,[::1]",
+    "no_proxy": "localhost,127.0.0.1,::1,[::1]"
+  },
+  "restart_policy": "always",
+  "display_name": "Claude Style",
+  "description": "Bảng điều khiển AGY Claude Style: tùy chỉnh giao diện, bảng quay lại Rewind, đồng hồ kép & Token HUD, chuyển ngôn ngữ và trạng thái CDP.",
+  "has_web_ui": true,
+  "ui_config": {
+    "display_name": "Claude Style",
+    "views": [
+      {
+        "path": "/",
+        "entrypoint": "SIDECAR_UI_ENTRYPOINT_AUX_PANE",
+        "title": "Claude Style"
+      }
+    ]
+  }
+}

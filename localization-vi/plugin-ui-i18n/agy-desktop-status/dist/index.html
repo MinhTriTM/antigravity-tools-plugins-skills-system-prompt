@@ -1,0 +1,1267 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>AGY Desktop Status</title>
+  <style>
+    :root {
+      color-scheme: light;
+      --agy-bg: var(--color-background-primary, var(--background, #f7f7f8));
+      --agy-card: var(--color-background-secondary, var(--card, #ffffff));
+      --agy-subtle: var(--color-background-tertiary, var(--muted, #eff0f1));
+      --agy-fg: var(--color-text-primary, var(--foreground, #1d1f21));
+      --agy-fg-muted: var(--color-text-secondary, var(--muted-foreground, #5d676f));
+      --agy-fg-faint: var(--color-text-tertiary, var(--placeholder, #9da5ab));
+      --agy-border: var(--color-border-primary, var(--border, rgba(0, 0, 0, 0.1)));
+      --agy-accent: #1677ff;
+      --agy-accent-soft: rgba(22, 119, 255, 0.12);
+      --agy-warn-bg: var(--color-background-warning, rgba(234, 179, 8, 0.12));
+      --agy-warn-border: var(--color-border-warning, rgba(202, 138, 4, 0.4));
+      --agy-warn-fg: var(--color-text-warning, #a16207);
+      --agy-ok-fg: var(--color-text-success, #16a34a);
+      --agy-ok-soft: rgba(22, 163, 74, 0.12);
+      --agy-font: var(--font-sans, var(--font-family, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif));
+    }
+    :root[data-theme="dark"] {
+      color-scheme: dark;
+      --agy-bg: var(--color-background-primary, var(--background, #111318));
+      --agy-card: var(--color-background-secondary, var(--card, #1a1e26));
+      --agy-subtle: var(--color-background-tertiary, var(--muted, #232833));
+      --agy-fg: var(--color-text-primary, var(--foreground, #e6e8ee));
+      --agy-fg-muted: var(--color-text-secondary, var(--muted-foreground, #9ca3af));
+      --agy-fg-faint: var(--color-text-tertiary, var(--placeholder, #6b7280));
+      --agy-border: var(--color-border-primary, var(--border, rgba(255, 255, 255, 0.12)));
+      --agy-accent: #3898ff;
+      --agy-accent-soft: rgba(56, 152, 255, 0.18);
+      --agy-warn-bg: var(--color-background-warning, rgba(234, 179, 8, 0.14));
+      --agy-warn-border: var(--color-border-warning, rgba(234, 179, 8, 0.45));
+      --agy-warn-fg: var(--color-text-warning, #facc15);
+      --agy-ok-fg: var(--color-text-success, #22c55e);
+      --agy-ok-soft: rgba(34, 197, 94, 0.16);
+    }
+    * {
+      box-sizing: border-box;
+    }
+    html, body {
+      margin: 0;
+      padding: 0;
+      background: var(--agy-bg);
+      color: var(--agy-fg);
+      font-family: var(--agy-font);
+      font-size: 13px;
+      line-height: 1.45;
+    }
+    .shell {
+      padding: 12px;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      max-width: 960px;
+      margin: 0 auto;
+    }
+    .toolbar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      padding-bottom: 8px;
+      border-bottom: 1px solid var(--agy-border);
+    }
+    .session-row {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      flex: 1 1 180px;
+      min-width: 0;
+    }
+    .dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 999px;
+      flex: 0 0 auto;
+      background: var(--agy-fg-faint);
+      transition: background 0.2s ease, box-shadow 0.2s ease;
+    }
+    .dot.live {
+      background: var(--agy-ok-fg);
+      box-shadow: 0 0 0 3px rgba(22, 163, 74, 0.16);
+    }
+    select, button {
+      font: inherit;
+      color: var(--agy-fg);
+      background: var(--agy-card);
+      border: 1px solid var(--agy-border);
+      border-radius: 6px;
+      padding: 4px 8px;
+      cursor: pointer;
+    }
+    .session-row select {
+      width: 100%;
+      min-width: 0;
+      text-overflow: ellipsis;
+    }
+    .refresh-select {
+      width: auto;
+      flex: 0 0 auto;
+      font-size: 12px;
+      font-variant-numeric: tabular-nums;
+    }
+    .refresh-select.active {
+      border-color: var(--agy-accent);
+    }
+    button:hover, select:hover {
+      background: var(--agy-subtle);
+    }
+    .controls {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      flex: 0 0 auto;
+    }
+    .meta-strip {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      font-size: 11px;
+      color: var(--agy-fg-muted);
+      min-height: 20px;
+    }
+    .meta-main {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      min-width: 0;
+      overflow: hidden;
+    }
+    .meta-text {
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+    .updated-tag {
+      font-size: 11px;
+      color: var(--agy-fg-faint);
+      font-variant-numeric: tabular-nums;
+      flex: 0 0 auto;
+    }
+    .pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      padding: 1px 7px;
+      border-radius: 999px;
+      background: var(--agy-card);
+      border: 1px solid var(--agy-border);
+      font-size: 11px;
+      flex: 0 0 auto;
+    }
+    .tabs {
+      display: grid;
+      grid-auto-flow: column;
+      grid-auto-columns: minmax(0, 1fr);
+      gap: 3px;
+      padding: 3px;
+      background: var(--agy-subtle);
+      border-radius: 8px;
+      border: 1px solid var(--agy-border);
+    }
+    .tab-btn {
+      border: none;
+      background: transparent;
+      color: var(--agy-fg-muted);
+      font-size: 12px;
+      font-weight: 500;
+      padding: 5px 8px;
+      border-radius: 6px;
+      transition: background 0.15s ease, color 0.15s ease, box-shadow 0.15s ease;
+    }
+    .tab-btn:hover {
+      background: transparent;
+      color: var(--agy-fg);
+    }
+    .tab-btn.active {
+      background: var(--agy-card);
+      color: var(--agy-fg);
+      box-shadow: 0 1px 2px rgba(0, 0, 0, 0.06);
+    }
+    .tab-panel {
+      display: none;
+      flex-direction: column;
+      gap: 10px;
+    }
+    .tab-panel.active {
+      display: flex;
+    }
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 8px;
+    }
+    @media (min-width: 680px) {
+      .grid {
+        grid-template-columns: repeat(4, minmax(0, 1fr));
+      }
+    }
+    .card {
+      background: var(--agy-card);
+      border: 1px solid var(--agy-border);
+      border-radius: 8px;
+      padding: 10px;
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+      min-width: 0;
+      transition: border-color 0.15s ease, transform 0.15s ease;
+    }
+    .card:hover {
+      border-color: var(--agy-accent);
+    }
+    .card.warn {
+      background: var(--agy-warn-bg);
+      border-color: var(--agy-warn-border);
+    }
+    .card.live {
+      border-color: var(--agy-accent);
+      box-shadow: 0 0 0 1px var(--agy-accent-soft) inset;
+    }
+    .live-pulse {
+      display: inline-block;
+      width: 6px;
+      height: 6px;
+      border-radius: 999px;
+      margin-right: 5px;
+      background: var(--agy-accent);
+      animation: agy-pulse 1.1s ease-in-out infinite;
+    }
+    @keyframes agy-pulse {
+      0%, 100% {
+        opacity: 0.35;
+        transform: scale(0.85);
+      }
+      50% {
+        opacity: 1;
+        transform: scale(1.15);
+      }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      .live-pulse,
+      .state-dot {
+        animation: none;
+        opacity: 1;
+      }
+    }
+    .pill.live {
+      border-color: var(--agy-accent);
+      color: var(--agy-accent);
+    }
+    /* Session state chip: the colour is the summary, the tooltip carries the
+       reason. Waiting is amber, not red — it is not a failure. */
+    .state-chip {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      padding: 1px 8px;
+      border-radius: 999px;
+      border: 1px solid var(--agy-border);
+      background: var(--agy-card);
+      font-size: 11px;
+      flex: 0 0 auto;
+      white-space: nowrap;
+    }
+    .state-dot {
+      width: 6px;
+      height: 6px;
+      border-radius: 999px;
+      background: var(--agy-fg-faint);
+      flex: 0 0 auto;
+    }
+    .state-chip.is-idle .state-dot { background: var(--agy-ok-fg); }
+    .state-chip.is-running {
+      color: var(--agy-accent);
+      border-color: var(--agy-accent);
+    }
+    .state-chip.is-running .state-dot {
+      background: var(--agy-accent);
+      animation: agy-pulse 1.1s ease-in-out infinite;
+    }
+    .state-chip.is-waiting {
+      color: var(--agy-warn-fg);
+      border-color: var(--agy-warn-border);
+      background: var(--agy-warn-bg);
+    }
+    .state-chip.is-waiting .state-dot {
+      background: var(--agy-warn-fg);
+      animation: agy-pulse 1.5s ease-in-out infinite;
+    }
+    .state-chip.is-error {
+      color: #dc2626;
+      border-color: rgba(220, 38, 38, 0.45);
+      background: rgba(220, 38, 38, 0.1);
+    }
+    .state-chip.is-error .state-dot {
+      background: #dc2626;
+      animation: agy-pulse 1s ease-in-out infinite;
+    }
+    .state-chip.is-switching {
+      color: var(--agy-fg-muted);
+      border-style: dashed;
+    }
+    .state-chip.is-switching .state-dot {
+      background: var(--agy-accent);
+      animation: agy-pulse 1.1s ease-in-out infinite;
+    }
+    :root[data-theme="dark"] .state-chip.is-error {
+      color: #f87171;
+      border-color: rgba(248, 113, 113, 0.5);
+      background: rgba(248, 113, 113, 0.12);
+    }
+    :root[data-theme="dark"] .state-chip.is-error .state-dot { background: #f87171; }
+    .state-note {
+      font-size: 11px;
+      line-height: 1.5;
+      color: var(--agy-fg-muted);
+      padding: 0 2px;
+    }
+    .state-note[hidden] { display: none; }
+    .state-note.is-waiting { color: var(--agy-warn-fg); }
+    .state-note.is-error { color: #dc2626; }
+    :root[data-theme="dark"] .state-note.is-error { color: #f87171; }
+    /* A missing source must not look like a real zero. */
+    .sources-note {
+      font-size: 11px;
+      line-height: 1.5;
+      color: var(--agy-warn-fg);
+      background: var(--agy-warn-bg);
+      border: 1px solid var(--agy-warn-border);
+      border-radius: 6px;
+      padding: 4px 8px;
+    }
+    .sources-note[hidden] { display: none; }
+    /* Module switches from config.json: hidden sections stay out of layout. */
+    /* Switching/failure chips are about the chosen conversation, not the
+       session capsule, so they stay visible when that module is off. */
+    .hide-session .state-chip:not(.is-offline):not(.is-switching),
+    .hide-session #state-note { display: none !important; }
+    .hide-quota #quota-section,
+    .hide-quota #quota-empty,
+    .hide-quota .tab-btn[data-tab="quota"],
+    .hide-quota #panel-quota { display: none !important; }
+    .hide-history #history-section { display: none !important; }
+    .hide-models #models-section { display: none !important; }
+    .hide-context #context-section { display: none !important; }
+    .hide-notch .notch-settings-group { display: none !important; }
+    .setting-list {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+    .setting-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      min-height: 34px;
+      padding: 6px 8px;
+      border-radius: 6px;
+      background: var(--agy-subtle);
+    }
+    .setting-label {
+      font-size: 12px;
+      font-weight: 500;
+      color: var(--agy-fg);
+      min-width: 0;
+    }
+    .setting-row select {
+      flex: 0 0 auto;
+      max-width: 170px;
+      font-size: 12px;
+    }
+    .setting-input-wrap {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      flex: 0 0 auto;
+    }
+    .setting-unit {
+      font-size: 11px;
+      color: var(--agy-fg-muted);
+      min-width: 28px;
+    }
+    .setting-num {
+      width: 68px;
+      flex: 0 0 auto;
+      font: inherit;
+      font-size: 12px;
+      font-variant-numeric: tabular-nums;
+      text-align: right;
+      color: var(--agy-fg);
+      background: var(--agy-card);
+      border: 1px solid var(--agy-border);
+      border-radius: 6px;
+      padding: 4px 8px;
+    }
+    .setting-chips {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+    }
+    .setting-chip {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      padding: 4px 8px;
+      border-radius: 6px;
+      background: var(--agy-subtle);
+      font-size: 11px;
+      color: var(--agy-fg);
+      cursor: pointer;
+      user-select: none;
+    }
+    .setting-chip input {
+      accent-color: var(--agy-accent);
+      margin: 0;
+    }
+    .setting-toggle {
+      width: 16px;
+      height: 16px;
+      accent-color: var(--agy-accent);
+      cursor: pointer;
+      flex: 0 0 auto;
+    }
+    .setting-status {
+      font-size: 11px;
+      color: var(--agy-ok-fg);
+      min-height: 16px;
+    }
+    .card-label {
+      font-size: 11px;
+      color: var(--agy-fg-muted);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 4px;
+    }
+    .card-value {
+      font-size: 19px;
+      font-weight: 600;
+      font-variant-numeric: tabular-nums;
+      letter-spacing: -0.01em;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+    .card.warn .card-value {
+      color: var(--agy-warn-fg);
+    }
+    .card-sub {
+      font-size: 11px;
+      color: var(--agy-fg-muted);
+      font-variant-numeric: tabular-nums;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+    .bar-track {
+      height: 5px;
+      border-radius: 999px;
+      background: var(--agy-subtle);
+      overflow: hidden;
+      margin-top: 2px;
+    }
+    .bar-fill {
+      height: 100%;
+      border-radius: 999px;
+      background: var(--agy-accent);
+      width: 0%;
+      transition: width 0.25s ease;
+    }
+    .bar-fill.high {
+      background: var(--agy-warn-fg);
+    }
+    .section {
+      background: var(--agy-card);
+      border: 1px solid var(--agy-border);
+      border-radius: 8px;
+      padding: 10px;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+    .quota-list {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      font-size: 11px;
+      font-variant-numeric: tabular-nums;
+    }
+    .quota-group {
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+    }
+    .quota-group-title {
+      font-size: 11px;
+      font-weight: 600;
+      color: var(--agy-fg-muted);
+    }
+    .quota-windows {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 6px;
+    }
+    .quota-cell {
+      background: var(--agy-subtle);
+      border-radius: 6px;
+      padding: 5px 8px;
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: baseline;
+      gap: 2px 6px;
+      min-width: 0;
+    }
+    .quota-label {
+      color: var(--agy-fg-muted);
+      white-space: nowrap;
+    }
+    .quota-time {
+      color: var(--agy-fg);
+      font-weight: 500;
+      font-variant-numeric: tabular-nums;
+      white-space: nowrap;
+      margin-left: auto;
+    }
+    .section-title {
+      font-size: 11px;
+      font-weight: 600;
+      color: var(--agy-fg-muted);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 6px;
+    }
+    .spark-detail {
+      font-size: 11px;
+      font-weight: 500;
+      color: var(--agy-fg);
+      background: var(--agy-subtle);
+      border: 1px solid var(--agy-border);
+      border-radius: 6px;
+      padding: 5px 8px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      font-variant-numeric: tabular-nums;
+      min-height: 28px;
+    }
+    .spark-detail .tag {
+      font-weight: 600;
+      color: var(--agy-accent);
+    }
+    .spark-detail .tag.warn {
+      color: var(--agy-warn-fg);
+    }
+    .spark {
+      display: flex;
+      align-items: flex-end;
+      gap: 5px;
+      height: 54px;
+      padding: 8px 2px 2px;
+      border-bottom: 1px dashed var(--agy-border);
+    }
+    .spark-col {
+      flex: 1 1 0;
+      min-width: 8px;
+      max-width: 34px;
+      height: 100%;
+      display: flex;
+      align-items: flex-end;
+      justify-content: center;
+      cursor: pointer;
+      padding: 0 1px;
+      border-radius: 4px;
+      transition: background 0.12s ease;
+    }
+    .spark-col:hover,
+    .spark-col.active {
+      background: var(--agy-accent-soft);
+    }
+    .spark-bar {
+      width: 100%;
+      max-width: 14px;
+      border-radius: 3px 3px 1px 1px;
+      background: var(--agy-accent);
+      opacity: 0.78;
+      transition: height 0.2s ease, opacity 0.12s ease, transform 0.12s ease;
+    }
+    .spark-col:hover .spark-bar,
+    .spark-col.active .spark-bar {
+      opacity: 1;
+      transform: scaleY(1.03);
+    }
+    .spark-bar.warn {
+      background: var(--agy-warn-fg);
+    }
+    .history-list {
+      display: flex;
+      flex-direction: column;
+      gap: 3px;
+      font-size: 11px;
+      font-variant-numeric: tabular-nums;
+    }
+    .history-row {
+      display: grid;
+      grid-template-columns: 38px 1fr auto auto;
+      gap: 8px;
+      align-items: center;
+      padding: 4px 6px;
+      border-radius: 5px;
+      cursor: pointer;
+      border: 1px solid transparent;
+      transition: background 0.12s ease, border-color 0.12s ease;
+    }
+    .history-row:nth-child(odd) {
+      background: var(--agy-subtle);
+    }
+    .history-row:hover,
+    .history-row.active {
+      background: var(--agy-accent-soft);
+      border-color: var(--agy-accent);
+    }
+    .speed-badge {
+      font-weight: 600;
+    }
+    .speed-badge.warn {
+      color: var(--agy-warn-fg);
+    }
+    .muted {
+      color: var(--agy-fg-muted);
+      overflow: hidden;
+      text-overflow: ellipsis;
+      white-space: nowrap;
+    }
+    .stats-note { color: var(--agy-fg-muted); font-size: 11px; line-height: 1.5; overflow-wrap: anywhere; }
+    .usage-hero {
+      display: flex;
+      align-items: baseline;
+      justify-content: space-between;
+      gap: 8px;
+    }
+    .usage-hero-total {
+      font-size: 22px;
+      font-weight: 600;
+      line-height: 1.15;
+      letter-spacing: -0.02em;
+      font-variant-numeric: tabular-nums;
+    }
+    .usage-hero-total small { font-size: 11px; font-weight: 400; color: var(--agy-fg-muted); }
+    .usage-hit-pill {
+      font-size: 11px;
+      font-weight: 500;
+      padding: 2px 8px;
+      border-radius: 999px;
+      background: var(--agy-subtle);
+      color: var(--agy-fg-muted);
+      font-variant-numeric: tabular-nums;
+      white-space: nowrap;
+      flex: 0 0 auto;
+    }
+    .usage-hit-pill.good {
+      background: var(--agy-ok-soft);
+      color: var(--agy-ok-fg);
+    }
+    .usage-bar {
+      display: flex;
+      gap: 1.5px;
+      height: 6px;
+      border-radius: 999px;
+      overflow: hidden;
+      background: var(--agy-subtle);
+    }
+    .usage-seg {
+      height: 100%;
+      min-width: 2px;
+      border-radius: 999px;
+    }
+    .seg-cache { background: var(--agy-accent); }
+    .seg-input { background: var(--agy-fg-faint); }
+    .seg-out { background: var(--agy-ok-fg); }
+    .usage-cells {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 6px;
+    }
+    .usage-cell {
+      background: var(--agy-subtle);
+      border-radius: 6px;
+      padding: 6px 8px;
+      display: flex;
+      flex-direction: column;
+      gap: 2px;
+      min-width: 0;
+    }
+    .usage-cell-label {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      font-size: 10px;
+      color: var(--agy-fg-muted);
+      white-space: nowrap;
+    }
+    .usage-dot {
+      width: 6px;
+      height: 6px;
+      border-radius: 999px;
+      flex: 0 0 auto;
+    }
+    .usage-cell-val {
+      font-size: 13px;
+      font-weight: 600;
+      font-variant-numeric: tabular-nums;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+    .usage-latest {
+      display: flex;
+      align-items: baseline;
+      justify-content: space-between;
+      gap: 8px;
+      padding-top: 7px;
+      border-top: 1px solid var(--agy-border);
+      font-size: 11px;
+      font-variant-numeric: tabular-nums;
+    }
+    .usage-latest-val {
+      text-align: right;
+      min-width: 0;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      white-space: nowrap;
+    }
+    .model-list {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+    .model-card {
+      background: var(--agy-subtle);
+      border: 1px solid var(--agy-border);
+      border-radius: 7px;
+      padding: 8px 10px;
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+      min-width: 0;
+    }
+    .model-head {
+      display: flex;
+      align-items: baseline;
+      justify-content: space-between;
+      gap: 8px;
+    }
+    .model-name {
+      font-size: 12px;
+      font-weight: 600;
+      min-width: 0;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      white-space: nowrap;
+    }
+    .model-meta {
+      font-size: 11px;
+      color: var(--agy-fg-muted);
+      font-variant-numeric: tabular-nums;
+      white-space: nowrap;
+      flex: 0 0 auto;
+    }
+    .model-metrics {
+      display: flex;
+      align-items: baseline;
+      justify-content: space-between;
+      gap: 8px;
+      font-variant-numeric: tabular-nums;
+    }
+    .model-total {
+      font-size: 16px;
+      font-weight: 600;
+      line-height: 1.2;
+    }
+    .model-total small { font-size: 11px; font-weight: 400; color: var(--agy-fg-muted); }
+    .model-tags {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 11px;
+      flex: 0 0 auto;
+    }
+    .model-speed { font-weight: 600; color: var(--agy-fg); }
+    .model-speed.warn { color: var(--agy-warn-fg); }
+    .model-hit { color: var(--agy-fg-muted); }
+    .model-share-track {
+      height: 3px;
+      border-radius: 999px;
+      background: var(--agy-card);
+      overflow: hidden;
+    }
+    .model-share-fill {
+      height: 100%;
+      border-radius: 999px;
+      background: var(--agy-accent);
+      opacity: 0.75;
+    }
+    .model-kv {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 6px;
+      padding-top: 5px;
+      border-top: 1px solid var(--agy-border);
+      font-size: 11px;
+      font-variant-numeric: tabular-nums;
+    }
+    .model-kv-item {
+      display: flex;
+      align-items: baseline;
+      gap: 4px;
+      min-width: 0;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+    .model-kv-item strong { font-weight: 600; }
+    .context-chart { width: 100%; height: auto; display: block; color: var(--agy-accent); overflow: visible; }
+    .context-chart text { font-size: 10px; fill: var(--agy-fg-muted); font-variant-numeric: tabular-nums; }
+    .context-chart .ctx-grid { stroke: var(--agy-border); stroke-width: 1; vector-effect: non-scaling-stroke; }
+    .context-chart .ctx-line { fill: none; stroke: currentColor; stroke-width: 1.75; stroke-linecap: round; stroke-linejoin: round; vector-effect: non-scaling-stroke; }
+    .context-chart .ctx-compaction { stroke: var(--agy-warn-fg); stroke-width: 1.25; stroke-dasharray: 3 3; vector-effect: non-scaling-stroke; }
+    .context-chart .ctx-dot { fill: var(--agy-card); stroke: currentColor; stroke-width: 1.5; vector-effect: non-scaling-stroke; transition: r 0.1s ease; }
+    .context-chart .ctx-dot.active { fill: currentColor; }
+    .context-chart .ctx-guide { stroke: var(--agy-accent); stroke-opacity: 0.35; stroke-width: 1; vector-effect: non-scaling-stroke; opacity: 0; }
+    .context-chart .ctx-guide.active { opacity: 1; }
+    .context-chart .ctx-hit { fill: transparent; cursor: pointer; }
+    .context-records { font-size: 11px; line-height: 1.75; overflow-wrap: anywhere; margin-top: 6px; }
+    .section details summary { cursor: pointer; font-size: 11px; color: var(--agy-fg-muted); user-select: none; }
+    .section details summary:hover { color: var(--agy-fg); }
+    .section details summary:focus-visible { outline: 2px solid var(--agy-accent); outline-offset: 2px; }
+    .section details[open] .history-list { margin-top: 6px; }
+    @media (max-width: 260px) { .usage-cells, .model-kv { grid-template-columns: 1fr; } }
+    .empty {
+      padding: 18px 12px;
+      text-align: center;
+      color: var(--agy-fg-muted);
+      font-size: 12px;
+    }
+  </style>
+</head>
+<body>
+  <div class="shell">
+    <div class="toolbar">
+      <div class="session-row">
+        <span id="live-dot" class="dot" title="Trạng thái Hook"></span>
+        <select id="session-select" aria-label="Select conversation">
+          <option value="auto">Tự động theo dõi phiên đang hoạt động</option>
+        </select>
+      </div>
+      <div class="controls">
+        <select id="refresh-select" class="refresh-select active" aria-label="Chu kỳ tự động làm mới" title="Chu kỳ tự động làm mới">
+          <option value="3" selected>3s</option>
+          <option value="5">5s</option>
+          <option value="10">10s</option>
+          <option value="0">Tạm dừng</option>
+        </select>
+      </div>
+    </div>
+
+    <div id="meta-strip" class="meta-strip"></div>
+    <div id="state-note" class="state-note" hidden></div>
+    <div id="sources-note" class="sources-note" hidden></div>
+
+    <div id="cards" class="grid"></div>
+
+    <div id="tab-bar" class="tabs" role="tablist">
+      <button type="button" class="tab-btn active" data-tab="trends" role="tab" aria-selected="true">Xu hướng</button>
+      <button type="button" class="tab-btn" data-tab="usage" role="tab" aria-selected="false">Mức dùng</button>
+      <button type="button" class="tab-btn" data-tab="quota" role="tab" aria-selected="false">Hạn mức</button>
+      <button type="button" class="tab-btn" data-tab="settings" role="tab" aria-selected="false">Cài đặt</button>
+    </div>
+
+    <div id="panel-trends" class="tab-panel active" data-panel="trends">
+      <div id="history-section" class="section" style="display:none">
+        <div class="section-title">
+          <span>Xu hướng tốc độ xuất</span>
+          <span id="history-count" class="muted"></span>
+        </div>
+        <div id="spark-detail" class="spark-detail"></div>
+        <div id="spark" class="spark"></div>
+        <details>
+          <summary>Chi tiết gần đây</summary>
+          <div id="history-list" class="history-list"></div>
+        </details>
+      </div>
+
+      <div id="context-section" class="section" style="display:none"></div>
+    </div>
+
+    <div id="panel-usage" class="tab-panel" data-panel="usage">
+      <div id="usage-section" class="section" style="display:none"></div>
+      <div id="models-section" class="section" style="display:none"></div>
+    </div>
+
+    <div id="panel-quota" class="tab-panel" data-panel="quota">
+      <div id="quota-section" class="section" style="display:none">
+        <div class="section-title">
+          <span>Thời gian đặt lại hạn mức</span>
+          <span id="quota-note" class="muted"></span>
+        </div>
+        <div id="quota-list" class="quota-list"></div>
+      </div>
+      <div id="quota-empty" class="section empty" style="display:none">Chưa có dữ liệu đặt lại hạn mức, sẽ tự động đồng bộ sau khi chạy agy CLI một lần.</div>
+    </div>
+
+    <div id="panel-settings" class="tab-panel" data-panel="settings">
+      <div class="section">
+        <div class="section-title">
+          <span>Bảng điều khiển & Mô-đun</span>
+          <span id="settings-save-status" class="setting-status"></span>
+        </div>
+        <div class="setting-list">
+          <div class="setting-row" title="Chế độ chi tiết hiển thị nguyên nhân khựng và mô tả nguồn dữ liệu ngay tại chỗ">
+            <span class="setting-label">Mật độ bố cục</span>
+            <select id="cfg-layout" aria-label="Mật độ bố cục">
+              <option value="compact">Gọn</option>
+              <option value="detailed">Chi tiết</option>
+            </select>
+          </div>
+          <div class="setting-row" title="Nhịp thăm dò mặc định khi chưa khóa thủ công ở thanh trên">
+            <span class="setting-label">Chu kỳ làm mới mặc định</span>
+            <select id="cfg-poll-sec" aria-label="Chu kỳ làm mới mặc định">
+              <option value="0">Tự thích ứng</option>
+              <option value="3">3s</option>
+              <option value="5">5s</option>
+              <option value="10">10s</option>
+            </select>
+          </div>
+          <div class="setting-chips">
+            <label class="setting-chip"><input id="cfg-mod-session" type="checkbox" checked />Huy hiệu trạng thái</label>
+            <label class="setting-chip"><input id="cfg-mod-history" type="checkbox" checked />Xu hướng tốc độ</label>
+            <label class="setting-chip"><input id="cfg-mod-context" type="checkbox" checked />Biểu đồ ngữ cảnh</label>
+            <label class="setting-chip"><input id="cfg-mod-models" type="checkbox" checked />Mức dùng mô hình</label>
+            <label class="setting-chip"><input id="cfg-mod-quota" type="checkbox" checked />Đặt lại hạn mức</label>
+          </div>
+        </div>
+      </div>
+
+      <div class="section">
+        <div class="section-title">
+          <span>Ngưỡng hiệu năng & cảnh báo</span>
+        </div>
+        <div class="setting-list">
+          <div class="setting-row" title="Cảnh báo màu vàng khi tốc độ xuất thấp hơn giá trị này">
+            <span class="setting-label">Cảnh báo tốc độ thấp</span>
+            <span class="setting-input-wrap">
+              <input id="cfg-low-speed" type="number" class="setting-num" min="1" max="10000" step="1" value="50" />
+              <span class="setting-unit">tok/s</span>
+            </span>
+          </div>
+          <div class="setting-row" title="Đánh dấu đang chờ nếu quá thời gian này sau khi gửi yêu cầu mà chưa ra chữ">
+            <span class="setting-label">Chờ token đầu quá hạn</span>
+            <span class="setting-input-wrap">
+              <input id="cfg-wait-sec" type="number" class="setting-num" min="1" max="3600" step="1" value="20" />
+              <span class="setting-unit">s</span>
+            </span>
+          </div>
+          <div class="setting-row" title="Đánh dấu bị khựng nếu luồng xuất bị gián đoạn quá thời gian này">
+            <span class="setting-label">Quá hạn khựng đầu ra</span>
+            <span class="setting-input-wrap">
+              <input id="cfg-stall-sec" type="number" class="setting-num" min="1" max="3600" step="1" value="25" />
+              <span class="setting-unit">s</span>
+            </span>
+          </div>
+          <div class="setting-row" title="Khoảng thời gian không tính là khựng trong lúc chạy lệnh/kiểm thử">
+            <span class="setting-label">Thời gian ân hạn chạy công cụ</span>
+            <span class="setting-input-wrap">
+              <input id="cfg-tool-grace" type="number" class="setting-num" min="1" max="3600" step="1" value="120" />
+              <span class="setting-unit">s</span>
+            </span>
+          </div>
+        </div>
+      </div>
+
+      <div class="section notch-settings-group">
+        <div class="section-title">
+          <span>Thanh trạng thái Notch macOS</span>
+        </div>
+        <div class="setting-list">
+          <label class="setting-row" title="Hiển thị trạng thái tác vụ thời gian thực tại vùng Notch trên đỉnh màn hình">
+            <span class="setting-label">Hiển thị thanh trạng thái Notch</span>
+            <input id="notch-enabled" type="checkbox" class="setting-toggle" checked />
+          </label>
+          <label class="setting-row" title="Thu gọn vào vùng Notch khi không có tác vụ hoạt động, tự mở khi di chuột">
+            <span class="setting-label">Ẩn vào Notch khi rảnh</span>
+            <input id="notch-hide-idle" type="checkbox" class="setting-toggle" />
+          </label>
+          <div class="setting-row" title="Chọn màn hình hiển thị thanh trạng thái Notch khi gắn màn hình ngoài">
+            <span class="setting-label">Hiển thị đa màn hình</span>
+            <select id="notch-screen-mode" aria-label="Hiển thị đa màn hình">
+              <option value="notchOrMain">Ưu tiên màn hình có Notch</option>
+              <option value="followActive">Theo màn hình đang hoạt động</option>
+              <option value="allScreens">Hiển thị trên mọi màn hình</option>
+            </select>
+          </div>
+          <div class="setting-row" title="Chiến lược né tránh khi trùng vị trí với công cụ Notch khác">
+            <span class="setting-label">Khi Notch bị chiếm dụng</span>
+            <select id="notch-avoidance-mode" aria-label="Khi Notch bị chiếm dụng">
+              <option value="autoStackBelow">Tự động né xuống dưới</option>
+              <option value="forceNotch">Ép sát vào Notch</option>
+              <option value="topRight">Nổi ở góc trên bên phải</option>
+            </select>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div id="empty-box" class="section empty" style="display:none"></div>
+  </div>
+  <script>"use strict";(()=>{var lt="agy_status_refresh_sec",bt="agy_status_active_tab",rt=new Set([0,3,5,10]),yt=new Set(["trends","usage","quota","settings"]),Gt=15e3,_t=45,jt=1e3,He=8e3,O=document.getElementById("session-select"),$=document.getElementById("refresh-select"),ut=document.getElementById("live-dot"),se=document.getElementById("meta-strip"),tt=document.getElementById("cards"),ce=document.getElementById("tab-bar"),Le=Array.from(document.querySelectorAll(".tab-panel")),mt=document.getElementById("quota-section"),ft=document.getElementById("quota-empty"),W=document.getElementById("quota-note"),pt=document.getElementById("quota-list"),Ie=document.getElementById("history-section"),Tt=document.getElementById("history-count"),xt=document.getElementById("spark-detail"),$e=document.getElementById("spark"),Se=document.getElementById("history-list"),C=document.getElementById("empty-box"),nt=document.getElementById("usage-section"),H=document.getElementById("context-section"),ot=document.getElementById("models-section"),Ae=document.getElementById("cfg-layout"),ee=document.getElementById("cfg-poll-sec"),Pe=document.getElementById("cfg-mod-session"),qe=document.getElementById("cfg-mod-history"),De=document.getElementById("cfg-mod-context"),Be=document.getElementById("cfg-mod-models"),Ne=document.getElementById("cfg-mod-quota"),de=document.getElementById("cfg-low-speed"),ue=document.getElementById("cfg-wait-sec"),me=document.getElementById("cfg-stall-sec"),fe=document.getElementById("cfg-tool-grace"),Fe=document.getElementById("notch-enabled"),Ue=document.getElementById("notch-hide-idle"),Re=document.getElementById("notch-screen-mode"),We=document.getElementById("notch-avoidance-mode"),Z=document.getElementById("settings-save-status"),pe=!1,Je=0,ze=Promise.resolve(),L="auto",Ge="",Ce=!1,b=Vt(),N=Qt(),Xe=0,ke=null,Me=null,j=null,ge=[],ct=[],Ot="",ne=null,E=null,Ze=null,_e=0,G=0,he=0,Q=0,te=null;function Qt(){try{let e=localStorage.getItem(bt);if(e&&yt.has(e))return e}catch{}return"trends"}function oe(e){N=yt.has(e)?e:"trends";try{localStorage.setItem(bt,N)}catch{}ce.querySelectorAll(".tab-btn").forEach(t=>{let n=t.dataset.tab===N;t.classList.toggle("active",n),t.setAttribute("aria-selected",n?"true":"false")}),Le.forEach(t=>{t.classList.toggle("active",t.dataset.panel===N)})}function Vt(){try{let e=window.localStorage?.getItem(lt);if(e!==null&&/^\d+$/.test(e.trim())){let t=Number.parseInt(e.trim(),10);if(t===0||t>=1&&t<=60)return rt.add(t),t}}catch{}return 3}function Yt(e){try{window.localStorage?.setItem(lt,String(e))}catch{}}if(b>0&&!Array.from($.options).some(e=>Number(e.value)===b)){let e=document.createElement("option");e.value=String(b),e.textContent=`${b}s`,$.insertBefore(e,$.lastElementChild)}$.value=String(b);$.classList.toggle("active",b>0);$.title="Tự thích ứng: làm mới theo chu kỳ đã chọn khi hoạt động, giảm xuống 15s khi rảnh, tạm dừng khi ẩn bảng";function x(e){if(e==null||e<0)return"--";if(e>=1e4)return`${Math.round(e/1e3).toLocaleString("en-US")}K`;if(e>=1e3){let t=Math.round(e/1e3*10)/10;return t>=10?`${Math.round(t).toLocaleString("en-US")}K`:`${t.toFixed(1)}K`}return e.toLocaleString("en-US")}function S(e){return e==null||e<0?"--":`${e.toLocaleString("en-US")} tok`}function _(e){if(e==null||!Number.isFinite(e)||e<0)return"--";if(e<59.95)return`${e.toFixed(1)}s`;let t=Math.round(e),n=Math.floor(t/60),i=t%60;return n<60?`${n}m ${i}s`:`${Math.floor(n/60)}h ${n%60}m`}function c(e){return e.replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;").replace(/"/g,"&quot;")}var Kt=["CN","T2","T3","T4","T5","T6","T7"],Jt={gemini:"Gemini",argon:"Argon",claude:"Claude"},zt={"5h":"5 giờ",weekly:"Tuần",other:"Hạn mức"},gt={"5h":0,weekly:1,other:2};function st(e){return`${String(e.getHours()).padStart(2,"0")}:${String(e.getMinutes()).padStart(2,"0")}`}function Xt(e=0){let t=new Date;return new Date(t.getFullYear(),t.getMonth(),t.getDate()+e).getTime()}function Zt(e){if(e==null)return"--";let t=new Date(e*1e3);if(Number.isNaN(t.getTime()))return"--";let n=st(t),i=new Date(t.getFullYear(),t.getMonth(),t.getDate()).getTime(),s=Math.round((i-Xt())/864e5);return s===0?`Hôm nay ${n}`:s===1?`Ngày mai ${n}`:`${Kt[t.getDay()]} ${t.getMonth()+1}/${t.getDate()} ${n}`}function en(e){if(e==null||e<0)return"";if(e<60)return"Sắp đặt lại";let t=Math.floor(e/86400),n=Math.floor(e%86400/3600),i=Math.floor(e%3600/60);return t>0?`${t} ngày ${n} giờ`:n>0?`${n} giờ ${i} phút`:`${i} phút`}function tn(e){return e===void 0?"":e<60?"Vừa xong":e<3600?`${Math.floor(e/60)} phút trước`:e<86400?`${Math.floor(e/3600)} giờ trước`:`${Math.floor(e/86400)} ngày trước`}function nn(e){if(!e)return"";let t=new Date(e);return Number.isNaN(t.getTime())?"":t.toDateString()===new Date().toDateString()?st(t):`${t.getMonth()+1}/${t.getDate()} ${st(t)}`}function ht(e){let t=(e?.windows||[]).filter(o=>o&&typeof o=="object");if(!e||t.length===0){mt.style.display="none",ft.style.display="block",pt.innerHTML="";return}mt.style.display="flex",ft.style.display="none";let n=tn(e.observedAgeSec),i=nn(e.observedAt),s=t.filter(o=>o.resetAtEpoch!==null&&o.resetAtEpoch!==void 0),l=s.filter(o=>!!o.approx).length,u=s.filter(o=>!o.approx&&typeof o.resetInSec=="number"&&o.resetInSec<0).length;l>0?(W.textContent=`${i||n} \xB7 ${l===s.length?"Đã ước tính":"Ước tính một phần"}`,W.title=`Lần lấy hạn mức gần nhất là ${i||n} (${n}); các khung có \u2248 đã được ước tính theo chu kỳ tới lần kế tiếp, phần còn lại là thời gian ghi nhận gốc`):u>0?(W.textContent=`${i||n} \xB7 Đã qua một phần`,W.title=`Lần lấy hạn mức gần nhất là ${i||n} (${n}); thời gian đặt lại của một số khung đã qua và chưa rõ chu kỳ, đang chờ agy CLI làm mới`):e.stale?(W.textContent=`${i||n} \xB7 Bản chụp cũ`,W.title=`Lần lấy hạn mức gần nhất là ${i||n} (${n}), bản chụp đã quá 6 giờ; thời gian đặt lại hiện tại chưa tới hạn, vẫn dùng giá trị ghi nhận gốc`):(W.textContent=`Cập nhật ${i||n}`,W.title="Hạn mức lấy từ dữ liệu thanh trạng thái lần hiển thị agy CLI gần nhất");let r=new Map;for(let o of t){let d=r.get(o.pool)||[];d.push(o),r.set(o.pool,d)}pt.innerHTML=Array.from(r.entries()).map(([o,d])=>{let m=Jt[o]||o,k=[...d].sort((f,M)=>(gt[f.window]??99)-(gt[M.window]??99)).map(f=>{let M=zt[f.window]||f.window,v=f.resetAtEpoch!==null&&f.resetAtEpoch!==void 0,A=v&&f.approx?"\u2248 ":"",P=v&&!f.approx&&typeof f.resetInSec=="number"&&f.resetInSec<0,q=v&&!P?en(f.resetInSec):"",T=v?Zt(f.resetAtEpoch):"Chưa rõ",Y=P?`${T} (đã qua)`:A+T,F=v?new Date(f.resetAtEpoch*1e3).toLocaleString():"--",D=f.approx?f.window==="5h"?"Ước tính theo chu kỳ 5h":f.window==="weekly"?"Ước tính theo chu kỳ 7 ngày":"Ước tính theo chu kỳ":"",U=[`${m} ${M}`,v?`Đặt lại lúc ${F}`:"Chưa rõ thời gian đặt lại",P?"Đã qua thời gian đặt lại (chưa rõ chu kỳ, không thể ước tính)":v&&q?`Còn ${q} nữa đặt lại`:"",D,n?`Thu thập lúc ${n}`:""].filter(Boolean).join(" \xB7 ");return`
+            <div class="quota-cell" title="${c(U)}">
+              <span class="quota-label">${c(M)}</span>
+              <span class="quota-time">${c(Y)}</span>
+            </div>
+          `}).join("");return`
+        <div class="quota-group">
+          <div class="quota-group-title">${c(m)}</div>
+          <div class="quota-windows">${k}</div>
+        </div>
+      `}).join("")}function on(e=[]){let t=L,n=['<option value="auto">Tự động theo dõi phiên đang hoạt động</option>'],i=!1;for(let l of e){let u=[l.shortId];l.workspace&&u.push(l.workspace),l.modelName&&u.push(l.modelName),l.isActive&&u.push("Đang hoạt động");let r=u.join(" \xB7 ");l.conversationId===t&&(i=!0,Ge=r),n.push(`<option value="${c(l.conversationId)}">${c(r)}</option>`)}if(t!=="auto"&&!i){let l=Ge||Et(t)||t.slice(0,8);n.push(`<option value="${c(t)}">${c(l)} (ngoài danh sách gần đây)</option>`)}O.innerHTML=n.join("");let s=Array.from(O.options).some(l=>l.value===t);O.value=s?t:"auto",L=O.value}function Et(e){return e&&e!=="auto"?e.slice(0,8):""}function je(){return L==="auto"?"Tự động theo dõi phiên hiện tại":Ge||Et(L)||L}function sn(){E=null,_e=0,G=0,he=0,Ce=L!=="auto",ge=[],ct=[],ne=null,an()}function kt(){tt.innerHTML="",$e.innerHTML="",xt.innerHTML="",Se.innerHTML="",Tt.textContent="",Ie.style.display="none";for(let e of[nt,H,ot])e.innerHTML="",e.style.display="none";if(typeof document<"u"){delete H.dataset.activeReq;let e=document.getElementById("state-note");e&&(e.hidden=!0,e.textContent="");let t=document.getElementById("sources-note");t&&(t.hidden=!0,t.textContent="",t.removeAttribute("title"))}}function an(){let e=je();se.innerHTML=`<div class="meta-main"><span class="state-chip is-switching" title="Đang đọc phiên ${c(e)}"><i class="state-dot"></i>Đang tải \xB7 ${c(e)}</span></div>`,kt(),C.style.display="block",C.textContent=`Đang đọc phiên ${e}\u2026`}function vt(){let e=je();se.innerHTML=`<div class="meta-main"><span class="state-chip is-error is-switching" title="Đọc phiên ${c(e)} thất bại, bảng điều khiển sẽ tiếp tục thử lại"><i class="state-dot"></i>Đọc phiên thất bại \xB7 ${c(e)}</span></div>`,kt(),C.style.display="block",C.textContent=`Không thể đọc dữ liệu của phiên ${e}, đang thử lại\u2026`}function be(e){if(ge.length===0)return;let t=ge[0],n=(e!==null?ge.find(o=>o.idx===e):void 0)||t;ne=n.idx;let i=n.speedTokS!==null&&n.speedTokS<(E?.config?.lowSpeedWarnTokS??50),s=n.speedTokS!==null?`${n.speedTokS.toFixed(1)} tok/s`:"--",l=n.model||"Mô hình chưa rõ",u=n.outputTokens!==null&&n.outputTokens!==void 0?`${n.outputTokens.toLocaleString("en-US")} tok`:"--",r=n.durationSec!==null&&n.durationSec!==void 0?`${n.durationSec.toFixed(2)}s`:"--";xt.innerHTML=`
+    <span>
+      <strong>#${n.idx}</strong>
+      <span class="muted"> \xB7 ${c(l)}</span>
+    </span>
+    <span>
+      <span class="tag ${i?"warn":""}">${c(s)}</span>
+      <span class="muted"> \xB7 Xuất ${c(u)} \xB7 Thời gian ${c(r)}</span>
+    </span>
+  `,$e.querySelectorAll(".spark-col").forEach(o=>{let d=Number(o.dataset.idx);o.classList.toggle("active",d===n.idx)}),Se.querySelectorAll(".history-row").forEach(o=>{let d=Number(o.dataset.idx);o.classList.toggle("active",d===n.idx)})}var ln=new URLSearchParams(window.location.search);function Mt(){return(window.sidecar?.conversationId||ln.get("conversationId")||"").trim()}function rn(e,t){let n=e?.cacheHitPct,i=typeof n=="number"?`${n.toFixed(1)}%`:"--",s=typeof n=="number"&&n>=70?" good":"",l=Math.max(0,e?.cacheReadTokens??0),u=Math.max(0,e?.inputTokens??0),r=Math.max(0,e?.outputTokens??0),o=l+u+r,d=f=>o>0?(f/o*100).toFixed(1):"0.0",m=o>0?`<div class="usage-bar" title="Đọc cache ${d(l)}% \xB7 Đầu vào mới ${d(u)}% \xB7 Đầu ra mô hình ${d(r)}%">
+        ${l>0?`<div class="usage-seg seg-cache" style="width:${l/o*100}%"></div>`:""}
+        ${u>0?`<div class="usage-seg seg-input" style="width:${u/o*100}%"></div>`:""}
+        ${r>0?`<div class="usage-seg seg-out" style="width:${r/o*100}%"></div>`:""}
+      </div>`:"",h=(f,M,v)=>{let A=o>0&&typeof v=="number"?` (${d(Math.max(0,v))}%)`:"",P=`${M}: ${S(v)}${A}`;return`<div class="usage-cell" title="${c(P)}">
+      <span class="usage-cell-label"><i class="usage-dot ${f}"></i>${M}</span>
+      <span class="usage-cell-val">${x(v)}</span>
+    </div>`},k=t?(()=>{let f=typeof t.cacheHitPct=="number"?` \xB7 Trúng ${t.cacheHitPct.toFixed(1)}%`:"",M=`Phản hồi gần nhất: tổng ${S(t.totalTokens)} (đọc ${S(t.cacheReadTokens)} \xB7 vào ${S(t.inputTokens)} \xB7 ra ${S(t.outputTokens)}${f})`;return`<div class="usage-latest" title="${c(M)}">
+          <span class="muted">Phản hồi gần nhất</span>
+          <span class="usage-latest-val"><strong>${x(t.totalTokens)}</strong> <span class="muted">tok \xB7 đọc ${x(t.cacheReadTokens)} \xB7 vào ${x(t.inputTokens)} \xB7 ra ${x(t.outputTokens)}</span></span>
+        </div>`})():"";return`<div class="usage-hero">
+      <div class="usage-hero-total">${x(e?.totalTokens)} <small>tok</small></div>
+      <span class="usage-hit-pill${s}" title="Tỷ lệ trúng cache tích lũy của phiên">Trúng cache ${i}</span>
+    </div>
+    ${m}
+    <div class="usage-cells">
+      ${h("seg-cache","Đọc cache",e?.cacheReadTokens)}
+      ${h("seg-input","Đầu vào mới",e?.inputTokens)}
+      ${h("seg-out","Đầu ra mô hình",e?.outputTokens)}
+    </div>
+    ${k}`}function cn(e,t){return typeof t!="number"?"Chưa thu thập nhật ký":typeof e=="number"&&e<t?`${e}/${t} yêu cầu`:`${t} yêu cầu`}function et(e){let t=e.at?new Date(e.at).toLocaleString():"Chưa rõ thời gian";return`#${e.request} \xB7 ${t} \xB7 ${e.compaction?"Đã nén":`${e.model} \xB7 ${S(e.contextUsed)}`}`}function dn(e){for(let a of[nt,H,ot])a.style.display=e.found?"flex":"none";if(!e.found)return;let t=e.sessionUsage,n=t?cn(t.recordedCount,t.requestCount):"Chưa thu thập nhật ký",i="Tổng tích lũy gồm các phản hồi hoàn tất và yêu cầu nén; cộng từ đầu vào, đọc cache, đầu ra trong nhật ký, không gồm ghi cache chưa ghi nhận. Tỷ lệ trúng cache tính theo trọng số tổng lượng.";nt.innerHTML=`<div class="section-title" title="${i}"><span>Token & Cache</span><span class="muted">${c(n)}</span></div>
+    ${rn(t,e.latestUsage)}`;let s=e.contextHistory||[],l=e.compactionCount,u=s.filter(a=>typeof a.contextUsed=="number"),r=Math.max(1,...u.map(a=>a.contextUsed)),o=10,d=350,m=16,h=92,k=d-o,f=a=>s.length<=1?(o+d)/2:o+a*k/(s.length-1),M=a=>h-a/r*(h-m),v=[],A=[],P=()=>{A.length&&v.push(`<polyline class="ctx-line" points="${A.join(" ")}"/>`),A=[]};s.forEach((a,g)=>{if(a.contextUsed===null||a.compaction){P();return}A.push(`${f(g).toFixed(1)},${M(a.contextUsed).toFixed(1)}`)}),P();let q=Number(H.dataset?.activeReq),T=(Number.isFinite(q)?s.find(a=>a.request===q):void 0)||s[s.length-1],Y=T?.request??null,F=s.map((a,g)=>{let y=f(g).toFixed(1);return`<line class="ctx-guide${a.request===Y?" active":""}" data-req="${a.request}" x1="${y}" x2="${y}" y1="${m}" y2="${h}"/>`}).join(""),D=s.map((a,g)=>{let y=f(g).toFixed(1),w=a.request===Y;if(a.compaction)return`<line class="ctx-compaction" x1="${y}" x2="${y}" y1="${m}" y2="${h}" stroke-dasharray="3 3"><title>${c(et(a))}</title></line>`;if(a.contextUsed!==null){let V=M(a.contextUsed).toFixed(1);return`<circle class="ctx-dot${w?" active":""}" data-req="${a.request}" cx="${y}" cy="${V}" r="${w?3.5:2}"><title>${c(et(a))}</title></circle>`}return""}).join(""),U=s.map((a,g)=>{let y=g===0?0:(f(g-1)+f(g))/2,w=g===s.length-1?360:(f(g)+f(g+1))/2,V=y.toFixed(1),J=Math.max(.1,w-y).toFixed(1);return`<rect class="ctx-hit" data-req="${a.request}" x="${V}" y="${m-4}" width="${J}" height="${h-m+8}"/>`}).join(""),K=T?(()=>{let a=T.at?new Date(T.at).toLocaleTimeString():"",g=T.model||"",y=T.compaction?"Đã nén":T.contextUsed!==null?S(T.contextUsed):"--";return`<span><strong>#${T.request}</strong>${g?`<span class="muted"> \xB7 ${c(g)}</span>`:""}</span>
+          <span><span class="tag ${T.compaction?"warn":""}">${c(y)}</span>${a?`<span class="muted"> \xB7 ${c(a)}</span>`:""}</span>`})():"",Oe=H.querySelector("details")?.open,ye="Tối đa 120 yêu cầu gần nhất; trục tung tự động co giãn, không đại diện cho dung lượng tối đa của mô hình. Đường nét đứt là các lần nén được ghi nhận trong nhật ký.";H.innerHTML=`<div class="section-title" title="${ye}"><span>Xu hướng ngữ cảnh</span><span>Nén ${l??"--"} lần</span></div>
+    ${s.length?`<div id="context-detail" class="spark-detail">${K}</div>
+    <svg class="context-chart" viewBox="0 0 360 112" role="img" aria-label="Xu hướng dùng ngữ cảnh của ${s.length} yêu cầu gần nhất; đường nét đứt là các lần nén đã xảy ra, trục tung tự co giãn theo dữ liệu">
+      <line class="ctx-grid" x1="${o}" x2="${d}" y1="${m}" y2="${m}"/>
+      <line class="ctx-grid" x1="${o}" x2="${d}" y1="${((m+h)/2).toFixed(1)}" y2="${((m+h)/2).toFixed(1)}"/>
+      <line class="ctx-grid" x1="${o}" x2="${d}" y1="${h}" y2="${h}"/>
+      <text x="${o}" y="11">${u.length?x(r):"--"} tok</text>
+      <text x="${d}" y="11" text-anchor="end">${s.length} lần gần nhất</text>
+      ${F}${v.join("")}${D}${U}
+      <text x="${o}" y="106">#${s[0].request}</text>
+      <text x="${d}" y="106" text-anchor="end">#${s[s.length-1].request}</text>
+    </svg>`:'<div class="stats-note">Chưa có bản ghi ngữ cảnh</div>'}
+    <details ${Oe?"open":""}><summary>Bản ghi gần đây</summary><div class="context-records">${s.slice(-12).reverse().map(a=>`<div>${c(et(a))}</div>`).join("")||"Chưa có bản ghi"}</div></details>`;let B=[...e.modelUsage||[]].sort((a,g)=>(g.totalTokens??-1)-(a.totalTokens??-1)),Te=typeof e.config?.lowSpeedWarnTokS=="number"?e.config.lowSpeedWarnTokS:50,Qe=B.reduce((a,g)=>a+Math.max(0,g.totalTokens??0),0),xe=typeof t?.totalTokens=="number"&&t.totalTokens>0?t.totalTokens:Qe,Ve="Sắp xếp giảm dần theo tổng lượng tích lũy của mô hình; gộp các mức suy luận cùng mô hình, tốc độ tính bằng tổng đầu ra / tổng thời gian của các mẫu hợp lệ.";ot.innerHTML=`<div class="section-title" title="${Ve}"><span>Thống kê theo mô hình</span>${B.length>0?`<span class="muted">${B.length} mô hình</span>`:""}</div>
+    ${B.length>0?`<div class="model-list">${B.map(a=>{let g=a.cacheHitPct,y=typeof g=="number"?`${g.toFixed(1)}%`:"--",w=typeof a.avgSpeedTokS=="number"?`${a.avgSpeedTokS.toFixed(1)} tok/s`:"--",V=typeof a.avgSpeedTokS=="number"&&a.avgSpeedTokS<Te,J=typeof a.recordedCount=="number"&&typeof a.requestCount=="number"&&a.recordedCount<a.requestCount?`${a.recordedCount}/${a.requestCount} lần`:`${a.requestCount??0} lần`,z=B.length>1&&xe>0&&typeof a.totalTokens=="number"&&a.totalTokens>=0?Math.min(100,Math.max(0,a.totalTokens/xe*100)):null,Ye=z!==null?`${J} \xB7 ${Math.round(z)}%`:J,X=(ae,Ee)=>`<span class="model-kv-item" title="${c(`${ae} ${S(Ee)}`)}"><span class="muted">${ae}</span><strong>${x(Ee)}</strong></span>`;return`<div class="model-card">
+              <div class="model-head">
+                <strong class="model-name" title="${c(a.model)}">${c(a.model)}</strong>
+                <span class="model-meta">${c(Ye)}</span>
+              </div>
+              <div class="model-metrics">
+                <div class="model-total" title="Tổng ${c(S(a.totalTokens))}">${x(a.totalTokens)} <small>tok</small></div>
+                <div class="model-tags">
+                  <span class="model-speed${V?" warn":""}" title="${a.speedSamples??0} mẫu tốc độ hợp lệ">${w}</span>
+                  <span class="model-hit" title="Tỷ lệ trúng cache của mô hình này">Trúng ${y}</span>
+                </div>
+              </div>
+              ${z!==null?`<div class="model-share-track"><div class="model-share-fill" style="width:${z.toFixed(1)}%"></div></div>`:""}
+              <div class="model-kv">
+                ${X("Đọc",a.cacheReadTokens)}
+                ${X("Vào",a.inputTokens)}
+                ${X("Ra",a.outputTokens)}
+              </div>
+            </div>`}).join("")}</div>`:'<div class="stats-note">Chưa có dữ liệu mức dùng mô hình</div>'}`}function un(e){on(e.recentConversations),ct=e.contextHistory||[],dn(e);let t=Mt(),n=!!(e.hookConnected||t);ut.classList.toggle("live",n),ut.title=t?`Đã gắn với phiên hiện tại của bảng ${t.slice(0,8)}`:e.hookConnected?"Hook đã liên kết phiên đang hoạt động thời gian thực":"Đang chờ sự kiện Hook, hiện hiển thị theo phiên gần nhất";let i="";if(e.generatedAt){let I=new Date(e.generatedAt);i=Number.isNaN(I.getTime())?"":I.toLocaleTimeString()}if(!e.found){se.innerHTML="",tt.innerHTML="",Ie.style.display="none",!!e.disabled||e.config?.enabled===!1?(ce.style.display="none",Le.forEach(le=>{le.style.display="none"})):(ce.style.display="grid",Le.forEach(le=>{le.style.display=""}),typeof oe=="function"&&typeof N=="string"&&oe(N)),C.style.display="block",C.textContent=e.message||"Chưa tìm thấy bản ghi phiên Antigravity cục bộ trên máy.",ht(e.quota);return}C.style.display="none",ce.style.display="grid",Le.forEach(I=>{I.style.display=""}),oe(N);let s=[];e.workspaceName&&s.push(e.workspaceName);let l=e.modelName||"",u=typeof e.turnModel=="string"?e.turnModel.trim():"";l&&u&&u!==l?s.push(`${l} \u2192 ${u}`):l?s.push(l):u&&s.push(u),typeof e.turnCount=="number"&&e.turnCount>0&&s.push(`${e.turnCount} lượt`);let r=e.live,o=e.session||null,d=!!o&&["idle","running","waiting","error"].includes(o.state),m=d?o.state:"idle",h=!!r?.active&&(!d||m!=="idle"&&m!=="error"),k=o&&typeof o.waitSec=="number"&&o.waitSec>=1?_(o.waitSec):"",f=e.config?.layout==="detailed"&&k!==""&&(m==="waiting"||m==="running"),M=!!o&&!(m==="idle"&&o?.code==="idle"),v=o?`<span class="state-chip is-${m}" title="${c(o.detail)}"><i class="state-dot"></i>${M?c(o.label):""}${f?` ${c(k)}`:""}</span>`:"",A=h?`<span class="pill live" title="Đang tạo: bước ${r?.stepIdx??"?"}, đã xuất luồng ${r?.outputChars??"?"} ký tự"><i class="live-pulse"></i>Đang tạo${typeof r?.elapsedSec=="number"?` \xB7 ${r.elapsedSec.toFixed(0)}s`:""}</span>`:"",P=v||A,q=typeof e.config?.lowSpeedWarnTokS=="number"?e.config.lowSpeedWarnTokS:50,T=i?`<span class="updated-tag" title="Lần làm mới trước">${c(i)}</span>`:"",Y=[e.shortId?`Phiên ${e.shortId}`:"",e.stepCount?`${e.stepCount} bước`:""].filter(Boolean).join(" \xB7 ");se.innerHTML=`<div class="meta-main" title="${c(Y)}">${P}<span class="meta-text">${c(s.join(" \xB7 ")||"Phiên đang hoạt động")}</span></div>${T}`;let F=typeof e.lastGenSpeed=="number",D=typeof e.lastAvgSpeed=="number",U=typeof e.lastAvgSpeedModel=="string"?e.lastAvgSpeedModel.trim():"",K=F?e.lastGenSpeed:D?e.lastAvgSpeed:null,Oe=K!==null?`${K.toFixed(1)} tok/s`:"--",ye=K!==null?K<q:!!e.lowSpeedWarning,B=_(e.lastGenDurationSec),Te=x(e.outputTokens),Qe=ye?"<span>Hơi chậm</span>":F&&D?`<span>TB ${e.lastAvgSpeed.toFixed(1)}</span>`:!F&&D?"<span>Tốc độ TB gần đây</span>":"",xe=F?`${Te} \xB7 ${B}`:D?U?`${U} TB`:"Tốc độ TB gần đây":`${Te} \xB7 ${B}`,Ve=typeof e.lastGenTtftSec=="number"?`, token đầu ${e.lastGenTtftSec.toFixed(2)}s`:"",a=D?`
+${U?`${U} `:"Mô hình tạo gần nhất "}Tốc độ TB gần đây: ${e.lastAvgSpeed.toFixed(1)} tok/s`:"",g=`Lần tạo gần nhất: xuất ${S(e.outputTokens)}, thời gian ${e.lastGenDurationSec!==null&&e.lastGenDurationSec!==void 0?`${e.lastGenDurationSec.toFixed(2)}s`:"--"}${Ve}${a}`,y=r?.estTokPerSec,w=r?.outputChars,V=typeof y=="number"?`\u2248 ${y.toFixed(1)} tok/s`:typeof w=="number"?`${w} ký tự`:"Đang tạo\u2026",J=[typeof w=="number"?`${w} ký tự`:"",typeof r?.charsPerSec=="number"?`${r.charsPerSec.toFixed(0)} ký tự/s`:"",typeof r?.elapsedSec=="number"?`${r.elapsedSec.toFixed(1)}s`:""].filter(Boolean),z=`Ước tính thời gian thực khi tạo: văn bản luồng ${w??"?"} ký tự \xB7 ${r?.charsPerSec!==null&&r?.charsPerSec!==void 0?`${r.charsPerSec.toFixed(1)} ký tự/s`:"Đang đo tốc độ"}
+Quy đổi sang tok/s theo ${r?.charsPerToken??"--"} ký tự/token; số token chính xác được lưu sau khi hoàn tất cả bước`,Ye=h?`<div class="card live" title="${c(z)}">
+      <div class="card-label">
+        <span><i class="live-pulse"></i>Tốc độ thời gian thực</span>
+      </div>
+      <div class="card-value">${c(V)}</div>
+      <div class="card-sub">${c(J.join(" \xB7 ")||"Đang nhận đầu ra\u2026")}</div>
+    </div>`:`<div class="card ${ye?"warn":""}" title="${c(g)}">
+      <div class="card-label">
+        <span>Tốc độ xuất</span>
+        ${Qe}
+      </div>
+      <div class="card-value">${c(Oe)}</div>
+      <div class="card-sub">${c(xe)}</div>
+    </div>`,X=_(e.turnDurationSec),ae=_(e.sessionDurationSec),Ee=`Thời gian lượt hiện tại ${X} \xB7 Tổng thời gian phiên ${ae} (${e.turnCount??0} lượt / ${e.stepCount??0} bước)`,It=x(e.contextUsed),Ct=x(e.contextTotal),Ht=e.contextUsed!==null&&e.contextUsed!==void 0?`${It}/${Ct}`:"--",Ke=e.contextPct??0,At=`Ngữ cảnh đã dùng: ${S(e.contextUsed)} / Dung lượng: ${S(e.contextTotal)} (${Ke.toFixed(2)}%)${h?`
+Đang tạo: mức chiếm ngữ cảnh là giá trị đo thực tế phía prompt, làm mới sau mỗi bước`:""}`,Pt=e.cacheHitPct!==null&&e.cacheHitPct!==void 0?`${e.cacheHitPct.toFixed(1)}%`:"--",qt=e.cacheReadTokens!==null&&e.cacheReadTokens!==void 0?`Đọc ${x(e.cacheReadTokens)} \xB7 Vào ${x(e.inputTokens)}`:"--",Dt=`Đọc cache: ${S(e.cacheReadTokens)} \xB7 Đầu vào chưa cache: ${S(e.inputTokens)} \xB7 Ghi cache: ${S(e.cacheWriteTokens)}`;tt.innerHTML=`
+    ${Ye}
+
+    <div class="card" title="${c(At)}">
+      <div class="card-label">
+        <span>Ngữ cảnh</span>
+        <span>${e.contextPct!==null&&e.contextPct!==void 0?`${e.contextPct.toFixed(1)}%`:""}</span>
+      </div>
+      <div class="card-value">${c(Ht)}</div>
+      <div class="bar-track">
+        <div class="bar-fill ${Ke>=80?"high":""}" style="width: ${Math.min(100,Math.max(0,Ke))}%"></div>
+      </div>
+    </div>
+
+    <div class="card" title="${c(Dt)}">
+      <div class="card-label">
+        <span>Trúng cache</span>
+      </div>
+      <div class="card-value">${c(Pt)}</div>
+      <div class="card-sub">${c(qt)}</div>
+    </div>
+
+    <div class="card" title="${c(Ee)}">
+      <div class="card-label">
+        <span>Thời gian lượt</span>
+      </div>
+      <div class="card-value">${c(X)}</div>
+      <div class="card-sub">Tích lũy ${c(ae)}</div>
+    </div>
+  `;let R=(e.history||[]).filter(I=>I.speedTokS!==null||I.outputTokens!==null);if(ge=R,Ot=e.modelName||"",ht(e.quota),R.length>0){Ie.style.display="flex";let I=R.map(p=>p.speedTokS).filter(p=>p!=null),le=I.length>0?`${(I.reduce((p,re)=>p+re,0)/I.length).toFixed(1)} tok/s`:"--";Tt.textContent=`${R.length} lần gần nhất \xB7 TB ${le}`;let dt=[...R].reverse(),Bt=Math.max(80,...dt.map(p=>p.speedTokS??0));$e.innerHTML=dt.map(p=>{let re=p.speedTokS??0,Ft=Math.max(12,Math.round(re/Bt*100)),Ut=p.speedTokS!==null&&p.speedTokS<q?"warn":"",Rt=typeof p.ttftSec=="number"?` \xB7 Token đầu ${p.ttftSec.toFixed(2)}s`:"",Wt=`#${p.idx} \xB7 ${p.speedTokS!==null?`${p.speedTokS.toFixed(1)} tok/s`:"--"} \xB7 Xuất ${S(p.outputTokens)} \xB7 Thời gian ${_(p.durationSec)}${Rt}`;return`
+          <div class="spark-col" data-idx="${p.idx}" title="${c(Wt)}">
+            <div class="spark-bar ${Ut}" style="height:${Ft}%"></div>
+          </div>
+        `}).join(""),Se.innerHTML=R.slice(0,6).map(p=>{let re=p.speedTokS!==null&&p.speedTokS<q;return`
+          <div class="history-row" data-idx="${p.idx}">
+            <span class="muted">#${p.idx}</span>
+            <span class="muted">${c(p.model||"Mô hình chưa rõ")}</span>
+            <span class="speed-badge ${re?"warn":""}">${p.speedTokS!==null?`${p.speedTokS.toFixed(1)} tok/s`:"--"}</span>
+            <span class="muted">${x(p.outputTokens)} / ${_(p.durationSec)}</span>
+          </div>
+        `}).join("");let Nt=ne!==null&&R.some(p=>p.idx===ne)?ne:R[0].idx;be(Nt)}else Ie.style.display="none"}$e.addEventListener("mouseover",e=>{let t=e.target.closest(".spark-col");t&&t.dataset.idx&&be(Number(t.dataset.idx))});$e.addEventListener("click",e=>{let t=e.target.closest(".spark-col");t&&t.dataset.idx&&be(Number(t.dataset.idx))});Se.addEventListener("mouseover",e=>{let t=e.target.closest(".history-row");t&&t.dataset.idx&&be(Number(t.dataset.idx))});Se.addEventListener("click",e=>{let t=e.target.closest(".history-row");t&&t.dataset.idx&&be(Number(t.dataset.idx))});function wt(e){let t=ct.find(i=>i.request===e);if(!t)return;H.dataset.activeReq=String(e);let n=document.getElementById("context-detail");if(n){let i=t.at?new Date(t.at).toLocaleTimeString():"",s=t.model||"",l=t.compaction?"Đã nén":t.contextUsed!==null?S(t.contextUsed):"--";n.innerHTML=`<span><strong>#${t.request}</strong>${s?`<span class="muted"> \xB7 ${c(s)}</span>`:""}</span>
+      <span><span class="tag ${t.compaction?"warn":""}">${c(l)}</span>${i?`<span class="muted"> \xB7 ${c(i)}</span>`:""}</span>`}H.querySelectorAll(".ctx-guide").forEach(i=>{i.classList.toggle("active",Number(i.dataset.req)===e)}),H.querySelectorAll(".ctx-dot").forEach(i=>{let s=Number(i.dataset.req)===e;i.classList.toggle("active",s),i.setAttribute("r",s?"3.5":"2")})}H.addEventListener("mouseover",e=>{let t=e.target.closest(".ctx-hit");t&&t.dataset.req&&wt(Number(t.dataset.req))});H.addEventListener("click",e=>{let t=e.target.closest(".ctx-hit");t&&t.dataset.req&&wt(Number(t.dataset.req))});function $t(){let e=document.createElement("span");e.style.cssText="position:absolute;visibility:hidden;color:var(--background, #f7f7f8)",document.documentElement.appendChild(e);let t=getComputedStyle(e).color;e.remove();let n=(t.match(/[\d.]+/g)||[]).map(Number);if(n.length<3)return;let i=t.startsWith("color(")?1:255,[s,l,u]=n.slice(0,3).map(d=>d/i),o=.2126*s+.7152*l+.0722*u<.5?"dark":"light";document.documentElement.dataset.theme!==o&&(document.documentElement.dataset.theme=o)}function Lt(e){let t=document.documentElement,n=e||{},i=n.layout==="detailed"?"detailed":"compact";t.dataset.layout!==i&&(t.dataset.layout=i);let s=n.modules||{};for(let o of["session","quota","history","models","context"])t.classList.toggle(`hide-${o}`,s[o]===!1);s.quota===!1&&N==="quota"&&oe("trends");let l=n.notch,u=l?.supported===!0;if(t.classList.toggle("hide-notch",!u),!pe){if(Ae&&(Ae.value=i),ee){let o=String(typeof n.pollSec=="number"?Math.round(n.pollSec):0);if(!Array.from(ee.options).some(d=>d.value===o)){let d=document.createElement("option");d.value=o,d.textContent=`${o}s`,ee.appendChild(d)}ee.value=o}Pe&&(Pe.checked=s.session!==!1),qe&&(qe.checked=s.history!==!1),De&&(De.checked=s.context!==!1),Be&&(Be.checked=s.models!==!1),Ne&&(Ne.checked=s.quota!==!1),de&&document.activeElement!==de&&typeof n.lowSpeedWarnTokS=="number"&&(de.value=String(Math.round(n.lowSpeedWarnTokS))),ue&&document.activeElement!==ue&&typeof n.waitSec=="number"&&(ue.value=String(Math.round(n.waitSec))),me&&document.activeElement!==me&&typeof n.stallSec=="number"&&(me.value=String(Math.round(n.stallSec))),fe&&document.activeElement!==fe&&typeof n.toolGraceSec=="number"&&(fe.value=String(Math.round(n.toolGraceSec))),l&&(Fe&&typeof l.enabled=="boolean"&&(Fe.checked=l.enabled),Ue&&typeof l.hideWhenIdle=="boolean"&&(Ue.checked=l.hideWhenIdle),Re&&typeof l.screenMode=="string"&&(Re.value=l.screenMode),We&&typeof l.avoidanceMode=="string"&&(We.value=l.avoidanceMode))}let r=typeof n.pollSec=="number"?Math.round(n.pollSec):0;if(r!==Ze){let o=Ze;Ze=r;let d=null;try{d=window.localStorage?.getItem(lt)??null}catch{d=null}if(d===null)if(r>0){let m=Math.min(60,Math.max(1,r));if(rt.add(m),!Array.from($.options).some(k=>Number(k.value)===m)){let k=document.createElement("option");k.value=String(m),k.textContent=`${m}s`,$.insertBefore(k,$.lastElementChild)}b=m,$.value=String(m),$.classList.add("active"),ie()}else o!==null&&o>0&&(b=3,$.value="3",$.classList.add("active"),ie())}}function it(e){let t=document.getElementById("state-note");if(!t)return;let n=e.session;if(!(e.config?.layout==="detailed")||!n||n.state==="idle"){t.hidden=!0,t.textContent="";return}t.hidden=!1,t.className=`state-note is-${n.state}`,t.textContent=n.detail}function at(e){let t=document.getElementById("sources-note");if(!t)return;let n=e.sources,i=(n?.notes||[]).filter(r=>r&&typeof r.text=="string");if(!n?.degraded||i.length===0){t.hidden=!0,t.textContent="",t.removeAttribute("title");return}let l=`Dữ liệu chưa đầy đủ \xB7 ${i.map(r=>r.label||"Dữ liệu không khả dụng").join(" / ")}`,u=e.config?.layout==="detailed";t.hidden=!1,t.textContent=u?`${l}: ${i[0].text}`:l,t.title=i.map(r=>r.text).join(`
+`)}async function mn(e,t){let n=window.sidecar?.fetch?window.sidecar.fetch.bind(window.sidecar):fetch,i=e?`?conversationId=${encodeURIComponent(e)}`:"",s=typeof He=="number"?He:8e3,l=typeof AbortController=="function"?new AbortController:null,u=()=>l?.abort();t&&l&&(t.aborted?l.abort():t.addEventListener("abort",u,{once:!0}));let r,o=new Promise((d,m)=>{typeof setTimeout=="function"&&(r=setTimeout(()=>{l?.abort(),m(new Error("request timeout"))},s))});try{let d=l?{method:"GET",signal:l.signal}:{method:"GET"},m=(async()=>{let h=await n(`/api/status${i}`,d);return h.ok?await h.json():null})();return m.catch(()=>{}),await(typeof setTimeout=="function"?Promise.race([m,o]):m)}finally{r!==void 0&&typeof clearTimeout=="function"&&clearTimeout(r),t&&l&&t.removeEventListener("abort",u)}}function St(e=""){let t=e?` \xB7 ${c(e)}`:"";if(he+=1,_e===0){let s=Date.now();if(typeof G=="number"&&G===0&&(G=s),he<2)return;let l=typeof G=="number"&&G>0?G:s,u=Math.max(0,s-l),r=u>=1e3?` \xB7 ${c(_(u/1e3))}`:"";se.innerHTML=`<div class="meta-main"><span class="state-chip is-error is-offline" title="Tiến trình nền sidecar liên tục không phản hồi sau khi khởi động, tạm thời không thể tải dữ liệu${e?` (Phiên ${c(e)})`:""}"><i class="state-dot"></i>Nền không phản hồi${t}${r}</span></div>`,typeof C<"u"&&C&&(typeof E>"u"||!E)&&(C.style.display="block",C.textContent=e?`Không thể đọc phiên ${e}: tiến trình nền sidecar không phản hồi, đang thử lại\u2026`:"Tiến trình nền sidecar không phản hồi, đang thử lại\u2026");return}if(he<2)return;let n=Date.now()-_e,i=Math.max(6e3,3*Math.max(1,b)*1e3);n<i||(se.innerHTML=`<div class="meta-main"><span class="state-chip is-error is-offline" title="Tiến trình nền sidecar đã không phản hồi ${Math.round(n/1e3)}s, các con số trên màn hình là giá trị đọc thành công lần cuối${e?` (Phiên ${c(e)})`:""}"><i class="state-dot"></i>Nền không phản hồi${t} \xB7 ${c(_(n/1e3))}</span></div>`)}async function ve(e=!1){if(!e&&ke!==null)return;e&&Me&&Me.abort();let t=++Xe;ke=t;let n=typeof Q=="number"?Q:0,i=typeof AbortController=="function"?new AbortController:null;Me=i;try{let s=!!L&&L!=="auto",l=s?L:Mt()||"auto",u=s?je():"",r=await mn(l,i?.signal);if(t!==Xe)return;if(r){Ce=!1,_e=Date.now(),G=0,he=0;let o=pe||typeof Q=="number"&&Q!==n,d=o&&te?{...r,config:te}:r;E=d,un(d),o||Lt(r.config),it(d),at(d)}else Ce&&u?vt():St(u)}catch{t===Xe&&(Ce&&L!=="auto"?vt():St(L!=="auto"?je():""))}finally{ke===t&&(ke=null,Me=null)}}function fn(){let e=E?.lastActivityAt;if(!e)return Number.POSITIVE_INFINITY;let t=Date.parse(e);return Number.isNaN(t)?Number.POSITIVE_INFINITY:Math.max(0,Date.now()-t)}function pn(){if(b<=0||document.hidden)return 0;let e=b*1e3;return!!E?.live?.active&&E?.session?.state!=="idle"&&E?.session?.state!=="error"?Math.min(e,jt):!E||fn()/1e3<_t?e:Math.max(e,Gt)}function ie(){j!==null&&(window.clearTimeout(j),j=null);let e=pn();e<=0||(j=window.setTimeout(()=>{j=null,ve(!0).then(()=>{ie()})},e))}O.addEventListener("change",()=>{let e=O.value,t=L;L=e;let n=e!=="auto"?O.options[O.selectedIndex]:void 0;Ge=n&&n.textContent?.replace(" (ngoài danh sách gần đây)","")||"",ne=null,e!==t&&sn(),ve(!0)});$.addEventListener("change",()=>{let e=Number.parseInt($.value,10);e===0||Number.isInteger(e)&&e>=1&&e<=60?(rt.add(e),b=e):b=3,$.value=String(b),$.classList.toggle("active",b>0),Yt(b),b>0&&ve(!0),ie()});ce.addEventListener("click",e=>{let t=e.target.closest(".tab-btn");t&&t.dataset.tab&&oe(t.dataset.tab)});function we(e,t,n,i){let s=e?Number(e.value):i;return Number.isFinite(s)?Math.min(n,Math.max(t,Math.round(s))):i}function gn(e){return Je+=1,pe=!0,typeof Q=="number"&&(Q+=1),ze=ze.then(async()=>{let t;Z&&(Z.textContent="Đang lưu\u2026");let n=typeof He=="number"?He:8e3,i=typeof AbortController=="function"?new AbortController:null,s,l=new Promise((u,r)=>{typeof setTimeout=="function"&&(s=setTimeout(()=>{i?.abort(),r(new Error("save timeout"))},n))});try{let u=window.sidecar?.fetch?window.sidecar.fetch.bind(window.sidecar):fetch,r={method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify(e),...i?{signal:i.signal}:{}},o=(async()=>{let d=await u("/api/settings",r);if(!d.ok)throw new Error("save failed");return await d.json()})();o.catch(()=>{}),t=await(typeof setTimeout=="function"?Promise.race([o,l]):o),Z&&(Z.textContent="Đã lưu")}catch{Z&&(Z.textContent="Lưu thất bại")}finally{s!==void 0&&typeof clearTimeout=="function"&&clearTimeout(s),Je-=1,pe=Je>0,t&&(typeof Q=="number"&&(Q+=1),te=t),!pe&&te&&(Lt(te),E&&(E={...E,config:te},typeof it=="function"&&it(E),typeof at=="function"&&at(E)))}}),ze}var hn=[[Ae,()=>({layout:Ae?.value})],[ee,()=>({pollSec:Number(ee?.value)})],[de,()=>({lowSpeedWarnTokS:we(de,1,1e4,50)})],[ue,()=>({thresholds:{waitSec:we(ue,1,3600,20)}})],[me,()=>({thresholds:{stallSec:we(me,1,3600,25)}})],[fe,()=>({thresholds:{toolGraceSec:we(fe,1,3600,120)}})],[Pe,()=>({modules:{session:Pe?.checked}})],[qe,()=>({modules:{history:qe?.checked}})],[De,()=>({modules:{context:De?.checked}})],[Be,()=>({modules:{models:Be?.checked}})],[Ne,()=>({modules:{quota:Ne?.checked}})],[Fe,()=>({notch:{enabled:Fe?.checked}})],[Ue,()=>({notch:{hideWhenIdle:Ue?.checked}})],[Re,()=>({notch:{screenMode:Re?.value}})],[We,()=>({notch:{avoidanceMode:We?.value}})]];for(let[e,t]of hn)e?.addEventListener("change",()=>{gn(t())});async function vn(){oe(N),$t(),new MutationObserver(()=>{$t()}).observe(document.documentElement,{attributes:!0,attributeFilter:["style"]}),document.addEventListener("visibilitychange",()=>{if(document.hidden){j!==null&&(window.clearTimeout(j),j=null);return}ve(!0).then(()=>{ie()})}),await ve(),ie()}vn();})();
+</script>
+<!-- AGY_VI_OVERLAY_V1 -->
+<script>
+(function(){
+  if (window.__AGY_VI_OVERLAY__) return;
+  window.__AGY_VI_OVERLAY__ = true;
+  document.documentElement.lang = 'vi';
+  const D = {
+    // Common controls & actions
+    "Save": "Lưu", "Save Changes": "Lưu thay đổi", "Cancel": "Hủy", "Close": "Đóng",
+    "Delete": "Xóa", "Remove": "Gỡ bỏ", "Edit": "Chỉnh sửa", "Add": "Thêm",
+    "Create": "Tạo mới", "New": "Mới", "Refresh": "Làm mới", "Reload": "Tải lại",
+    "Search": "Tìm kiếm", "Search...": "Tìm kiếm...", "Filter": "Lọc", "Reset": "Đặt lại",
+    "Apply": "Áp dụng", "Confirm": "Xác nhận", "Continue": "Tiếp tục", "Back": "Quay lại",
+    "Next": "Tiếp theo", "Done": "Xong", "OK": "Đồng ý", "Yes": "Có", "No": "Không",
+    "Copy": "Sao chép", "Copied": "Đã sao chép", "Copied!": "Đã sao chép!",
+    "Export": "Xuất", "Import": "Nhập", "Download": "Tải xuống", "Upload": "Tải lên",
+    "Install": "Cài đặt", "Uninstall": "Gỡ cài đặt", "Update": "Cập nhật", "Sync": "Đồng bộ",
+    "Sync Now": "Đồng bộ ngay", "Enable": "Bật", "Disable": "Tắt", "Enabled": "Đang bật",
+    "Disabled": "Đang tắt", "Active": "Đang hoạt động", "Inactive": "Không hoạt động",
+    "Running": "Đang chạy", "Stopped": "Đã dừng", "Loading...": "Đang tải...",
+    "Loading": "Đang tải", "Error": "Lỗi", "Warning": "Cảnh báo", "Success": "Thành công",
+    "Details": "Chi tiết", "Settings": "Cài đặt", "Preferences": "Tùy chọn",
+    "Configuration": "Cấu hình", "Overview": "Tổng quan", "Dashboard": "Bảng điều khiển",
+    "Status": "Trạng thái", "History": "Lịch sử", "Logs": "Nhật ký", "Help": "Trợ giúp",
+    "About": "Giới thiệu", "All": "Tất cả", "None": "Không có", "Default": "Mặc định",
+    "Auto": "Tự động", "System": "Hệ thống", "Light": "Sáng", "Dark": "Tối",
+    "Theme": "Giao diện", "Language": "Ngôn ngữ", "Workspace": "Không gian làm việc",
+    "Global": "Toàn cục", "Local": "Cục bộ", "Project": "Dự án", "Projects": "Dự án",
+    "Preview": "Xem trước", "Open": "Mở", "View": "Xem", "Hide": "Ẩn", "Show": "Hiển thị",
+    "Expand": "Mở rộng", "Collapse": "Thu gọn", "Select All": "Chọn tất cả", "Clear": "Xóa sạch",
+    "Clear All": "Xóa tất cả", "Retry": "Thử lại", "Test": "Kiểm tra",
+    "Test Connection": "Kiểm tra kết nối", "Connected": "Đã kết nối", "Disconnected": "Mất kết nối",
+    // Action Launchpad
+    "Wrap Up": "Hoàn tất", "Next Actions": "Hành động tiếp theo", "Recommended": "Khuyến nghị",
+    "Read-only": "Chỉ đọc", "Dry-run": "Chạy thử", "Run": "Chạy", "Execute": "Thực thi",
+    "More options": "Thêm tùy chọn", "Decision Inspector": "Chi tiết quyết định",
+    // Docks (Skill / MCP / Agent / Context)
+    "Skills": "Kỹ năng (Skills)", "Plugins": "Plugin", "Agents": "Tác tử (Agents)",
+    "MCP Servers": "Máy chủ MCP", "Servers": "Máy chủ", "Tools": "Công cụ",
+    "Library": "Thư viện", "Libraries": "Thư viện", "Installed": "Đã cài đặt",
+    "Available": "Khả dụng", "Pending Changes": "Thay đổi chờ duyệt",
+    "No results found": "Không tìm thấy kết quả", "No items": "Không có mục nào",
+    "Scope": "Phạm vi", "Tags": "Thẻ", "Version": "Phiên bản", "Description": "Mô tả",
+    "Name": "Tên", "Type": "Loại", "Path": "Đường dẫn", "Command": "Lệnh",
+    "Arguments": "Tham số", "Environment": "Môi trường", "Transport": "Giao thức truyền",
+    "Smart Handoff": "Bàn giao thông minh", "Build Handoff": "Tạo gói bàn giao",
+    "Context": "Ngữ cảnh", "Context Usage": "Mức dùng ngữ cảnh", "Tokens": "Token",
+    // Session Title
+    "Session Title": "Tiêu đề phiên", "Auto Title": "Tự động đặt tiêu đề",
+    "Dynamic Retitle": "Tự đổi tiêu đề khi chuyển chủ đề", "Lock": "Khóa", "Unlock": "Mở khóa",
+    "Locked": "Đã khóa", "Restore": "Khôi phục", "Provider": "Nhà cung cấp",
+    "Model": "Mô hình", "Models": "Mô hình", "Refresh Models": "Làm mới mô hình",
+    "Rollback": "Hoàn tác", "Apply Retitles": "Áp dụng đổi tiêu đề",
+    // Plugin Manager & GCP & Status
+    "Plugin Manager": "Quản lý Plugin", "Add Project": "Thêm dự án",
+    "Remove Project": "Gỡ dự án", "Unhide All": "Hiện lại tất cả",
+    "Billing": "Thanh toán", "Billing Summary": "Tổng quan chi phí",
+    "Active Project": "Dự án đang chọn", "Account": "Tài khoản",
+    "Features": "Tính năng", "Traces": "Dấu vết (Traces)", "Plan": "Kế hoạch",
+    "Memory": "Bộ nhớ", "CPU": "CPU", "Uptime": "Thời gian chạy"
+  };
+
+  function tr(s) {
+    if (!s || typeof s !== 'string') return s;
+    const t = s.trim();
+    if (!t) return s;
+    if (D[t]) return s.replace(t, D[t]);
+    return s;
+  }
+
+  const SKIP = new Set(['SCRIPT','STYLE','CODE','PRE','TEXTAREA','SVG']);
+  function walk(node) {
+    if (!node) return;
+    if (node.nodeType === 3) {
+      const nv = tr(node.nodeValue);
+      if (nv !== node.nodeValue) node.nodeValue = nv;
+      return;
+    }
+    if (node.nodeType !== 1 || SKIP.has(node.tagName)) return;
+    for (const attr of ['placeholder','title','aria-label']) {
+      if (node.hasAttribute(attr)) {
+        const v = node.getAttribute(attr);
+        const nv = tr(v);
+        if (nv !== v) node.setAttribute(attr, nv);
+      }
+    }
+    for (let c = node.firstChild; c; c = c.nextSibling) walk(c);
+  }
+
+  function run() { walk(document.body); }
+  if (document.readyState === 'loading') {
+    document.addEventListener('DOMContentLoaded', run);
+  } else {
+    run();
+  }
+  const obs = new MutationObserver((muts) => {
+    for (const m of muts) {
+      if (m.type === 'characterData') walk(m.target);
+      else if (m.addedNodes) m.addedNodes.forEach(walk);
+    }
+  });
+  obs.observe(document.documentElement, { childList: true, subtree: true, characterData: true });
+})();
+</script>
+
+</body>
+</html>

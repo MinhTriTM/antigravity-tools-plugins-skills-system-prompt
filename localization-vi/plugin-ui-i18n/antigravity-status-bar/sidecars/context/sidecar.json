@@ -1,0 +1,20 @@
+{
+  "command": "node",
+  "args": [
+    "main.mjs"
+  ],
+  "restart_policy": "always",
+  "display_name": "Thanh trạng thái Antigravity",
+  "description": "Hiển thị thời gian thực mức sử dụng ngữ cảnh (thanh tiến độ phân đoạn) và trạng thái tác vụ nền.",
+  "has_web_ui": true,
+  "ui_config": {
+    "display_name": "Thanh trạng thái Antigravity",
+    "views": [
+      {
+        "path": "/",
+        "entrypoint": "SIDECAR_UI_ENTRYPOINT_AUX_PANE",
+        "title": "Thanh trạng thái Antigravity"
+      }
+    ]
+  }
+}

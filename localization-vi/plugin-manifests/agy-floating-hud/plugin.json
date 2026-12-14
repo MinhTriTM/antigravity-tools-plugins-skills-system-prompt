@@ -14,8 +14,8 @@
   },
   "logo": "assets/logo.svg",
   "suggestedPrompts": [
-    "打开 AGY Floating HUD 悬浮窗控制面板",
-    "把桌面悬浮进度窗移到右上角并开启完成提示音",
-    "查看当前所有活跃会话的实时进度与完成状态"
+    "Mở bảng điều khiển cửa sổ nổi AGY Floating HUD",
+    "Di chuyển cửa sổ tiến độ nổi lên góc trên phải và bật âm báo hoàn thành",
+    "Xem tiến độ thời gian thực và trạng thái hoàn thành của mọi phiên đang hoạt động"
   ]
 }

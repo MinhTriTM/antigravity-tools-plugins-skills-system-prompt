@@ -14,8 +14,8 @@
   },
   "logo": "assets/logo.svg",
   "suggestedPrompts": [
-    "打开 Voice Reader 朗读面板",
-    "把当前对话里的英文单词和句子列出来方便我点读",
-    "用美音慢速朗读这段英文并解释重点词汇"
+    "Mở bảng đọc giọng nói Voice Reader",
+    "Liệt kê các từ và câu tiếng Anh trong hội thoại hiện tại để bấm nghe phát âm",
+    "Đọc chậm đoạn tiếng Anh này bằng giọng Mỹ và giải thích từ vựng trọng tâm"
   ]
 }
