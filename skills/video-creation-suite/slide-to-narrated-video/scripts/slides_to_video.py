@@ -49,8 +49,8 @@ def make_lecture(spec_json: str, output_mp4: str, voice: str):
         concat_txt = os.path.join(tmp_dir, "list.txt")
         with open(concat_txt, "w", encoding="utf-8") as f:
             for c in clips:
-                f.write(f"file '{c.replace(os.sep, '/')}'
-")
+                norm_c = c.replace(os.sep, "/")
+                f.write(f"file '{norm_c}'\n")
 
         subprocess.run(
             ["ffmpeg", "-y", "-f", "concat", "-safe", "0", "-i", concat_txt, "-c", "copy", output_mp4],
