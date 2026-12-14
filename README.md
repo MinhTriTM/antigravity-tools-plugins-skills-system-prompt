@@ -66,6 +66,14 @@ Script sẽ tự động đồng bộ `GEMINI.md`, `AGENTS.md`, toàn bộ 202 `
 6. `motion-effects` — Hiệu ứng spring physics, parallax chiều sâu, chuyển cảnh & shader.
 7. `cinematic-camera` — Ngôn ngữ quay phim điện ảnh (dolly, truck, orbit, crane, tiêu cự, quy tắc eye-trace & 180°).
 
+### Bộ Kỹ Năng Làm Video Đa Nền Tảng — AI, Code, HTML, 3D & FFmpeg (`skills/video-creation-suite/`)
+- **`html-to-video-studio`** (kèm `scripts/render_html_video.py`) — Làm video từ HTML5/CSS3/SVG/Canvas/GSAP bằng Playwright + FFmpeg (60fps, hỗ trợ nền trong suốt, frame-accurate).
+- **`manim-code-video`** — Làm video toán học, thuật toán, sơ đồ kiến trúc & dữ liệu bằng mã Python (Manim CE, MoviePy, Matplotlib).
+- **`ai-video-director`** — Đạo diễn & sản xuất video bằng AI end-to-end (Veo 3, Sora, Kling, Runway Gen-4, Seedance, Wan 2.1, ComfyUI) kèm khóa nhất quán nhân vật & ghép thoại `free-tts`.
+- **`ffmpeg-video-automation`** — Tự động hóa hậu kỳ FFmpeg: Ken Burns, đốt phụ đề động ASS/SRT kiểu CapCut, cắt khoảng lặng, chuyển 16:9 ↔ 9:16, trộn nhạc nền.
+- **`threejs-blender-video`** — Làm video 3D bằng mã Three.js/WebGPU và tự động hóa render không đầu Blender Python (`bpy`).
+- Kết hợp sẵn với các plugin video đã cài: **Remotion** (`remotion-best-practices`, `remotion-multimedia`), **HyperFrames**, **CapCut**, **TellScreen**.
+
 ### Công cụ & Bộ Agent Skills mở rộng (`agent-skills-collection/`)
 - **Ponytail** ([DietrichGebert/ponytail](https://github.com/DietrichGebert/ponytail)) — Triết lý chống viết code phình to (anti-bloat engineering), giảm token và tăng tốc độ thực thi cho AI coding agent.
 - **OmniRoute** ([cheaper-inference/OmniRoute](https://github.com/cheaper-inference/OmniRoute)) — Multi-model AI gateway & định tuyến thông minh tối ưu chi phí/token.
