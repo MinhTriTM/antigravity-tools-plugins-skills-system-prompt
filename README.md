@@ -70,6 +70,7 @@ Script sẽ tự động đồng bộ `GEMINI.md`, `AGENTS.md`, toàn bộ 202 `
 - **Ponytail** ([DietrichGebert/ponytail](https://github.com/DietrichGebert/ponytail)) — Triết lý chống viết code phình to (anti-bloat engineering), giảm token và tăng tốc độ thực thi cho AI coding agent.
 - **OmniRoute** ([cheaper-inference/OmniRoute](https://github.com/cheaper-inference/OmniRoute)) — Multi-model AI gateway & định tuyến thông minh tối ưu chi phí/token.
 - **Graphify** ([Graphify-Labs/graphify](https://github.com/Graphify-Labs/graphify)) — Chuyển mã nguồn/tài liệu thành Knowledge Graph cục bộ qua `tree-sitter` không cần vector DB ngoài.
+- **FreeTTS** (`skills/free-tts/` & `agent-skills-collection/free-tts/mcp-config.json`) — Chuyển văn bản thành giọng nói miễn phí không cần API key qua Microsoft Edge Neural TTS (`vi-VN-HoaiMyNeural`, `vi-VN-NamMinhNeural`, xuất MP3 kèm phụ đề `.srt`/`.vtt`) + cấu hình MCP từ xa `TTSForFree` (`https://api.ttsforfree.com/mcp`).
 
 ---
 
